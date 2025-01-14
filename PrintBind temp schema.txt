@@ -1,0 +1,81 @@
+--------- PRINT BIND SCHEMA ---------
+
+- mongodb is better according to me
+
+
+1. user 
+id
+first name
+last name
+phone
+email
+password
+address
+addresses(list)
+status
+created date
+last modified date
+
+
+2. address 
+id
+area
+postcode
+city
+state
+country
+created date
+last modified date
+
+
+3. main product
+id
+name
+total items
+item id - FK
+created date
+last modified date
+
+
+5. items 
+id 
+item image
+item name
+brand name
+qty
+price
+status
+discription
+size chart file/image
+rating and review id - FK
+created date
+last modified date
+
+
+6. size
+id
+material type(enum)
+size type(enum)
+width
+height
+color
+additional demand
+created date
+last modified date
+
+
+7. ratings and reviews
+id 
+rating score (between 0-5)
+discription
+created date
+last modified date
+
+
+8. owner
+id
+name
+phone
+email
+created date
+last modified date
