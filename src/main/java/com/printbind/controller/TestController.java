@@ -10,6 +10,6 @@ public class TestController {
 
     @GetMapping
     String succeedTest(){
-        return "PrintBind WORKING WELL - yes";
+        return "PrintBind WORKING WELL";
     }
 }
