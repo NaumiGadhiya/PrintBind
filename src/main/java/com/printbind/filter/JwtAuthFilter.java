@@ -1,4 +1,4 @@
-package com.printbind.Filter;
+package com.printbind.filter;
 
 import com.printbind.service.JwtService;
 import jakarta.servlet.FilterChain;
