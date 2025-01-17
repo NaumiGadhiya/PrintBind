@@ -1,12 +1,10 @@
 package com.printbind.controller;
 
 import com.printbind.exception.InvalidRequestException;
-import com.printbind.payload.AuthToken;
+import com.printbind.model.AuthToken;
+import com.printbind.payload.LoginPayload;
 import com.printbind.payload.UserPayload;
 import com.printbind.projection.UserProjection;
-import com.printbind.payload.LoginPayload;
-import com.printbind.model.UserInfo;
-import com.printbind.service.JwtService;
 import com.printbind.service.UserInfoService;
 import org.springframework.data.projection.ProjectionFactory;
 import org.springframework.http.ResponseEntity;
@@ -15,21 +13,17 @@ import org.springframework.web.bind.annotation.*;
 
 import javax.validation.Valid;
 import java.util.List;
-import java.util.stream.Collectors;
 
 @RestController
 @RequestMapping("/user")
 public class UserInfoController {
 
     private final UserInfoService userService;
-    private final JwtService jwtService;
     private final ProjectionFactory projectionFactory;
 
     public UserInfoController(UserInfoService userService,
-                              JwtService jwtService,
                               ProjectionFactory projectionFactory) {
         this.userService = userService;
-        this.jwtService = jwtService;
         this.projectionFactory = projectionFactory;
     }
 
@@ -44,14 +38,7 @@ public class UserInfoController {
     }
 
     @PostMapping("/login")
-    public ResponseEntity<AuthToken> authenticate(@RequestBody LoginPayload loginPayload) throws Exception {
-//        UserInfo authenticatedUser = userService.authenticate(loginPayload);
-//
-//        String jwtToken = jwtService.generateToken(authenticatedUser);
-//
-//        AuthToken loginResponse = AuthToken.builder()
-//                .token(jwtToken)
-//                .build();
+    public ResponseEntity<AuthToken> authenticate(@RequestBody LoginPayload loginPayload) {
         return ResponseEntity.ok(userService.authenticate(loginPayload));
     }
 
@@ -59,7 +46,7 @@ public class UserInfoController {
     List<UserProjection> getAll(){
         return userService.getAll().stream()
                 .map(x -> projectionFactory.createProjection(UserProjection.class, x))
-                .collect(Collectors.toList());
+                .toList();
     }
 
     @GetMapping("{id}")

@@ -7,12 +7,20 @@ import java.util.List;
 
 public interface UserProjection {
      String getId();
+
      String getFirstName();
+
      String getLastName();
+
      String getEmail();
+
      Integer getPhone();
+
      Boolean getActive();
+
      List<Address> getAlternativeAddress();
+
      Date getCreatedDate();
+
      Date getLastModifiedDate();
 }

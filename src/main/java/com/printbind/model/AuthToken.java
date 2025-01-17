@@ -1,4 +1,4 @@
-package com.printbind.payload;
+package com.printbind.model;
 
 import lombok.AllArgsConstructor;
 import lombok.Builder;

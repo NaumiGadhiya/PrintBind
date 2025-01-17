@@ -1,8 +1,8 @@
 package com.printbind.service.impl;
 
 import com.printbind.exception.InvalidRequestException;
+import com.printbind.model.AuthToken;
 import com.printbind.model.UserInfo;
-import com.printbind.payload.AuthToken;
 import com.printbind.payload.LoginPayload;
 import com.printbind.payload.UserPayload;
 import com.printbind.repository.UserInfoRepository;
@@ -16,6 +16,7 @@ import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
+import java.util.NoSuchElementException;
 
 @Service
 @Slf4j
@@ -44,12 +45,12 @@ public class UserInfoServiceImpl implements UserInfoService {
         }
         UserInfo user = new UserInfo();
         BeanUtils.copyProperties(userPayload, user, "id", "alternativeAddress", "createdDate", "lastModifiedDate");
-        user.setPassword(passwordEncoder.encode(user.getPassword()));
+        user.setPassword(passwordEncoder.encode(userPayload.getPassword()));
         return userRepository.save(user);
     }
 
     @Override
-    public AuthToken authenticate(LoginPayload loginPayload) throws Exception {
+    public AuthToken authenticate(LoginPayload loginPayload) {
         try {
             authenticationManager.authenticate(new UsernamePasswordAuthenticationToken(loginPayload.getEmail(), loginPayload.getPassword()));
         } catch (Exception ex) {
@@ -65,21 +66,27 @@ public class UserInfoServiceImpl implements UserInfoService {
 
     @Override
     public List<UserInfo> getAll() {
-        return null;
+        return userRepository.findAllByActiveIsTrue();
     }
 
     @Override
     public UserInfo getOne(String id) {
-        return null;
+        return userRepository.findByIdAndActiveIsTrue(id).orElseThrow(() -> new NoSuchElementException("User not found: " + id));
     }
 
     @Override
     public UserInfo change(String id, UserPayload userPayload) {
-        return null;
+        UserInfo existingUser = this.getOne(id);
+        BeanUtils.copyProperties(userPayload, existingUser, "id", "alternativeAddress", "createdDate", "lastModifiedDate");
+        existingUser.setPassword(passwordEncoder.encode(userPayload.getPassword()));
+        return userRepository.save(existingUser);
     }
 
     @Override
     public void delete(String id) {
-
+        UserInfo user = this.getOne(id);
+        if (user != null) {
+            userRepository.deleteById(id);
+        }
     }
 }

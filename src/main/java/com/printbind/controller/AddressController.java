@@ -2,7 +2,9 @@ package com.printbind.controller;
 
 
 import com.printbind.model.Address;
+import com.printbind.projection.AddressProjection;
 import com.printbind.service.AddressService;
+import org.springframework.data.projection.ProjectionFactory;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -12,29 +14,37 @@ import java.util.List;
 public class AddressController {
 
     private final AddressService addressService;
+    private final ProjectionFactory projectionFactory;
 
-    public AddressController(AddressService addressService) {
+    public AddressController(AddressService addressService,
+                             ProjectionFactory projectionFactory) {
         this.addressService = addressService;
+        this.projectionFactory = projectionFactory;
     }
 
     @GetMapping
-    List<Address> getAll(){
-        return addressService.getAll();
+    List<AddressProjection> getAll() {
+        return addressService.getAll().stream()
+                .map(x -> projectionFactory.createProjection(AddressProjection.class, x))
+                .toList();
     }
 
     @GetMapping("{id}")
-    Address getOne(@PathVariable String id){
-        return addressService.getOne(id);
+    AddressProjection getOne(@PathVariable String id) {
+        return projectionFactory.createProjection(AddressProjection.class,
+                addressService.getOne(id));
     }
 
     @PostMapping
-    Address create(@RequestBody Address address){
-        return addressService.create(address);
+    AddressProjection create(@RequestBody Address address) {
+        return projectionFactory.createProjection(AddressProjection.class,
+                addressService.create(address));
     }
 
     @PutMapping("{id}")
-    Address change(@PathVariable String id, @RequestBody Address address){
-        return addressService.change(id, address);
+    AddressProjection change(@PathVariable String id, @RequestBody Address address) {
+        return projectionFactory.createProjection(AddressProjection.class,
+                addressService.change(id, address));
     }
 
     @DeleteMapping
