@@ -37,7 +37,7 @@ public class UserInfoController {
                 userService.signup(userPayload));
     }
 
-    @PostMapping("/login")
+    @PostMapping("/auth")
     public ResponseEntity<AuthToken> authenticate(@RequestBody LoginPayload loginPayload) {
         return ResponseEntity.ok(userService.authenticate(loginPayload));
     }
