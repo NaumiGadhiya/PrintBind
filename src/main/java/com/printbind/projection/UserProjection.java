@@ -1,9 +1,5 @@
 package com.printbind.projection;
 
-import com.printbind.model.Address;
-
-import java.util.Date;
-import java.util.List;
 
 public interface UserProjection {
      String getId();
@@ -17,10 +13,4 @@ public interface UserProjection {
      Integer getPhone();
 
      Boolean getActive();
-
-     List<Address> getAddresses();
-
-     Date getCreatedDate();
-
-     Date getLastModifiedDate();
 }

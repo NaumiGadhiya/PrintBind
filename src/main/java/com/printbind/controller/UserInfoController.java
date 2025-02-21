@@ -3,7 +3,7 @@ package com.printbind.controller;
 import com.printbind.exception.InvalidRequestException;
 import com.printbind.model.response.GlobalResponse;
 import com.printbind.payload.UserPayload;
-import com.printbind.projection.UserProjection;
+import com.printbind.projection.PublicUserProjection;
 import com.printbind.service.UserInfoService;
 import com.printbind.util.GlobalConstant;
 import org.springframework.data.projection.ProjectionFactory;
@@ -34,7 +34,7 @@ public class UserInfoController extends BaseController {
         if (bindingResult.hasErrors()) {
             throw new InvalidRequestException("Validation issues", bindingResult);
         }
-        UserProjection userProjection = projectionFactory.createProjection(UserProjection.class,
+        PublicUserProjection userProjection = projectionFactory.createProjection(PublicUserProjection.class,
                 userService.signup(userPayload));
 
         return ok(userProjection, GlobalConstant.CREATE_SUCCESS_MSG);
@@ -42,8 +42,8 @@ public class UserInfoController extends BaseController {
 
     @GetMapping
     ResponseEntity<GlobalResponse> getAll() {
-        List<UserProjection> users = userService.getAll().stream()
-                .map(x -> projectionFactory.createProjection(UserProjection.class, x))
+        List<PublicUserProjection> users = userService.getAll().stream()
+                .map(x -> projectionFactory.createProjection(PublicUserProjection.class, x))
                 .toList();
         if (users.isEmpty()) {
             return ok(Collections.emptyList(), GlobalConstant.NO_RECORD_FOUND_MSG);
@@ -53,19 +53,19 @@ public class UserInfoController extends BaseController {
 
     @GetMapping("{id}")
     ResponseEntity<GlobalResponse> getOne(@PathVariable Long id) {
-        UserProjection userProjection = projectionFactory.createProjection(UserProjection.class,
+        PublicUserProjection userProjection = projectionFactory.createProjection(PublicUserProjection.class,
                 userService.getOne(id));
         return ok(userProjection, GlobalConstant.RETRIEVE_SUCCESS_MSG);
     }
 
     @PutMapping("{id}")
     ResponseEntity<GlobalResponse> change(@PathVariable Long id, @RequestBody UserPayload user) {
-        UserProjection updatedUser = projectionFactory.createProjection(UserProjection.class,
+        PublicUserProjection updatedUser = projectionFactory.createProjection(PublicUserProjection.class,
                 userService.change(id, user));
         return ok(updatedUser, GlobalConstant.UPDATE_SUCCESS_MSG);
     }
 
-    @DeleteMapping
+    @DeleteMapping("{id}")
     ResponseEntity<GlobalResponse> delete(@PathVariable Long id) {
         userService.delete(id);
         return ok(null, GlobalConstant.DELETE_SUCCESS_MSG);

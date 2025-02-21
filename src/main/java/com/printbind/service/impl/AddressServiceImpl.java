@@ -31,7 +31,7 @@ public class AddressServiceImpl implements AddressService {
         UserInfo user = userInfoService.getOne(Long.parseLong(addressPayload.getUserId()));
 
         Address address = new Address();
-        BeanUtils.copyProperties(addressPayload, address);
+        BeanUtils.copyProperties(addressPayload, address, "userId");
         address.setUser(user);
 
         return addressRepository.save(address);
@@ -51,7 +51,7 @@ public class AddressServiceImpl implements AddressService {
     @Override
     public Address change(String addressId, AddressPayload addressPayload) {
         Address existingAddress = this.getOne(addressId);
-        BeanUtils.copyProperties(addressPayload, existingAddress, "id", "user");
+        BeanUtils.copyProperties(addressPayload, existingAddress, "id", "userId");
         return addressRepository.save(existingAddress);
     }
 
