@@ -1,10 +1,10 @@
 package com.printbind.payload;
 
-import jakarta.persistence.Column;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Data;
 import lombok.NoArgsConstructor;
+
 import javax.validation.constraints.NotEmpty;
 import javax.validation.constraints.NotNull;
 
@@ -34,27 +34,11 @@ public class CreateProductPayload {
     @NotNull(message = "Product quantity can not be null.")
     private int quantity;
 
-    private String Description;
+    private String description;
 
     private String featureAndBenefits;
 
-    // TODO : remaining how to handle file
-//    @Column(name = "size_chart_file")
-//    private File sizeChartFile;
-
-    @Column(name = "sub_product_id")
-    private long mainProductId;
-
-//    @Column(name = "created_by")
-//    private String createdBy;
-//
-//    @Column(name = "created_on")
-//    private Date createdOn;
-//
-//    @Column(name = "modified_by")
-//    private String modifiedBy;
-//
-//    @Column(name = "modified_on")
-//    private Date modifiedOn;
+//    @Column(name = "sub_product_id")
+//    private long mainProductId;
 
 }

@@ -1,22 +1,23 @@
 package com.printbind.controller;
 
 import com.printbind.exception.InvalidRequestException;
-import com.printbind.model.AuthToken;
-import com.printbind.payload.LoginPayload;
+import com.printbind.model.response.GlobalResponse;
 import com.printbind.payload.UserPayload;
 import com.printbind.projection.UserProjection;
 import com.printbind.service.UserInfoService;
+import com.printbind.util.GlobalConstant;
 import org.springframework.data.projection.ProjectionFactory;
 import org.springframework.http.ResponseEntity;
 import org.springframework.validation.BindingResult;
 import org.springframework.web.bind.annotation.*;
 
 import javax.validation.Valid;
+import java.util.Collections;
 import java.util.List;
 
 @RestController
 @RequestMapping("/user")
-public class UserInfoController {
+public class UserInfoController extends BaseController {
 
     private final UserInfoService userService;
     private final ProjectionFactory projectionFactory;
@@ -28,41 +29,45 @@ public class UserInfoController {
     }
 
     @PostMapping("/signup")
-    public UserProjection register(@Valid @RequestBody UserPayload userPayload,
-                                   BindingResult bindingResult) {
+    public ResponseEntity<GlobalResponse> signup(@Valid @RequestBody UserPayload userPayload,
+                                                 BindingResult bindingResult) {
         if (bindingResult.hasErrors()) {
             throw new InvalidRequestException("Validation issues", bindingResult);
         }
-        return projectionFactory.createProjection(UserProjection.class,
+        UserProjection userProjection = projectionFactory.createProjection(UserProjection.class,
                 userService.signup(userPayload));
-    }
 
-    @PostMapping("/auth")
-    public ResponseEntity<AuthToken> authenticate(@RequestBody LoginPayload loginPayload) {
-        return ResponseEntity.ok(userService.authenticate(loginPayload));
+        return ok(userProjection, GlobalConstant.CREATE_SUCCESS_MSG);
     }
 
     @GetMapping
-    List<UserProjection> getAll(){
-        return userService.getAll().stream()
+    ResponseEntity<GlobalResponse> getAll() {
+        List<UserProjection> users = userService.getAll().stream()
                 .map(x -> projectionFactory.createProjection(UserProjection.class, x))
                 .toList();
+        if (users.isEmpty()) {
+            return ok(Collections.emptyList(), GlobalConstant.NO_RECORD_FOUND_MSG);
+        }
+        return ok(users, GlobalConstant.RETRIEVE_SUCCESS_MSG);
     }
 
     @GetMapping("{id}")
-    UserProjection getOne(@PathVariable String id){
-        return projectionFactory.createProjection(UserProjection.class,
+    ResponseEntity<GlobalResponse> getOne(@PathVariable Long id) {
+        UserProjection userProjection = projectionFactory.createProjection(UserProjection.class,
                 userService.getOne(id));
+        return ok(userProjection, GlobalConstant.RETRIEVE_SUCCESS_MSG);
     }
 
     @PutMapping("{id}")
-    UserProjection change(@PathVariable String id, @RequestBody UserPayload user){
-        return projectionFactory.createProjection(UserProjection.class,
+    ResponseEntity<GlobalResponse> change(@PathVariable Long id, @RequestBody UserPayload user) {
+        UserProjection updatedUser = projectionFactory.createProjection(UserProjection.class,
                 userService.change(id, user));
+        return ok(updatedUser, GlobalConstant.UPDATE_SUCCESS_MSG);
     }
 
     @DeleteMapping
-    void delete(@PathVariable String id){
+    ResponseEntity<GlobalResponse> delete(@PathVariable Long id) {
         userService.delete(id);
+        return ok(null, GlobalConstant.DELETE_SUCCESS_MSG);
     }
 }

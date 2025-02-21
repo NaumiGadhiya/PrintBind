@@ -1,17 +1,21 @@
 package com.printbind.controller;
 
 
-import com.printbind.model.Address;
+import com.printbind.model.response.GlobalResponse;
+import com.printbind.payload.AddressPayload;
 import com.printbind.projection.AddressProjection;
 import com.printbind.service.AddressService;
+import com.printbind.util.GlobalConstant;
 import org.springframework.data.projection.ProjectionFactory;
+import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
+import java.util.Collections;
 import java.util.List;
 
 @RestController
 @RequestMapping("/address")
-public class AddressController {
+public class AddressController extends BaseController {
 
     private final AddressService addressService;
     private final ProjectionFactory projectionFactory;
@@ -22,33 +26,43 @@ public class AddressController {
         this.projectionFactory = projectionFactory;
     }
 
+    @PostMapping
+    public ResponseEntity<GlobalResponse> create(@RequestBody AddressPayload addressPayload) {
+        AddressProjection addressProjection = projectionFactory.createProjection(
+                AddressProjection.class, addressService.create(addressPayload));
+        return ok(addressProjection, GlobalConstant.CREATE_SUCCESS_MSG);
+    }
+
     @GetMapping
-    List<AddressProjection> getAll() {
-        return addressService.getAll().stream()
+    public ResponseEntity<GlobalResponse> getAll() {
+        List<AddressProjection> addresses = addressService.getAll().stream()
                 .map(x -> projectionFactory.createProjection(AddressProjection.class, x))
                 .toList();
+
+        if (addresses.isEmpty()) {
+            return ok(Collections.emptyList(), GlobalConstant.NO_RECORD_FOUND_MSG);
+        }
+        return ok(addresses, GlobalConstant.RETRIEVE_SUCCESS_MSG);
     }
 
     @GetMapping("{id}")
-    AddressProjection getOne(@PathVariable String id) {
-        return projectionFactory.createProjection(AddressProjection.class,
-                addressService.getOne(id));
+    public ResponseEntity<GlobalResponse> getOne(@PathVariable String id) {
+        AddressProjection addressProjection = projectionFactory.createProjection(
+                AddressProjection.class, addressService.getOne(id));
+        return ok(addressProjection, GlobalConstant.RETRIEVE_SUCCESS_MSG);
     }
 
-    @PostMapping
-    AddressProjection create(@RequestBody Address address) {
-        return projectionFactory.createProjection(AddressProjection.class,
-                addressService.create(address));
+    @PutMapping("{addressId}")
+    public ResponseEntity<GlobalResponse> change(@PathVariable String addressId,
+                                                 @RequestBody AddressPayload addressPayload) {
+        AddressProjection updatedAddress = projectionFactory.createProjection(
+                AddressProjection.class, addressService.change(addressId, addressPayload));
+        return ok(updatedAddress, GlobalConstant.UPDATE_SUCCESS_MSG);
     }
 
-    @PutMapping("{id}")
-    AddressProjection change(@PathVariable String id, @RequestBody Address address) {
-        return projectionFactory.createProjection(AddressProjection.class,
-                addressService.change(id, address));
-    }
-
-    @DeleteMapping
-    void delete(@PathVariable String id){
+    @DeleteMapping("{id}")
+    public ResponseEntity<GlobalResponse> delete(@PathVariable String id) {
         addressService.delete(id);
+        return ok(null, GlobalConstant.DELETE_SUCCESS_MSG);
     }
 }

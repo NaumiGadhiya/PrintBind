@@ -3,6 +3,7 @@ package com.printbind.controller;
 import com.printbind.model.response.GlobalResponse;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.RestController;
+
 import java.util.Collections;
 
 @RestController

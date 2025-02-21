@@ -18,7 +18,7 @@ public interface UserProjection {
 
      Boolean getActive();
 
-     List<Address> getAlternativeAddress();
+     List<Address> getAddresses();
 
      Date getCreatedDate();
 

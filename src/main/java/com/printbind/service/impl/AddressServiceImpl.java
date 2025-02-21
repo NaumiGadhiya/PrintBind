@@ -1,8 +1,11 @@
 package com.printbind.service.impl;
 
 import com.printbind.model.Address;
+import com.printbind.model.UserInfo;
+import com.printbind.payload.AddressPayload;
 import com.printbind.repository.AddressRepository;
 import com.printbind.service.AddressService;
+import com.printbind.service.UserInfoService;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.BeanUtils;
 import org.springframework.stereotype.Service;
@@ -15,16 +18,22 @@ import java.util.NoSuchElementException;
 public class AddressServiceImpl implements AddressService {
 
     private final AddressRepository addressRepository;
+    private final UserInfoService userInfoService;
 
-    public AddressServiceImpl(AddressRepository addressRepository) {
+    public AddressServiceImpl(AddressRepository addressRepository,
+                              UserInfoService userInfoService) {
         this.addressRepository = addressRepository;
+        this.userInfoService = userInfoService;
     }
 
     @Override
-    public Address create(Address address) {
-        if (address == null) {
-            return null;
-        }
+    public Address create(AddressPayload addressPayload) {
+        UserInfo user = userInfoService.getOne(Long.parseLong(addressPayload.getUserId()));
+
+        Address address = new Address();
+        BeanUtils.copyProperties(addressPayload, address);
+        address.setUser(user);
+
         return addressRepository.save(address);
     }
 
@@ -35,21 +44,20 @@ public class AddressServiceImpl implements AddressService {
 
     @Override
     public Address getOne(String id) {
-        return addressRepository.findById(id).orElseThrow(() -> new NoSuchElementException("Address not found: " + id));
+        return addressRepository.findById(Long.parseLong(id))
+                .orElseThrow(() -> new NoSuchElementException("Address not found with ID: " + id));
     }
 
     @Override
-    public Address change(String id, Address address) {
-        Address existingAddress = this.getOne(id);
-        BeanUtils.copyProperties(address, existingAddress, "id");
+    public Address change(String addressId, AddressPayload addressPayload) {
+        Address existingAddress = this.getOne(addressId);
+        BeanUtils.copyProperties(addressPayload, existingAddress, "id", "user");
         return addressRepository.save(existingAddress);
     }
 
     @Override
     public void delete(String id) {
-        Address existingAddress = this.getOne(id);
-        if (existingAddress != null) {
-            addressRepository.deleteById(id);
-        }
+        Address address = this.getOne(id);
+        addressRepository.delete(address);
     }
 }

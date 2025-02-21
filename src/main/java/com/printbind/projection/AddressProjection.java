@@ -7,8 +7,6 @@ public interface AddressProjection {
 
     String getAddressLine2();
 
-    String getArea();
-
     String getPostcode();
 
     String getCity();
@@ -16,4 +14,6 @@ public interface AddressProjection {
     String getState();
 
     String getCountry();
+
+    String getUserId();
 }

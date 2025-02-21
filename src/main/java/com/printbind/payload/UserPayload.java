@@ -1,6 +1,5 @@
 package com.printbind.payload;
 
-import com.printbind.model.Address;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Data;
@@ -14,12 +13,12 @@ import java.util.List;
 @AllArgsConstructor
 @NoArgsConstructor
 public class UserPayload {
-    @NotBlank
+    @NotBlank(message = "first name must be required")
     private String firstName;
     private String lastName;
     private String email;
     private String password;
     private Integer phone;
     private Boolean active;
-    private List<Address> alternativeAddress;
+    private List<AddressPayload> addresses;
 }

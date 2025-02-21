@@ -4,6 +4,7 @@ import com.printbind.model.error.CustomError;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
+
 import java.util.Collection;
 import java.util.Collections;
 
@@ -16,18 +17,6 @@ public class GlobalResponse {
     private String status;
     private Collection<CustomError> error = Collections.emptyList();
     private String message;
-
-//    public GlobalResponse(Object data, Collection<CustomError> error) {
-//        this.data = data;
-//        this.error = error;
-//        this.status = determineStatus(data, error);
-//    }
-//
-//    public GlobalResponse(Object data, String status, Collection<CustomError> error) {
-//        this.data = data;
-//        this.status = status;
-//        this.error = error;
-//    }
 
     public GlobalResponse(Object data, Collection<CustomError> error, String message) {
         this.data = data;

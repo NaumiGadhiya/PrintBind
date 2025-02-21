@@ -4,18 +4,24 @@ import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
+import org.springframework.data.annotation.CreatedDate;
+import org.springframework.data.annotation.LastModifiedDate;
+import org.springframework.data.jpa.domain.support.AuditingEntityListener;
+
+import java.util.Date;
 
 @Entity
 @Data
 @AllArgsConstructor
 @NoArgsConstructor
 @Table(name = "sub_product_details")
+@EntityListeners(AuditingEntityListener.class)
 public class ProductDetails {
 
     @Id
-    @GeneratedValue(strategy = GenerationType.AUTO)
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
     @Column(name = "sub_product_id")
-    private long id;
+    private Long id;
 
     @Column(name = "product_title")
     private String productTitle;
@@ -24,41 +30,42 @@ public class ProductDetails {
     private String brandName;
 
     @Column(name = "min_price")
-    private double minPrice;
+    private Double minPrice;
 
     @Column(name = "max_price")
-    private double maxPrice;
+    private Double maxPrice;
 
     @Column(name = "quantity")
-    private int quantity;
+    private Integer quantity;
 
     @Column(name = "description")
-    private String Description;
+    private String description;
 
     @Column(name = "feature_and_benefits")
     private String featureAndBenefits;
 
-    // TODO : remaining how to handle file
+    // TODO : remaining to handle in BLOB
 //    @Column(name = "size_chart_file")
-//    private File sizeChartFile;
+//    private byte[] sizeChartFile;
 
-    // TODO : mapping with main product table
+    // TODO : remaining to map with main product table
 //    @Column(name = "sub_product_id")
-//    private long mainProductId;
+//    private Long mainProductId;
 
-//    @Column(name = "created_by")
-//    private String createdBy;
-//
-//    @Column(name = "created_on")
-//    private Date createdOn;
-//
-//    @Column(name = "modified_by")
-//    private String modifiedBy;
-//
-//    @Column(name = "modified_on")
-//    private Date modifiedOn;
-//
-//    @Column(name = "is_deleted")
-//    private Boolean isDeleted;
+    // TODO : remaining to map with rating & review table
+//    @Column(name = "rating_review_id")
+//    private Long ratingReviewId;
+
+    // TODO : remaining to handle in BLOB (can be multiple)
+//    @Column(name = "sub_product_images")
+//    private byte[] subProductImages;
+
+    @Column(name = "created_date", updatable = false)
+    @CreatedDate
+    private Date createdDate;
+
+    @Column(name = "last_modified_date")
+    @LastModifiedDate
+    private Date lastModifiedDate;
 
 }

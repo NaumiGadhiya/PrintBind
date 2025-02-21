@@ -15,6 +15,7 @@ public class ErrorResponse {
     private String code;
     private String message;
     private List<FieldError> errorsList;
+    private boolean isSuccess;
 
     public ErrorResponse(HttpStatus code, String message, List<FieldError> errorsList) {
         this.code = String.valueOf(code);
@@ -22,4 +23,15 @@ public class ErrorResponse {
         this.errorsList = errorsList;
     }
 
+//    public ErrorResponse(String message, String code, boolean isSuccess) {
+//        this.message = message;
+//        this.code = code;
+//        this.isSuccess = isSuccess;
+//    }
+
+    public ErrorResponse(String message, HttpStatus badRequest, boolean isSuccess) {
+        this.message = message;
+        this.code = String.valueOf(badRequest);
+        this.isSuccess = isSuccess;
+    }
 }
