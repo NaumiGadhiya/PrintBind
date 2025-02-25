@@ -1,6 +1,7 @@
 package com.printbind.model.response;
 
 import com.printbind.model.error.CustomError;
+import com.printbind.util.GlobalConstant;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
@@ -29,6 +30,8 @@ public class GlobalResponse {
         if (error != null && !error.isEmpty()) {
             return "Error";
         } else if (data != null) {
+            return "Success";
+        } else if (GlobalConstant.DELETE_SUCCESS_MSG.equals(data)) {
             return "Success";
         } else {
             return "Unknown";
