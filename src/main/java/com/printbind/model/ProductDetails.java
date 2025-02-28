@@ -6,66 +6,66 @@ import lombok.Data;
 import lombok.NoArgsConstructor;
 import org.springframework.data.annotation.CreatedDate;
 import org.springframework.data.annotation.LastModifiedDate;
-import org.springframework.data.jpa.domain.support.AuditingEntityListener;
 
-import java.util.Date;
+import java.math.BigDecimal;
+import java.sql.Date;
+import java.sql.Timestamp;
+import java.time.LocalDateTime;
 
 @Entity
 @Data
 @AllArgsConstructor
 @NoArgsConstructor
-@Table(name = "sub_product_details")
-@EntityListeners(AuditingEntityListener.class)
+@Table(name = "products")
 public class ProductDetails {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    @Column(name = "sub_product_id")
+    @Column(name = "id")
     private Long id;
 
-    @Column(name = "product_title")
-    private String productTitle;
+    @ManyToOne
+    @JoinColumn(name = "category_id", referencedColumnName = "id")
+    private CategoryDetails category;
+
+    @Column(name = "product_name", nullable = false)
+    private String productName;
 
     @Column(name = "brand_name")
     private String brandName;
 
-    @Column(name = "min_price")
-    private Double minPrice;
+    @Column(name = "product_price", nullable = false)
+    private BigDecimal productPrice;
 
-    @Column(name = "max_price")
-    private Double maxPrice;
+    @Column(name = "available_stock", columnDefinition = "INT DEFAULT 0")
+    private Integer availableStock;
 
-    @Column(name = "quantity")
-    private Integer quantity;
+    @Column(name = "product_other_details")
+    private String productOtherDetails;
 
-    @Column(name = "description")
-    private String description;
+    @Column(name = "features_and_benefits")
+    private String featuresAndBenefits;
 
-    @Column(name = "feature_and_benefits")
-    private String featureAndBenefits;
+    @Column(name = "product_image")
+    private byte[] productImage;
 
-    // TODO : remaining to handle in BLOB
-//    @Column(name = "size_chart_file")
-//    private byte[] sizeChartFile;
+    @Column(name = "size_chart")
+    private byte[] sizeChart;
 
-    // TODO : remaining to map with main product table
-//    @Column(name = "sub_product_id")
-//    private Long mainProductId;
+    @Column(name = "contact_no")
+    private String contactNo;
 
-    // TODO : remaining to map with rating & review table
-//    @Column(name = "rating_review_id")
-//    private Long ratingReviewId;
+    @Column(name = "email")
+    private String email;
 
-    // TODO : remaining to handle in BLOB (can be multiple)
-//    @Column(name = "sub_product_images")
-//    private byte[] subProductImages;
+    @Column(name = "longitude")
+    private Double longitude;
 
-    @Column(name = "created_date", updatable = false)
     @CreatedDate
-    private Date createdDate;
+    @Column(name = "created_date", updatable = false, columnDefinition = "TIMESTAMP DEFAULT CURRENT_TIMESTAMP")
+    private LocalDateTime createdDate;
 
-    @Column(name = "last_modified_date")
     @LastModifiedDate
-    private Date lastModifiedDate;
-
+    @Column(name = "updated_date", columnDefinition = "TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP")
+    private LocalDateTime updatedDate;
 }

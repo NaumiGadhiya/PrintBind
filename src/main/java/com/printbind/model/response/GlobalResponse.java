@@ -1,5 +1,6 @@
 package com.printbind.model.response;
 
+import com.fasterxml.jackson.annotation.JsonPropertyOrder;
 import com.printbind.model.error.CustomError;
 import com.printbind.util.GlobalConstant;
 import lombok.Getter;
@@ -12,6 +13,7 @@ import java.util.Collections;
 @Getter
 @Setter
 @NoArgsConstructor
+@JsonPropertyOrder({"status", "message", "error", "data"})
 public class GlobalResponse {
 
     private Object data;

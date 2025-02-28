@@ -1,16 +1,18 @@
 package com.printbind.service;
 
-import com.printbind.model.ProductDetails;
+import com.printbind.model.product.CategoryProductResponse;
 import com.printbind.payload.CreateProductPayload;
 
 public interface ProductDetailsService {
-    ProductDetails create(CreateProductPayload createProductPayload);
+    CategoryProductResponse create(Long categoryId, CreateProductPayload createProductPayload);
 
-    ProductDetails update(Long id, CreateProductPayload createProductPayload);
+    CategoryProductResponse update(Long categoryId, Long productId, CreateProductPayload updateProductPayload);
 
-    void delete(Long id);
+    CategoryProductResponse getAllProducts(Long categoryId);
 
-    ProductDetails product(Long id);
+    CategoryProductResponse getProduct(Long categoryId, Long productId);
 
-    Iterable<ProductDetails> getAllProduct();
+    void delete(Long categoryId, Long productId);
+
+    CategoryProductResponse filteredProduct(Long categoryId, Long productId, String query);
 }

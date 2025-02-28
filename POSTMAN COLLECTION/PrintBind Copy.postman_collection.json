@@ -1,361 +1,798 @@
 {
-	"info": {
-		"_postman_id": "781698b4-aad1-4f76-8688-84de75a0018c",
-		"name": "PrintBind Copy",
-		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
-		"_exporter_id": "27627409",
-		"_collection_link": "https://grey-comet-653110.postman.co/workspace/Team-Workspace~4cef47c6-33c7-4375-8fdf-69a7c1b5ef35/collection/27627409-781698b4-aad1-4f76-8688-84de75a0018c?action=share&source=collection_link&creator=27627409"
-	},
-	"item": [
+	"_type": "export",
+	"__export_format": 4,
+	"__export_date": "2025-02-28T19:03:34.024Z",
+	"__export_source": "insomnia.desktop.app:v10.3.1",
+	"resources": [
 		{
+			"_id": "req_9848f93c79674f56a9a11a78670e7a7f",
+			"parentId": "fld_23e8529f61eb46fab3cfa0245a76cc53",
+			"modified": 1740579855435,
+			"created": 1740579855435,
+			"url": "http://localhost:8088/test",
 			"name": "TEST PRINT BIND",
-			"request": {
-				"auth": {
-					"type": "bearer",
-					"bearer": [
-						{
-							"key": "token",
-							"value": "eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJhYmNAZ21haWwuY29tIiwiaWF0IjoxNzM3MTY1NjAyLCJleHAiOjE3MzcxNjkyMDJ9.2r2-zhyZWRH_t5_PkFjTZoCMa6NgQPC_aGlXdeenTa8",
-							"type": "string"
-						}
-					]
-				},
-				"method": "GET",
-				"header": [],
-				"url": {
-					"raw": "http://localhost:8088/test",
-					"protocol": "http",
-					"host": [
-						"localhost"
-					],
-					"port": "8088",
-					"path": [
-						"test"
-					]
-				}
+			"description": "",
+			"method": "GET",
+			"body": {},
+			"parameters": [],
+			"headers": [],
+			"authentication": {
+				"type": "bearer",
+				"disabled": false,
+				"token": "eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJhYmNAZ21haWwuY29tIiwiaWF0IjoxNzM3MTY1NjAyLCJleHAiOjE3MzcxNjkyMDJ9.2r2-zhyZWRH_t5_PkFjTZoCMa6NgQPC_aGlXdeenTa8",
+				"prefix": ""
 			},
-			"response": []
+			"preRequestScript": "",
+			"metaSortKey": -1740579848799,
+			"isPrivate": false,
+			"afterResponseScript": "",
+			"settingStoreCookies": true,
+			"settingSendCookies": true,
+			"settingDisableRenderRequestBody": false,
+			"settingEncodeUrl": true,
+			"settingRebuildPath": true,
+			"settingFollowRedirects": "global",
+			"_type": "request"
 		},
 		{
-			"name": "TOKEN",
-			"request": {
-				"auth": {
-					"type": "noauth"
-				},
-				"method": "POST",
-				"header": [],
-				"body": {
-					"mode": "raw",
-					"raw": "{\r\n    \"email\":\"abc@gmail.com\",\r\n    \"password\":\"abc@123\"\r\n}",
-					"options": {
-						"raw": {
-							"language": "json"
-						}
-					}
-				},
-				"url": {
-					"raw": "http://localhost:8088/auth/generate-token",
-					"protocol": "http",
-					"host": [
-						"localhost"
-					],
-					"port": "8088",
-					"path": [
-						"auth",
-						"generate-token"
-					]
-				}
+			"_id": "fld_23e8529f61eb46fab3cfa0245a76cc53",
+			"parentId": "wrk_scratchpad",
+			"modified": 1740768445970,
+			"created": 1740579855434,
+			"name": "PrintBind Copy",
+			"description": "",
+			"environment": {
+				"TOKEN": "eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJhYmNAZ21haWwuY29tIiwiaWF0IjoxNzQwNzY4NDMxLCJleHAiOjE3NDA3NzIwMzF9.GBsKd5eFKvIP0TemAomythC53FK4QfsAPeU842sUohg"
 			},
-			"response": []
+			"environmentPropertyOrder": {
+				"&": [
+					"TOKEN"
+				]
+			},
+			"metaSortKey": -1740579848800,
+			"preRequestScript": "",
+			"afterResponseScript": "",
+			"authentication": {},
+			"_type": "request_group"
 		},
 		{
+			"_id": "wrk_scratchpad",
+			"parentId": null,
+			"modified": 1740217040456,
+			"created": 1740217040456,
+			"name": "Scratch Pad",
+			"description": "",
+			"scope": "collection",
+			"_type": "workspace"
+		},
+		{
+			"_id": "req_6dd9a5a0a34e4e599376e5082d953e19",
+			"parentId": "fld_23e8529f61eb46fab3cfa0245a76cc53",
+			"modified": 1740579855437,
+			"created": 1740579855437,
+			"url": "http://localhost:8088/user/signup",
 			"name": "SIGN UP",
-			"request": {
-				"method": "POST",
-				"header": [],
-				"body": {
-					"mode": "raw",
-					"raw": "{\r\n    \"firstName\":\"abc\",\r\n    \"lastName\":\"xyz\",\r\n    \"email\":\"abc3@gmail.com\",\r\n    \"password\":\"abc@123\",\r\n    \"phone\":\"123456789\",\r\n    \"active\":\"true\",\r\n    \"addresses\":[{\r\n        \"addressLine1\":\"123 abc test\",\r\n        \"addressLine2\":\"345 xyz\",\r\n        \"city\":\"surat\",\r\n        \"state\":\"gujarat\",\r\n        \"country\":\"india\"\r\n    }]\r\n}",
-					"options": {
-						"raw": {
-							"language": "json"
-						}
-					}
-				},
-				"url": {
-					"raw": "http://localhost:8088/user/signup",
-					"protocol": "http",
-					"host": [
-						"localhost"
-					],
-					"port": "8088",
-					"path": [
-						"user",
-						"signup"
-					]
-				}
+			"description": "",
+			"method": "POST",
+			"body": {
+				"mimeType": "application/json",
+				"text": "{\r\n    \"firstName\":\"abc\",\r\n    \"lastName\":\"xyz\",\r\n    \"email\":\"abc@gmail.com\",\r\n    \"password\":\"abc@123\",\r\n    \"phone\":\"123456789\",\r\n    \"active\":\"true\"\r\n}"
 			},
-			"response": []
+			"parameters": [],
+			"headers": [
+				{
+					"name": "Content-Type",
+					"value": "application/json"
+				}
+			],
+			"authentication": {},
+			"preRequestScript": "",
+			"metaSortKey": -1740579848798,
+			"isPrivate": false,
+			"afterResponseScript": "",
+			"settingStoreCookies": true,
+			"settingSendCookies": true,
+			"settingDisableRenderRequestBody": false,
+			"settingEncodeUrl": true,
+			"settingRebuildPath": true,
+			"settingFollowRedirects": "global",
+			"_type": "request"
 		},
 		{
+			"_id": "req_0b5d99610ec44c639c24ac621932c753",
+			"parentId": "fld_23e8529f61eb46fab3cfa0245a76cc53",
+			"modified": 1740580012799,
+			"created": 1740579855437,
+			"url": "http://localhost:8088/auth/generate-token",
+			"name": "TOKEN",
+			"description": "",
+			"method": "POST",
+			"body": {
+				"mimeType": "application/json",
+				"text": "{\n    \"email\":\"abc@gmail.com\",\n    \"password\":\"abc@123\"\n}"
+			},
+			"parameters": [],
+			"headers": [
+				{
+					"name": "Content-Type",
+					"value": "application/json"
+				}
+			],
+			"authentication": {},
+			"preRequestScript": "",
+			"metaSortKey": -1740579848797,
+			"isPrivate": false,
+			"pathParameters": [],
+			"afterResponseScript": "",
+			"settingStoreCookies": true,
+			"settingSendCookies": true,
+			"settingDisableRenderRequestBody": false,
+			"settingEncodeUrl": true,
+			"settingRebuildPath": true,
+			"settingFollowRedirects": "global",
+			"_type": "request"
+		},
+		{
+			"_id": "req_8c301e595925444bb2cf1b3359111b39",
+			"parentId": "fld_23e8529f61eb46fab3cfa0245a76cc53",
+			"modified": 1740580883947,
+			"created": 1740579855438,
+			"url": "http://localhost:8088/user ",
 			"name": "USERS",
-			"request": {
-				"auth": {
-					"type": "bearer",
-					"bearer": [
-						{
-							"key": "token",
-							"value": "eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJhYmMxQGdtYWlsLmNvbSIsImlhdCI6MTc0MDE2NjY2NiwiZXhwIjoxNzQwMTcwMjY2fQ.fEPjv23_SLAUB7uZnGJny3Kog_smNDMQ7dZI5HvbWm0",
-							"type": "string"
-						}
-					]
-				},
-				"method": "GET",
-				"header": [],
-				"url": {
-					"raw": "http://localhost:8088/user",
-					"protocol": "http",
-					"host": [
-						"localhost"
-					],
-					"port": "8088",
-					"path": [
-						"user"
-					]
-				}
+			"description": "",
+			"method": "GET",
+			"body": {},
+			"parameters": [],
+			"headers": [],
+			"authentication": {
+				"type": "bearer",
+				"disabled": false,
+				"token": "{{ _.TOKEN }}",
+				"prefix": ""
 			},
-			"response": []
+			"preRequestScript": "",
+			"metaSortKey": -1740579848796,
+			"isPrivate": false,
+			"pathParameters": [],
+			"afterResponseScript": "",
+			"settingStoreCookies": true,
+			"settingSendCookies": true,
+			"settingDisableRenderRequestBody": false,
+			"settingEncodeUrl": true,
+			"settingRebuildPath": true,
+			"settingFollowRedirects": "global",
+			"_type": "request"
 		},
 		{
-			"name": "UPLOD FILE",
-			"request": {
-				"auth": {
-					"type": "bearer",
-					"bearer": [
-						{
-							"key": "token",
-							"value": "{{TOKEN}}",
-							"type": "string"
-						}
-					]
-				},
-				"method": "POST",
-				"header": [],
-				"body": {
-					"mode": "formdata",
-					"formdata": [
-						{
-							"key": "file",
-							"type": "file",
-							"src": "/C:/Users/INDIA/Downloads/JPEG TEST FILE.jpeg"
-						}
-					]
-				},
-				"url": {
-					"raw": "http://localhost:8088/user/profile",
-					"protocol": "http",
-					"host": [
-						"localhost"
-					],
-					"port": "8088",
-					"path": [
-						"user",
-						"profile"
-					],
-					"query": [
-						{
-							"key": "file",
-							"value": null,
-							"disabled": true
-						}
-					]
-				}
-			},
-			"response": []
-		},
-		{
-			"name": "DOWNLOAD FILE",
-			"protocolProfileBehavior": {
-				"disableBodyPruning": true
-			},
-			"request": {
-				"auth": {
-					"type": "bearer",
-					"bearer": [
-						{
-							"key": "token",
-							"value": "{{TOKEN}}",
-							"type": "string"
-						}
-					]
-				},
-				"method": "GET",
-				"header": [],
-				"body": {
-					"mode": "formdata",
-					"formdata": [
-						{
-							"key": "file",
-							"type": "file",
-							"src": "/C:/Users/INDIA/Downloads/JPEG TEST FILE.jpeg"
-						}
-					]
-				},
-				"url": {
-					"raw": "http://localhost:8088/user/profile/6796a457a910205089133d0a",
-					"protocol": "http",
-					"host": [
-						"localhost"
-					],
-					"port": "8088",
-					"path": [
-						"user",
-						"profile",
-						"6796a457a910205089133d0a"
-					],
-					"query": [
-						{
-							"key": "file",
-							"value": null,
-							"disabled": true
-						}
-					]
-				}
-			},
-			"response": []
-		},
-		{
+			"_id": "req_76e5394eff3642ec97c01b366cbc1e19",
+			"parentId": "fld_23e8529f61eb46fab3cfa0245a76cc53",
+			"modified": 1740579855438,
+			"created": 1740579855438,
+			"url": "http://localhost:8088/user/4",
 			"name": "USER",
-			"request": {
-				"auth": {
-					"type": "bearer",
-					"bearer": [
-						{
-							"key": "token",
-							"value": "{{TOKEN}}",
-							"type": "string"
-						}
-					]
-				},
-				"method": "DELETE",
-				"header": [],
-				"url": {
-					"raw": "http://localhost:8088/user/1",
-					"protocol": "http",
-					"host": [
-						"localhost"
-					],
-					"port": "8088",
-					"path": [
-						"user",
-						"1"
-					]
-				}
+			"description": "",
+			"method": "DELETE",
+			"body": {},
+			"parameters": [],
+			"headers": [],
+			"authentication": {
+				"type": "bearer",
+				"disabled": false,
+				"token": "{{TOKEN}}",
+				"prefix": ""
 			},
-			"response": []
+			"preRequestScript": "",
+			"metaSortKey": -1740579848795,
+			"isPrivate": false,
+			"afterResponseScript": "",
+			"settingStoreCookies": true,
+			"settingSendCookies": true,
+			"settingDisableRenderRequestBody": false,
+			"settingEncodeUrl": true,
+			"settingRebuildPath": true,
+			"settingFollowRedirects": "global",
+			"_type": "request"
 		},
 		{
+			"_id": "req_0d3d1bacf1414fd4be776a01233fc6c3",
+			"parentId": "fld_23e8529f61eb46fab3cfa0245a76cc53",
+			"modified": 1740580257072,
+			"created": 1740579855438,
+			"url": "http://localhost:8088/address",
+			"name": "ADDRESSES",
+			"description": "",
+			"method": "GET",
+			"body": {},
+			"parameters": [],
+			"headers": [],
+			"authentication": {
+				"type": "bearer",
+				"disabled": false,
+				"token": "{{TOKEN}}",
+				"prefix": ""
+			},
+			"preRequestScript": "",
+			"metaSortKey": -1740579848794,
+			"isPrivate": false,
+			"afterResponseScript": "",
+			"settingStoreCookies": true,
+			"settingSendCookies": true,
+			"settingDisableRenderRequestBody": false,
+			"settingEncodeUrl": true,
+			"settingRebuildPath": true,
+			"settingFollowRedirects": "global",
+			"_type": "request"
+		},
+		{
+			"_id": "req_1e9517e8f19c42549c79ba58d6ba545a",
+			"parentId": "fld_23e8529f61eb46fab3cfa0245a76cc53",
+			"modified": 1740580851340,
+			"created": 1740579855439,
+			"url": "http://localhost:8088/address",
 			"name": "ADDRESS",
-			"request": {
-				"auth": {
-					"type": "bearer",
-					"bearer": [
-						{
-							"key": "token",
-							"value": "eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJhYmNAZ21haWwuY29tIiwiaWF0IjoxNzQwMzg2NTY1LCJleHAiOjE3NDAzOTAxNjV9.0frOg3gOFVFKgu2rmErKP3E6QeCno1Rx3KCVI_vVoMw",
-							"type": "string"
-						}
-					]
-				},
-				"method": "POST",
-				"header": [],
-				"body": {
-					"mode": "raw",
-					"raw": "{\r\n    \"addressLine1\": \"123 abc\",\r\n    \"addressLine2\": \"345 xyz\",\r\n    \"postcode\": \"2000\",\r\n    \"city\": \"surat\",\r\n    \"state\": \"gujarat\",\r\n    \"country\": \"india\",\r\n    \"userId\": \"1\"\r\n}",
-					"options": {
-						"raw": {
-							"language": "json"
-						}
+			"description": "",
+			"method": "POST",
+			"body": {
+				"mimeType": "application/json",
+				"text": "{\n    \"addressLine1\":\"abc\",\n    \"addressLine2\":\"xyz\",\n    \"postcode\":\"385004\",\n    \"city\":\"surat\",\n    \"state\":\"gujarat\",\n    \"country\":\"india\",\n\t\t\"userId\":\"1\"\n\t\n}\n\n\n"
+			},
+			"parameters": [],
+			"headers": [
+				{
+					"name": "Content-Type",
+					"value": "application/json"
+				}
+			],
+			"authentication": {
+				"type": "bearer",
+				"token": "{{ _.TOKEN }}"
+			},
+			"preRequestScript": "",
+			"metaSortKey": -1740579848793,
+			"isPrivate": false,
+			"pathParameters": [],
+			"afterResponseScript": "",
+			"settingStoreCookies": true,
+			"settingSendCookies": true,
+			"settingDisableRenderRequestBody": false,
+			"settingEncodeUrl": true,
+			"settingRebuildPath": true,
+			"settingFollowRedirects": "global",
+			"_type": "request"
+		},
+		{
+			"_id": "req_4f485c5fdc1f4bf8be1ed3f4213b2cb3",
+			"parentId": "fld_23e8529f61eb46fab3cfa0245a76cc53",
+			"modified": 1740581011796,
+			"created": 1740579855439,
+			"url": "http://localhost:8088/address/1",
+			"name": "ADDRESS",
+			"description": "",
+			"method": "DELETE",
+			"body": {},
+			"parameters": [],
+			"headers": [],
+			"authentication": {
+				"type": "bearer",
+				"disabled": false,
+				"token": "{{TOKEN}}",
+				"prefix": ""
+			},
+			"preRequestScript": "",
+			"metaSortKey": -1740579848792,
+			"isPrivate": false,
+			"pathParameters": [],
+			"afterResponseScript": "",
+			"settingStoreCookies": true,
+			"settingSendCookies": true,
+			"settingDisableRenderRequestBody": false,
+			"settingEncodeUrl": true,
+			"settingRebuildPath": true,
+			"settingFollowRedirects": "global",
+			"_type": "request"
+		},
+		{
+			"_id": "req_82a3cfdf84aa4245919be0fa91fe7943",
+			"parentId": "fld_23e8529f61eb46fab3cfa0245a76cc53",
+			"modified": 1740580876274,
+			"created": 1740579855439,
+			"url": "http://localhost:8088/categories",
+			"name": "GET CATEGORIES",
+			"description": "",
+			"method": "GET",
+			"body": {},
+			"parameters": [],
+			"headers": [],
+			"authentication": {
+				"type": "bearer",
+				"disabled": false,
+				"token": "{{ _.TOKEN }}",
+				"prefix": ""
+			},
+			"preRequestScript": "",
+			"metaSortKey": -1740579848791,
+			"isPrivate": false,
+			"afterResponseScript": "",
+			"settingStoreCookies": true,
+			"settingSendCookies": true,
+			"settingDisableRenderRequestBody": false,
+			"settingEncodeUrl": true,
+			"settingRebuildPath": true,
+			"settingFollowRedirects": "global",
+			"_type": "request"
+		},
+		{
+			"_id": "req_28886c38ca7b4f1bb3f01933e928c1f3",
+			"parentId": "fld_23e8529f61eb46fab3cfa0245a76cc53",
+			"modified": 1740756743953,
+			"created": 1740648498570,
+			"url": "http://localhost:8088/categories/4",
+			"name": "GET CATEGORIES by id",
+			"description": "",
+			"method": "GET",
+			"body": {},
+			"parameters": [],
+			"headers": [],
+			"authentication": {
+				"type": "bearer",
+				"disabled": false,
+				"token": "{{ _.TOKEN }}",
+				"prefix": ""
+			},
+			"preRequestScript": "",
+			"metaSortKey": -1740579848790.5,
+			"isPrivate": false,
+			"pathParameters": [],
+			"afterResponseScript": "",
+			"settingStoreCookies": true,
+			"settingSendCookies": true,
+			"settingDisableRenderRequestBody": false,
+			"settingEncodeUrl": true,
+			"settingRebuildPath": true,
+			"settingFollowRedirects": "global",
+			"_type": "request"
+		},
+		{
+			"_id": "req_5768c37d986440b0960271e899197db8",
+			"parentId": "fld_23e8529f61eb46fab3cfa0245a76cc53",
+			"modified": 1740653087506,
+			"created": 1740579855440,
+			"url": "http://localhost:8088/categories",
+			"name": "CREATE CATEGORY",
+			"description": "",
+			"method": "POST",
+			"body": {
+				"mimeType": "multipart/form-data",
+				"params": [
+					{
+						"name": "categoryName",
+						"value": "hellocategory",
+						"id": "pair_92fcc29410674e70901de1dbdb3ae39d"
+					},
+					{
+						"id": "pair_cff14e324a7c4034bb5f16420e968b83",
+						"name": "image",
+						"value": "",
+						"description": "",
+						"disabled": false,
+						"type": "file",
+						"fileName": "/Users/vishu/Downloads/WhatsApp Image 2025-02-24 at 17.36.41.jpeg"
 					}
-				},
-				"url": {
-					"raw": "http://localhost:8088/address",
-					"protocol": "http",
-					"host": [
-						"localhost"
-					],
-					"port": "8088",
-					"path": [
-						"address"
-					]
-				}
+				]
 			},
-			"response": []
+			"parameters": [
+				{
+					"id": "pair_d1c140f187b841cfb07ceea69ca2970f",
+					"name": "",
+					"value": "",
+					"description": "",
+					"disabled": false
+				}
+			],
+			"headers": [
+				{
+					"name": "Content-Type",
+					"value": "multipart/form-data"
+				}
+			],
+			"authentication": {
+				"type": "bearer",
+				"disabled": false,
+				"token": "{{ _.TOKEN }}",
+				"prefix": ""
+			},
+			"preRequestScript": "",
+			"metaSortKey": -1740579848790,
+			"isPrivate": false,
+			"afterResponseScript": "",
+			"settingStoreCookies": true,
+			"settingSendCookies": true,
+			"settingDisableRenderRequestBody": false,
+			"settingEncodeUrl": true,
+			"settingRebuildPath": true,
+			"settingFollowRedirects": "global",
+			"_type": "request"
 		},
 		{
-			"name": "ADDRESS",
-			"request": {
-				"auth": {
-					"type": "bearer",
-					"bearer": [
-						{
-							"key": "token",
-							"value": "{{TOKEN}}",
-							"type": "string"
-						}
-					]
-				},
-				"method": "GET",
-				"header": [],
-				"url": {
-					"raw": "http://localhost:8088/address",
-					"protocol": "http",
-					"host": [
-						"localhost"
-					],
-					"port": "8088",
-					"path": [
-						"address"
-					]
-				}
+			"_id": "req_51b964f8b7ed429a94e3243da4caf27c",
+			"parentId": "fld_23e8529f61eb46fab3cfa0245a76cc53",
+			"modified": 1740653623446,
+			"created": 1740579855440,
+			"url": "http://localhost:8088/categories/2",
+			"name": "UPDATE CATEGORY",
+			"description": "",
+			"method": "PUT",
+			"body": {
+				"mimeType": "multipart/form-data",
+				"params": [
+					{
+						"name": "image",
+						"value": "",
+						"id": "pair_a69cea9947804fe4bfdbd99089e217fb",
+						"type": "file",
+						"fileName": "/Users/vishu/Documents/Frame 19.png"
+					}
+				]
 			},
-			"response": []
+			"parameters": [],
+			"headers": [
+				{
+					"name": "Content-Type",
+					"value": "multipart/form-data"
+				}
+			],
+			"authentication": {
+				"type": "bearer",
+				"disabled": false,
+				"token": "{{ _.TOKEN }}",
+				"prefix": ""
+			},
+			"preRequestScript": "",
+			"metaSortKey": -1740579848789,
+			"isPrivate": false,
+			"pathParameters": [],
+			"afterResponseScript": "",
+			"settingStoreCookies": true,
+			"settingSendCookies": true,
+			"settingDisableRenderRequestBody": false,
+			"settingEncodeUrl": true,
+			"settingRebuildPath": true,
+			"settingFollowRedirects": "global",
+			"_type": "request"
 		},
 		{
-			"name": "ADDRESS",
-			"request": {
-				"auth": {
-					"type": "bearer",
-					"bearer": [
-						{
-							"key": "token",
-							"value": "{{TOKEN}}",
-							"type": "string"
-						}
-					]
-				},
-				"method": "DELETE",
-				"header": [],
-				"url": {
-					"raw": "http://localhost:8088/address/1",
-					"protocol": "http",
-					"host": [
-						"localhost"
-					],
-					"port": "8088",
-					"path": [
-						"address",
-						"1"
-					]
-				}
+			"_id": "req_96a8494c71454dbe8774ce6e46e47f71",
+			"parentId": "fld_23e8529f61eb46fab3cfa0245a76cc53",
+			"modified": 1740657201613,
+			"created": 1740579855440,
+			"url": "http://localhost:8088/categories/2",
+			"name": "DELETE CATEGORY",
+			"description": "",
+			"method": "DELETE",
+			"body": {},
+			"parameters": [],
+			"headers": [],
+			"authentication": {
+				"type": "bearer",
+				"disabled": false,
+				"token": "{{ _.TOKEN }}",
+				"prefix": ""
 			},
-			"response": []
-		}
-	],
-	"variable": [
+			"preRequestScript": "",
+			"metaSortKey": -1740579848788,
+			"isPrivate": false,
+			"pathParameters": [],
+			"afterResponseScript": "",
+			"settingStoreCookies": true,
+			"settingSendCookies": true,
+			"settingDisableRenderRequestBody": false,
+			"settingEncodeUrl": true,
+			"settingRebuildPath": true,
+			"settingFollowRedirects": "global",
+			"_type": "request"
+		},
 		{
-			"value": "",
-			"type": "default"
+			"_id": "req_195420491a0643f78e245aff6f3e23a6",
+			"parentId": "fld_23e8529f61eb46fab3cfa0245a76cc53",
+			"modified": 1740768671476,
+			"created": 1740579855441,
+			"url": "http://localhost:8088/categories/3/products/1",
+			"name": "GET PRODUCT FROM CATEGORY",
+			"description": "",
+			"method": "GET",
+			"body": {},
+			"parameters": [],
+			"headers": [],
+			"authentication": {
+				"type": "bearer",
+				"disabled": false,
+				"token": "{{ _.TOKEN }}",
+				"prefix": ""
+			},
+			"preRequestScript": "",
+			"metaSortKey": -1740579848787,
+			"isPrivate": false,
+			"pathParameters": [],
+			"afterResponseScript": "",
+			"settingStoreCookies": true,
+			"settingSendCookies": true,
+			"settingDisableRenderRequestBody": false,
+			"settingEncodeUrl": true,
+			"settingRebuildPath": true,
+			"settingFollowRedirects": "global",
+			"_type": "request"
+		},
+		{
+			"_id": "req_c992c65b1b914923b75b4e1077d0a7d9",
+			"parentId": "fld_23e8529f61eb46fab3cfa0245a76cc53",
+			"modified": 1740768581322,
+			"created": 1740768577559,
+			"url": "http://localhost:8088/categories/3/products",
+			"name": "GET ALL PRODUCT FROM CATEGORY",
+			"description": "",
+			"method": "GET",
+			"body": {},
+			"parameters": [],
+			"headers": [],
+			"authentication": {
+				"type": "bearer",
+				"disabled": false,
+				"token": "{{ _.TOKEN }}",
+				"prefix": ""
+			},
+			"preRequestScript": "",
+			"metaSortKey": -1740579848786.5,
+			"isPrivate": false,
+			"pathParameters": [],
+			"afterResponseScript": "",
+			"settingStoreCookies": true,
+			"settingSendCookies": true,
+			"settingDisableRenderRequestBody": false,
+			"settingEncodeUrl": true,
+			"settingRebuildPath": true,
+			"settingFollowRedirects": "global",
+			"_type": "request"
+		},
+		{
+			"_id": "req_42dc56f599e740f38d18c568abf9df97",
+			"parentId": "fld_23e8529f61eb46fab3cfa0245a76cc53",
+			"modified": 1740747102219,
+			"created": 1740579855441,
+			"url": "http://localhost:8088/categories/3/products",
+			"name": "ADD PRODUCT TO CATEGORY",
+			"description": "",
+			"method": "POST",
+			"body": {
+				"mimeType": "text/plain",
+				"text": "{\n    \"productName\": \"Sample Product By Me\",\n    \"productPrice\": 29.99,\n    \"availableStock\": 100,\n    \"productImage\": \"base64encodedImageString==\",\n    \"productOtherDetails\": \"Details of the product\",\n    \"featuresAndBenefits\": \"Some features of the product\",\n    \"brandName\": \"Brand XYZ\",\n    \"sizeChart\": \"base64encodedSizeChartString==\",\n    \"contactNo\": \"1234567890\",\n    \"email\": \"sampleemail@domain.com\",\n    \"longitude\": 12.345678\n}"
+			},
+			"parameters": [],
+			"headers": [
+				{
+					"name": "Content-Type",
+					"value": "application/json"
+				}
+			],
+			"authentication": {
+				"type": "bearer",
+				"disabled": false,
+				"token": "{{ _.TOKEN }}",
+				"prefix": ""
+			},
+			"preRequestScript": "",
+			"metaSortKey": -1740579848786,
+			"isPrivate": false,
+			"pathParameters": [],
+			"afterResponseScript": "",
+			"settingStoreCookies": true,
+			"settingSendCookies": true,
+			"settingDisableRenderRequestBody": false,
+			"settingEncodeUrl": true,
+			"settingRebuildPath": true,
+			"settingFollowRedirects": "global",
+			"_type": "request"
+		},
+		{
+			"_id": "req_6c830b30d4c14a3f8006237ed11189fd",
+			"parentId": "fld_23e8529f61eb46fab3cfa0245a76cc53",
+			"modified": 1740768479624,
+			"created": 1740579855441,
+			"url": "http://localhost:8088/categories/3/products/1",
+			"name": "UPDATE PRODUCT IN CATEGORY",
+			"description": "",
+			"method": "PUT",
+			"body": {
+				"mimeType": "text/plain",
+				"text": "{\n    \"productName\": \"Updated Product Name ???\",\n    \"productPrice\": 39.99,\n    \"availableStock\": 150,\n    \"productImage\": \"base64encodedUpdatedImageString==\",\n    \"productOtherDetails\": \"Updated details of the product\",\n    \"featuresAndBenefits\": \"Updated features of the product\",\n    \"brandName\": \"Updated Brand XYZ\",\n    \"sizeChart\": \"iAgICB9Cn0K\",\n    \"contactNo\": \"0987654321\",\n    \"email\": \"updatedemail@domain.com\",\n    \"longitude\": 13.123456\n}"
+			},
+			"parameters": [],
+			"headers": [
+				{
+					"name": "Content-Type",
+					"value": "application/json"
+				}
+			],
+			"authentication": {
+				"type": "bearer",
+				"disabled": false,
+				"token": "{{ _.TOKEN }}",
+				"prefix": ""
+			},
+			"preRequestScript": "",
+			"metaSortKey": -1740579848785,
+			"isPrivate": false,
+			"pathParameters": [],
+			"afterResponseScript": "",
+			"settingStoreCookies": true,
+			"settingSendCookies": true,
+			"settingDisableRenderRequestBody": false,
+			"settingEncodeUrl": true,
+			"settingRebuildPath": true,
+			"settingFollowRedirects": "global",
+			"_type": "request"
+		},
+		{
+			"_id": "req_1c1fc67bedeb46a4ba9fac6bc7133b67",
+			"parentId": "fld_23e8529f61eb46fab3cfa0245a76cc53",
+			"modified": 1740768656748,
+			"created": 1740579855442,
+			"url": "http://localhost:8088/categories/3/products/1",
+			"name": "DELETE PRODUCT FROM CATEGORY",
+			"description": "",
+			"method": "DELETE",
+			"body": {},
+			"parameters": [],
+			"headers": [],
+			"authentication": {
+				"type": "bearer",
+				"disabled": false,
+				"token": "{{ _.TOKEN }}",
+				"prefix": ""
+			},
+			"preRequestScript": "",
+			"metaSortKey": -1740579848784,
+			"isPrivate": false,
+			"pathParameters": [],
+			"afterResponseScript": "",
+			"settingStoreCookies": true,
+			"settingSendCookies": true,
+			"settingDisableRenderRequestBody": false,
+			"settingEncodeUrl": true,
+			"settingRebuildPath": true,
+			"settingFollowRedirects": "global",
+			"_type": "request"
+		},
+		{
+			"_id": "req_7e470febc5884025957d1218111fa993",
+			"parentId": "fld_23e8529f61eb46fab3cfa0245a76cc53",
+			"modified": 1740768732686,
+			"created": 1740768700447,
+			"url": "http://localhost:8088/rating",
+			"name": "GET RATING",
+			"description": "",
+			"method": "GET",
+			"body": {},
+			"parameters": [],
+			"headers": [],
+			"authentication": {
+				"type": "bearer",
+				"disabled": false,
+				"token": "{{ _.TOKEN }}",
+				"prefix": ""
+			},
+			"preRequestScript": "",
+			"metaSortKey": -1740579848684,
+			"isPrivate": false,
+			"pathParameters": [],
+			"afterResponseScript": "",
+			"settingStoreCookies": true,
+			"settingSendCookies": true,
+			"settingDisableRenderRequestBody": false,
+			"settingEncodeUrl": true,
+			"settingRebuildPath": true,
+			"settingFollowRedirects": "global",
+			"_type": "request"
+		},
+		{
+			"_id": "req_5bf58cb205934a2e94d8667894b8a592",
+			"parentId": "fld_23e8529f61eb46fab3cfa0245a76cc53",
+			"modified": 1740769129748,
+			"created": 1740768710121,
+			"url": "http://localhost:8088/rating",
+			"name": "ADD RATING",
+			"description": "",
+			"method": "POST",
+			"body": {
+				"mimeType": "application/json",
+				"text": "{\n\t\"userId\":\"1\",\n\t\"message\":\"buetufil product\",\n\t\"star\":\"5\"\n}"
+			},
+			"parameters": [],
+			"headers": [
+				{
+					"name": "Content-Type",
+					"value": "application/json"
+				}
+			],
+			"authentication": {
+				"type": "bearer",
+				"disabled": false,
+				"token": "{{ _.TOKEN }}",
+				"prefix": ""
+			},
+			"preRequestScript": "",
+			"metaSortKey": -1740579848634,
+			"isPrivate": false,
+			"pathParameters": [],
+			"afterResponseScript": "",
+			"settingStoreCookies": true,
+			"settingSendCookies": true,
+			"settingDisableRenderRequestBody": false,
+			"settingEncodeUrl": true,
+			"settingRebuildPath": true,
+			"settingFollowRedirects": "global",
+			"_type": "request"
+		},
+		{
+			"_id": "req_6115210c003243b5956822084b5ebf36",
+			"parentId": "fld_23e8529f61eb46fab3cfa0245a76cc53",
+			"modified": 1740769164849,
+			"created": 1740768724226,
+			"url": "http://localhost:8088/rating/filter",
+			"name": "ADD RATING WITH FILTER",
+			"description": "",
+			"method": "GET",
+			"body": {},
+			"parameters": [
+				{
+					"id": "pair_e9f02c6bc26541c48a6071cef7455e9d",
+					"name": "star",
+					"value": "1",
+					"description": "",
+					"disabled": false
+				}
+			],
+			"headers": [],
+			"authentication": {
+				"type": "bearer",
+				"disabled": false,
+				"token": "{{ _.TOKEN }}",
+				"prefix": ""
+			},
+			"preRequestScript": "",
+			"metaSortKey": -1740579848584,
+			"isPrivate": false,
+			"pathParameters": [],
+			"afterResponseScript": "",
+			"settingStoreCookies": true,
+			"settingSendCookies": true,
+			"settingDisableRenderRequestBody": false,
+			"settingEncodeUrl": true,
+			"settingRebuildPath": true,
+			"settingFollowRedirects": "global",
+			"_type": "request"
+		},
+		{
+			"_id": "env_99d30891da4bdcebc63947a8fc17f076de878684",
+			"parentId": "wrk_scratchpad",
+			"modified": 1740217115684,
+			"created": 1740217115684,
+			"name": "Base Environment",
+			"data": {},
+			"dataPropertyOrder": null,
+			"color": null,
+			"isPrivate": false,
+			"metaSortKey": 1740217115684,
+			"environmentType": "kv",
+			"_type": "environment"
+		},
+		{
+			"_id": "jar_99d30891da4bdcebc63947a8fc17f076de878684",
+			"parentId": "wrk_scratchpad",
+			"modified": 1740217115717,
+			"created": 1740217115717,
+			"name": "Default Jar",
+			"cookies": [],
+			"_type": "cookie_jar"
 		}
 	]
 }

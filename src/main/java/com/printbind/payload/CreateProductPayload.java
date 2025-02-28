@@ -7,6 +7,7 @@ import lombok.NoArgsConstructor;
 
 import javax.validation.constraints.NotEmpty;
 import javax.validation.constraints.NotNull;
+import java.math.BigDecimal;
 
 @Data
 @Builder
@@ -14,31 +15,36 @@ import javax.validation.constraints.NotNull;
 @NoArgsConstructor
 public class CreateProductPayload {
 
+    private Long id;
+
     @NotEmpty(message = "Product Title can not be empty.")
     @NotNull(message = "Product Title can not be null.")
-    private String productTitle;
+    private String productName;
 
-    @NotEmpty(message = "Brand name can not be empty.")
-    @NotNull(message = "Brand name can not be null.")
+    @NotEmpty(message = "Category Id can not be empty.")
+    @NotNull(message = "Category Id can not be null.")
+    private Long categoryId;
+
     private String brandName;
 
-    @NotEmpty(message = "Minimun price can not be empty.")
-    @NotNull(message = "Minimun price can not be null.")
-    private double minPrice;
+    @NotEmpty(message = "Product Price Id can not be empty.")
+    @NotNull(message = "Product Price can not be null.")
+    private BigDecimal productPrice;
 
-    @NotEmpty(message = "Maximun price can not be empty.")
-    @NotNull(message = "Maximun price can not be null.")
-    private double maxPrice;
+    private Integer availableStock;
 
-    @NotEmpty(message = "Product quantity can not be empty.")
-    @NotNull(message = "Product quantity can not be null.")
-    private int quantity;
+    private String productOtherDetails;
 
-    private String description;
+    private String featuresAndBenefits;
 
-    private String featureAndBenefits;
+    private String contactNo;
 
-//    @Column(name = "sub_product_id")
-//    private long mainProductId;
+    private String email;
+
+    private Double longitude;
+
+    private String productImage; // In case you want to receive image as Base64 string
+
+    private String sizeChart; // In case you want to receive size chart as Base64 string
 
 }

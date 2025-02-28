@@ -1,91 +1,82 @@
 package com.printbind.controller;
 
-import com.printbind.model.ProductDetails;
-import com.printbind.model.response.GlobalResponse;
+import com.printbind.model.product.CategoryProductResponse;
 import com.printbind.payload.CreateProductPayload;
-import com.printbind.projection.ProductProjection;
 import com.printbind.service.ProductDetailsService;
 import com.printbind.util.GlobalConstant;
-import lombok.extern.slf4j.Slf4j;
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
-import org.springframework.data.projection.ProjectionFactory;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
-import org.springframework.validation.BindingResult;
 import org.springframework.web.bind.annotation.*;
 
 import javax.validation.Valid;
 
 @RestController
-@Slf4j
-@RequestMapping("/product")
-public class ProductDetailsController extends BaseController {
+@RequestMapping("/categories/{categoryId}/products")
+public class ProductDetailsController extends BaseController{
 
-    private final ProjectionFactory projectionFactory;
     private final ProductDetailsService productDetailsService;
 
-    public ProductDetailsController(ProjectionFactory projectionFactory,
-            ProductDetailsService productDetailsService) {
-        this.projectionFactory = projectionFactory;
+    @Autowired
+    public ProductDetailsController(ProductDetailsService productDetailsService) {
         this.productDetailsService = productDetailsService;
     }
 
     /**
-     * Get All Product Details
+     * Get all products in a category
      */
-    @GetMapping("")
-    public ResponseEntity<?> getAllProducts() {
-        Iterable<ProductDetails> products = productDetailsService.getAllProduct();
+    @GetMapping
+    public ResponseEntity<?> getAllProducts(@PathVariable Long categoryId) {
+        CategoryProductResponse products = productDetailsService.getAllProducts(categoryId);
         return ok(products, GlobalConstant.RETRIEVE_SUCCESS_MSG);
     }
 
     /**
-     * Get Specific Product
+     * Get a specific product in a category
      */
-    @GetMapping("{id}")
-    public ResponseEntity<?> getProduct(@PathVariable Long id) {
-        ProductDetails product = productDetailsService.product(id);
+    @GetMapping("/{productId}")
+    public ResponseEntity<?> getProduct(@PathVariable Long categoryId, @PathVariable Long productId) {
+        CategoryProductResponse product = productDetailsService.getProduct(categoryId, productId);
         return ok(product, GlobalConstant.RETRIEVE_SUCCESS_MSG);
     }
 
     /**
-     * Add New Product
+     * Create a new product in a category
      */
-    @PostMapping("")
-    public ResponseEntity<?> createProduct(@Valid @RequestBody CreateProductPayload createProductPayload,
-            BindingResult result) {
-        if (result.hasErrors()) {
-            return ResponseEntity.badRequest().body(result.getAllErrors());
-        }
-
-        ProductProjection productProjection = projectionFactory.createProjection(ProductProjection.class,
-                productDetailsService.create(createProductPayload));
-
-        return ok(productProjection, GlobalConstant.CREATE_SUCCESS_MSG);
+    @PostMapping
+    public ResponseEntity<?> createProduct(@PathVariable Long categoryId,
+                                           @Valid @RequestBody CreateProductPayload createProductPayload) {
+        CategoryProductResponse product = productDetailsService.create(categoryId, createProductPayload);
+        return ok(product, GlobalConstant.CREATE_SUCCESS_MSG);
     }
 
     /**
-     * Update Product
+     * Update a product in a category
      */
-    @PutMapping("{id}")
-    public ResponseEntity<?> updateProduct(@PathVariable Long id,
-            @Valid @RequestBody CreateProductPayload updateProductPayload, BindingResult result) {
-        if (result.hasErrors()) {
-            return ResponseEntity.badRequest().body(result.getAllErrors());
-        }
-
-        ProductProjection productProjection = projectionFactory.createProjection(ProductProjection.class,
-                productDetailsService.update(id, updateProductPayload));
-
-        return ok(productProjection, GlobalConstant.UPDATE_SUCCESS_MSG);
+    @PutMapping("/{productId}")
+    public ResponseEntity<?> updateProduct(@PathVariable Long categoryId,
+                                           @PathVariable Long productId,
+                                           @Valid @RequestBody CreateProductPayload updateProductPayload) {
+        CategoryProductResponse updatedProduct = productDetailsService.update(categoryId, productId, updateProductPayload);
+        return ok(updatedProduct, GlobalConstant.UPDATE_SUCCESS_MSG);
     }
 
     /**
-     * Delete Product
+     * Delete a product from a category
      */
-    @DeleteMapping("{id}")
-    public ResponseEntity<?> deleteProduct(@PathVariable Long id) {
-        productDetailsService.delete(id);
+    @DeleteMapping("/{productId}")
+    public ResponseEntity<?> deleteProduct(@PathVariable Long categoryId, @PathVariable Long productId) {
+        productDetailsService.delete(categoryId, productId);
         return ok(null, GlobalConstant.DELETE_SUCCESS_MSG);
+    }
+
+    /**
+     * Filtered a product in a category
+     */
+    @GetMapping("/{productId}/filter")
+    public ResponseEntity<?> filteredProduct(@PathVariable Long categoryId,
+                                             @PathVariable Long productId,
+                                             @RequestParam String query) {
+        CategoryProductResponse filteredProduct = productDetailsService.filteredProduct(categoryId, productId, query);
+        return ok(filteredProduct, GlobalConstant.RETRIEVE_SUCCESS_MSG);
     }
 }

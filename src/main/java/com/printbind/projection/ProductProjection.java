@@ -1,25 +1,34 @@
 package com.printbind.projection;
 
+import java.math.BigDecimal;
 import java.util.Date;
 
 public interface ProductProjection {
-    Long getId();
+    Long getProductId();
 
-    String getProductTitle();
+    String getProductName();
 
     String getBrandName();
 
-    Double getMinPrice();
+    BigDecimal getProductPrice();
 
-    Double getMaxPrice();
+    Integer getAvailableStock();
 
-    Integer getQuantity();
+    String getProductOtherDetails();
 
-    String getDescription();
+    String getFeaturesAndBenefits();
 
-    String getFeatureAndBenefits();
+    byte[] getProductImage();
+
+    byte[] getSizeChart();
+
+    String getContactNo();
+
+    String getEmail();
+
+    Double getLongitude();
 
     Date getCreatedDate();
 
-    Date getLastModifiedDate();
+    Date getUpdatedDate();
 }
