@@ -1,12 +1,13 @@
 package com.printbind.service;
 
+import com.printbind.model.ProductDetails;
 import com.printbind.model.product.CategoryProductResponse;
 import com.printbind.payload.CreateProductPayload;
 
 public interface ProductDetailsService {
-    CategoryProductResponse create(Long categoryId, CreateProductPayload createProductPayload);
+    CategoryProductResponse create(Long categoryId,ProductDetails productDetailsHolder);
 
-    CategoryProductResponse update(Long categoryId, Long productId, CreateProductPayload updateProductPayload);
+    CategoryProductResponse update(Long categoryId, Long productId,ProductDetails productDetailsHolder);
 
     CategoryProductResponse getAllProducts(Long categoryId);
 

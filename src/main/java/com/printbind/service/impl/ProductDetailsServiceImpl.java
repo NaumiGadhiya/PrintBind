@@ -8,10 +8,17 @@ import com.printbind.payload.CreateProductPayload;
 import com.printbind.repository.CategoryDetailsRepository;
 import com.printbind.repository.ProductDetailsRepository;
 import com.printbind.service.ProductDetailsService;
+
+import jakarta.persistence.Column;
+
 import org.springframework.beans.BeanUtils;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Service;
 
+import java.math.BigDecimal;
+import java.math.RoundingMode;
 import java.time.LocalDateTime;
 import java.util.List;
 import java.util.Optional;
@@ -33,19 +40,38 @@ public class ProductDetailsServiceImpl implements ProductDetailsService {
      * Create a new product and return the CategoryProductResponse
      */
     @Override
-    public CategoryProductResponse create(Long categoryId, CreateProductPayload createProductPayload) {
+    public CategoryProductResponse create(Long categoryId,ProductDetails productDetailsHolder) {
         Optional<CategoryDetails> category = categoryRepository.findById(categoryId);
         if (!category.isPresent()) {
             throw new RuntimeException("Category with ID " + categoryId + " does not exist.");
         }
 
+
         ProductDetails productDetails = new ProductDetails();
-        BeanUtils.copyProperties(createProductPayload, productDetails);
+        // productDetails = productDetailsHolder;
+        BeanUtils.copyProperties(productDetailsHolder, productDetails); //removes data from productDetailsHolder after this
         productDetails.setCategory(category.get());
+
+        //discount logic
+        BigDecimal price = productDetails.getProductPrice();
+        BigDecimal discount = productDetails.getDiscount();
+        BigDecimal hundred = new BigDecimal(100);
+
+        // System.out.println("______");
+
+        // System.out.println(price);
+
+        // System.out.println(discount);
+
+        // System.out.println(hundred);
+        BigDecimal actualPrice = price.subtract(price.multiply(discount)).divide(hundred);
+
+        productDetails.setActualprice(actualPrice);
+       
 
         // Set createdDate for the new product
         productDetails.setCreatedDate(LocalDateTime.now());
-        productDetails.setUpdatedDate(LocalDateTime.now());  // Initially same as createdDate
+        productDetails.setUpdatedDate(LocalDateTime.now()); 
 
         // Save the new product
         productDetailsRepository.save(productDetails);
@@ -61,17 +87,17 @@ public class ProductDetailsServiceImpl implements ProductDetailsService {
      * Update an existing product and return the CategoryProductResponse
      */
     @Override
-    public CategoryProductResponse update(Long categoryId, Long productId, CreateProductPayload updateProductPayload) {
+    public CategoryProductResponse update(Long categoryId, Long productId, ProductDetails existingProduct) {
         Optional<CategoryDetails> category = categoryRepository.findById(categoryId);
         if (!category.isPresent()) {
             throw new RuntimeException("Category with ID " + categoryId + " does not exist.");
         }
+    
 
-        ProductDetails existingProduct = productDetailsRepository.findById(productId)
-                .orElseThrow(() -> new RuntimeException("Product not found with ID " + productId));
+       
 
         // Copy the updated details (excluding id, createdDate, updatedDate fields)
-        BeanUtils.copyProperties(updateProductPayload, existingProduct, "id", "createdDate", "updatedDate");
+        // BeanUtils.copyProperties(existingProduct, existingProduct, "id", "createdDate", "updatedDate");
 
         existingProduct.setCategory(category.get());
 

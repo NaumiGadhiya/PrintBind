@@ -1,12 +1,12 @@
 {
 	"_type": "export",
 	"__export_format": 4,
-	"__export_date": "2025-02-28T19:03:34.024Z",
+	"__export_date": "2025-03-01T18:55:09.041Z",
 	"__export_source": "insomnia.desktop.app:v10.3.1",
 	"resources": [
 		{
-			"_id": "req_9848f93c79674f56a9a11a78670e7a7f",
-			"parentId": "fld_23e8529f61eb46fab3cfa0245a76cc53",
+			"_id": "req_4f2be3d2b5d145aab80396294d527454",
+			"parentId": "fld_549621fd6b7e441995e3ead3d3532b08",
 			"modified": 1740579855435,
 			"created": 1740579855435,
 			"url": "http://localhost:8088/test",
@@ -35,14 +35,14 @@
 			"_type": "request"
 		},
 		{
-			"_id": "fld_23e8529f61eb46fab3cfa0245a76cc53",
+			"_id": "fld_549621fd6b7e441995e3ead3d3532b08",
 			"parentId": "wrk_scratchpad",
-			"modified": 1740768445970,
+			"modified": 1740854424829,
 			"created": 1740579855434,
 			"name": "PrintBind Copy",
 			"description": "",
 			"environment": {
-				"TOKEN": "eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJhYmNAZ21haWwuY29tIiwiaWF0IjoxNzQwNzY4NDMxLCJleHAiOjE3NDA3NzIwMzF9.GBsKd5eFKvIP0TemAomythC53FK4QfsAPeU842sUohg"
+				"TOKEN": "eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJhYmNAZ21haWwuY29tIiwiaWF0IjoxNzQwODU0NDExLCJleHAiOjE3NDA4NTgwMTF9.2CdICEmIG_1ornJBHjgNMqAt4w9KTLVXgtxK2p-Ph7w"
 			},
 			"environmentPropertyOrder": {
 				"&": [
@@ -66,8 +66,8 @@
 			"_type": "workspace"
 		},
 		{
-			"_id": "req_6dd9a5a0a34e4e599376e5082d953e19",
-			"parentId": "fld_23e8529f61eb46fab3cfa0245a76cc53",
+			"_id": "req_4081ceb46f9e4bdaba20a642947c90fe",
+			"parentId": "fld_549621fd6b7e441995e3ead3d3532b08",
 			"modified": 1740579855437,
 			"created": 1740579855437,
 			"url": "http://localhost:8088/user/signup",
@@ -99,8 +99,8 @@
 			"_type": "request"
 		},
 		{
-			"_id": "req_0b5d99610ec44c639c24ac621932c753",
-			"parentId": "fld_23e8529f61eb46fab3cfa0245a76cc53",
+			"_id": "req_dd4e5cf8ecb944a5a63d0b814b57a4da",
+			"parentId": "fld_549621fd6b7e441995e3ead3d3532b08",
 			"modified": 1740580012799,
 			"created": 1740579855437,
 			"url": "http://localhost:8088/auth/generate-token",
@@ -133,8 +133,8 @@
 			"_type": "request"
 		},
 		{
-			"_id": "req_8c301e595925444bb2cf1b3359111b39",
-			"parentId": "fld_23e8529f61eb46fab3cfa0245a76cc53",
+			"_id": "req_0954c9042522494a85728ed816641865",
+			"parentId": "fld_549621fd6b7e441995e3ead3d3532b08",
 			"modified": 1740580883947,
 			"created": 1740579855438,
 			"url": "http://localhost:8088/user ",
@@ -164,8 +164,8 @@
 			"_type": "request"
 		},
 		{
-			"_id": "req_76e5394eff3642ec97c01b366cbc1e19",
-			"parentId": "fld_23e8529f61eb46fab3cfa0245a76cc53",
+			"_id": "req_0b596fd582ba4e8d940debf94dfbaa41",
+			"parentId": "fld_549621fd6b7e441995e3ead3d3532b08",
 			"modified": 1740579855438,
 			"created": 1740579855438,
 			"url": "http://localhost:8088/user/4",
@@ -194,8 +194,8 @@
 			"_type": "request"
 		},
 		{
-			"_id": "req_0d3d1bacf1414fd4be776a01233fc6c3",
-			"parentId": "fld_23e8529f61eb46fab3cfa0245a76cc53",
+			"_id": "req_45db5109f3744104a9394f78f84dfcc2",
+			"parentId": "fld_549621fd6b7e441995e3ead3d3532b08",
 			"modified": 1740580257072,
 			"created": 1740579855438,
 			"url": "http://localhost:8088/address",
@@ -224,8 +224,8 @@
 			"_type": "request"
 		},
 		{
-			"_id": "req_1e9517e8f19c42549c79ba58d6ba545a",
-			"parentId": "fld_23e8529f61eb46fab3cfa0245a76cc53",
+			"_id": "req_9caecc16d3b64cba9549ca1b2a50c49a",
+			"parentId": "fld_549621fd6b7e441995e3ead3d3532b08",
 			"modified": 1740580851340,
 			"created": 1740579855439,
 			"url": "http://localhost:8088/address",
@@ -261,8 +261,8 @@
 			"_type": "request"
 		},
 		{
-			"_id": "req_4f485c5fdc1f4bf8be1ed3f4213b2cb3",
-			"parentId": "fld_23e8529f61eb46fab3cfa0245a76cc53",
+			"_id": "req_211278a6627d4c26adb363b8d35b4628",
+			"parentId": "fld_549621fd6b7e441995e3ead3d3532b08",
 			"modified": 1740581011796,
 			"created": 1740579855439,
 			"url": "http://localhost:8088/address/1",
@@ -292,8 +292,8 @@
 			"_type": "request"
 		},
 		{
-			"_id": "req_82a3cfdf84aa4245919be0fa91fe7943",
-			"parentId": "fld_23e8529f61eb46fab3cfa0245a76cc53",
+			"_id": "req_c7fc98e7b75b4b158d8d579e7cb67a63",
+			"parentId": "fld_549621fd6b7e441995e3ead3d3532b08",
 			"modified": 1740580876274,
 			"created": 1740579855439,
 			"url": "http://localhost:8088/categories",
@@ -322,8 +322,8 @@
 			"_type": "request"
 		},
 		{
-			"_id": "req_28886c38ca7b4f1bb3f01933e928c1f3",
-			"parentId": "fld_23e8529f61eb46fab3cfa0245a76cc53",
+			"_id": "req_afbe6b3ab023429ab3ac91eb443c84a0",
+			"parentId": "fld_549621fd6b7e441995e3ead3d3532b08",
 			"modified": 1740756743953,
 			"created": 1740648498570,
 			"url": "http://localhost:8088/categories/4",
@@ -353,8 +353,8 @@
 			"_type": "request"
 		},
 		{
-			"_id": "req_5768c37d986440b0960271e899197db8",
-			"parentId": "fld_23e8529f61eb46fab3cfa0245a76cc53",
+			"_id": "req_71e083a22b4943e4b7ef6586d75abd5a",
+			"parentId": "fld_549621fd6b7e441995e3ead3d3532b08",
 			"modified": 1740653087506,
 			"created": 1740579855440,
 			"url": "http://localhost:8088/categories",
@@ -414,8 +414,8 @@
 			"_type": "request"
 		},
 		{
-			"_id": "req_51b964f8b7ed429a94e3243da4caf27c",
-			"parentId": "fld_23e8529f61eb46fab3cfa0245a76cc53",
+			"_id": "req_1666986a871a4f54aec5d8b2999f02cb",
+			"parentId": "fld_549621fd6b7e441995e3ead3d3532b08",
 			"modified": 1740653623446,
 			"created": 1740579855440,
 			"url": "http://localhost:8088/categories/2",
@@ -461,8 +461,8 @@
 			"_type": "request"
 		},
 		{
-			"_id": "req_96a8494c71454dbe8774ce6e46e47f71",
-			"parentId": "fld_23e8529f61eb46fab3cfa0245a76cc53",
+			"_id": "req_0f7beec52d63464e892ac444dabbfe2b",
+			"parentId": "fld_549621fd6b7e441995e3ead3d3532b08",
 			"modified": 1740657201613,
 			"created": 1740579855440,
 			"url": "http://localhost:8088/categories/2",
@@ -492,11 +492,11 @@
 			"_type": "request"
 		},
 		{
-			"_id": "req_195420491a0643f78e245aff6f3e23a6",
-			"parentId": "fld_23e8529f61eb46fab3cfa0245a76cc53",
-			"modified": 1740768671476,
+			"_id": "req_43c9dfd3de0c4bcabc693d9947d5bcc2",
+			"parentId": "fld_549621fd6b7e441995e3ead3d3532b08",
+			"modified": 1740770470242,
 			"created": 1740579855441,
-			"url": "http://localhost:8088/categories/3/products/1",
+			"url": "http://localhost:8088/categories/3/products/2",
 			"name": "GET PRODUCT FROM CATEGORY",
 			"description": "",
 			"method": "GET",
@@ -523,8 +523,8 @@
 			"_type": "request"
 		},
 		{
-			"_id": "req_c992c65b1b914923b75b4e1077d0a7d9",
-			"parentId": "fld_23e8529f61eb46fab3cfa0245a76cc53",
+			"_id": "req_ca3d0676930343ddaf09169284b79d04",
+			"parentId": "fld_549621fd6b7e441995e3ead3d3532b08",
 			"modified": 1740768581322,
 			"created": 1740768577559,
 			"url": "http://localhost:8088/categories/3/products",
@@ -554,23 +554,110 @@
 			"_type": "request"
 		},
 		{
-			"_id": "req_42dc56f599e740f38d18c568abf9df97",
-			"parentId": "fld_23e8529f61eb46fab3cfa0245a76cc53",
-			"modified": 1740747102219,
+			"_id": "req_6a3ce6eee2c145f4b07c3ccb5da72cd1",
+			"parentId": "fld_549621fd6b7e441995e3ead3d3532b08",
+			"modified": 1740834489903,
 			"created": 1740579855441,
 			"url": "http://localhost:8088/categories/3/products",
 			"name": "ADD PRODUCT TO CATEGORY",
 			"description": "",
 			"method": "POST",
 			"body": {
-				"mimeType": "text/plain",
-				"text": "{\n    \"productName\": \"Sample Product By Me\",\n    \"productPrice\": 29.99,\n    \"availableStock\": 100,\n    \"productImage\": \"base64encodedImageString==\",\n    \"productOtherDetails\": \"Details of the product\",\n    \"featuresAndBenefits\": \"Some features of the product\",\n    \"brandName\": \"Brand XYZ\",\n    \"sizeChart\": \"base64encodedSizeChartString==\",\n    \"contactNo\": \"1234567890\",\n    \"email\": \"sampleemail@domain.com\",\n    \"longitude\": 12.345678\n}"
+				"mimeType": "multipart/form-data",
+				"params": [
+					{
+						"name": "productName",
+						"value": "producdemohere",
+						"id": "pair_57d4d963946c4430b1626dc013732357"
+					},
+					{
+						"id": "pair_e5c45ccbb03944939b0d46b408bbd259",
+						"name": "brandName",
+						"value": "brandisthis",
+						"description": "",
+						"disabled": false
+					},
+					{
+						"id": "pair_cadcb72328e04e1385d1cadd4a62c682",
+						"name": "productPrice",
+						"value": "1000",
+						"description": "",
+						"disabled": false
+					},
+					{
+						"id": "pair_0f1893ccef6640669fb7817418884dc9",
+						"name": "availableStock",
+						"value": "12",
+						"description": "",
+						"disabled": false
+					},
+					{
+						"id": "pair_af7b23cc27d94c13af9d0f529c74a789",
+						"name": "productOtherDetails",
+						"value": "so many detiles",
+						"description": "",
+						"disabled": false
+					},
+					{
+						"id": "pair_2d49303e62c44548b40f5ab508239e3b",
+						"name": "featuresAndBenefits",
+						"value": "so manyfeature",
+						"description": "",
+						"disabled": false
+					},
+					{
+						"id": "pair_cfa43d6b415f49198def46eb936aa773",
+						"name": "contactNo",
+						"value": "98989898932",
+						"description": "",
+						"disabled": false
+					},
+					{
+						"id": "pair_5ecd258ad5c04193963150fbc5a60918",
+						"name": "email",
+						"value": "cwvirw@gmail.com",
+						"description": "",
+						"disabled": false
+					},
+					{
+						"id": "pair_2eb9132518504aecafc94a19afd8cac4",
+						"name": "longitude",
+						"value": "323",
+						"description": "",
+						"disabled": false
+					},
+					{
+						"id": "pair_0e3794764c014bb8a1d58c6daf069635",
+						"name": "discount",
+						"value": "10",
+						"description": "",
+						"disabled": false
+					},
+					{
+						"id": "pair_46f7304ae2bb4cfea846f86a40269269",
+						"name": "productImage",
+						"value": "",
+						"description": "",
+						"disabled": false,
+						"type": "file",
+						"fileName": "/Users/vishu/Documents/Frame 19.png"
+					},
+					{
+						"id": "pair_cbc5a7b2753641ca875f48e2f08f41ae",
+						"name": "sizeChart",
+						"value": "",
+						"description": "",
+						"disabled": false,
+						"type": "file",
+						"fileName": "/Users/vishu/Documents/Frame 19.png"
+					}
+				]
 			},
 			"parameters": [],
 			"headers": [
 				{
 					"name": "Content-Type",
-					"value": "application/json"
+					"value": "multipart/form-data"
 				}
 			],
 			"authentication": {
@@ -593,23 +680,111 @@
 			"_type": "request"
 		},
 		{
-			"_id": "req_6c830b30d4c14a3f8006237ed11189fd",
-			"parentId": "fld_23e8529f61eb46fab3cfa0245a76cc53",
-			"modified": 1740768479624,
-			"created": 1740579855441,
-			"url": "http://localhost:8088/categories/3/products/1",
+			"_id": "req_2e57a7182aba4969954055052fcc6e4b",
+			"parentId": "fld_549621fd6b7e441995e3ead3d3532b08",
+			"modified": 1740854591476,
+			"created": 1740854390681,
+			"url": "http://localhost:8088/categories/3/products/4",
 			"name": "UPDATE PRODUCT IN CATEGORY",
 			"description": "",
 			"method": "PUT",
 			"body": {
-				"mimeType": "text/plain",
-				"text": "{\n    \"productName\": \"Updated Product Name ???\",\n    \"productPrice\": 39.99,\n    \"availableStock\": 150,\n    \"productImage\": \"base64encodedUpdatedImageString==\",\n    \"productOtherDetails\": \"Updated details of the product\",\n    \"featuresAndBenefits\": \"Updated features of the product\",\n    \"brandName\": \"Updated Brand XYZ\",\n    \"sizeChart\": \"iAgICB9Cn0K\",\n    \"contactNo\": \"0987654321\",\n    \"email\": \"updatedemail@domain.com\",\n    \"longitude\": 13.123456\n}"
+				"mimeType": "multipart/form-data",
+				"params": [
+					{
+						"name": "productName",
+						"value": "producdemohere",
+						"id": "pair_57d4d963946c4430b1626dc013732357",
+						"disabled": true
+					},
+					{
+						"id": "pair_e5c45ccbb03944939b0d46b408bbd259",
+						"name": "brandName",
+						"value": "brandisthis",
+						"description": "",
+						"disabled": true
+					},
+					{
+						"id": "pair_cadcb72328e04e1385d1cadd4a62c682",
+						"name": "productPrice",
+						"value": "1000",
+						"description": "",
+						"disabled": true
+					},
+					{
+						"id": "pair_0f1893ccef6640669fb7817418884dc9",
+						"name": "availableStock",
+						"value": "12",
+						"description": "",
+						"disabled": true
+					},
+					{
+						"id": "pair_af7b23cc27d94c13af9d0f529c74a789",
+						"name": "productOtherDetails",
+						"value": "so many detiles",
+						"description": "",
+						"disabled": true
+					},
+					{
+						"id": "pair_2d49303e62c44548b40f5ab508239e3b",
+						"name": "featuresAndBenefits",
+						"value": "so manyfeature",
+						"description": "",
+						"disabled": true
+					},
+					{
+						"id": "pair_cfa43d6b415f49198def46eb936aa773",
+						"name": "contactNo",
+						"value": "98989898932",
+						"description": "",
+						"disabled": true
+					},
+					{
+						"id": "pair_5ecd258ad5c04193963150fbc5a60918",
+						"name": "email",
+						"value": "changed@gmail.com",
+						"description": "",
+						"disabled": false
+					},
+					{
+						"id": "pair_2eb9132518504aecafc94a19afd8cac4",
+						"name": "longitude",
+						"value": "323",
+						"description": "",
+						"disabled": true
+					},
+					{
+						"id": "pair_0e3794764c014bb8a1d58c6daf069635",
+						"name": "discount",
+						"value": "10",
+						"description": "",
+						"disabled": true
+					},
+					{
+						"id": "pair_46f7304ae2bb4cfea846f86a40269269",
+						"name": "productImage",
+						"value": "",
+						"description": "",
+						"disabled": true,
+						"type": "file",
+						"fileName": "/Users/vishu/Documents/Frame 19.png"
+					},
+					{
+						"id": "pair_cbc5a7b2753641ca875f48e2f08f41ae",
+						"name": "sizeChart",
+						"value": "",
+						"description": "",
+						"disabled": true,
+						"type": "file",
+						"fileName": "/Users/vishu/Documents/Frame 19.png"
+					}
+				]
 			},
 			"parameters": [],
 			"headers": [
 				{
 					"name": "Content-Type",
-					"value": "application/json"
+					"value": "multipart/form-data"
 				}
 			],
 			"authentication": {
@@ -619,7 +794,7 @@
 				"prefix": ""
 			},
 			"preRequestScript": "",
-			"metaSortKey": -1740579848785,
+			"metaSortKey": -1740579848785.5,
 			"isPrivate": false,
 			"pathParameters": [],
 			"afterResponseScript": "",
@@ -632,11 +807,11 @@
 			"_type": "request"
 		},
 		{
-			"_id": "req_1c1fc67bedeb46a4ba9fac6bc7133b67",
-			"parentId": "fld_23e8529f61eb46fab3cfa0245a76cc53",
-			"modified": 1740768656748,
+			"_id": "req_4efe7fe634e94108be20a78f79688516",
+			"parentId": "fld_549621fd6b7e441995e3ead3d3532b08",
+			"modified": 1740854488275,
 			"created": 1740579855442,
-			"url": "http://localhost:8088/categories/3/products/1",
+			"url": "http://localhost:8088/categories/3/products/3",
 			"name": "DELETE PRODUCT FROM CATEGORY",
 			"description": "",
 			"method": "DELETE",
@@ -663,8 +838,8 @@
 			"_type": "request"
 		},
 		{
-			"_id": "req_7e470febc5884025957d1218111fa993",
-			"parentId": "fld_23e8529f61eb46fab3cfa0245a76cc53",
+			"_id": "req_907e3fb1ab1949a1b49f3e6dbd11ef1e",
+			"parentId": "fld_549621fd6b7e441995e3ead3d3532b08",
 			"modified": 1740768732686,
 			"created": 1740768700447,
 			"url": "http://localhost:8088/rating",
@@ -694,9 +869,9 @@
 			"_type": "request"
 		},
 		{
-			"_id": "req_5bf58cb205934a2e94d8667894b8a592",
-			"parentId": "fld_23e8529f61eb46fab3cfa0245a76cc53",
-			"modified": 1740769129748,
+			"_id": "req_1c6fa17156994a7dbd72a97e2fb6d2e2",
+			"parentId": "fld_549621fd6b7e441995e3ead3d3532b08",
+			"modified": 1740770456903,
 			"created": 1740768710121,
 			"url": "http://localhost:8088/rating",
 			"name": "ADD RATING",
@@ -704,7 +879,7 @@
 			"method": "POST",
 			"body": {
 				"mimeType": "application/json",
-				"text": "{\n\t\"userId\":\"1\",\n\t\"message\":\"buetufil product\",\n\t\"star\":\"5\"\n}"
+				"text": "{\n\t\"userId\":\"1\",\n\t\"message\":\"buetufnlibil prbguuvoduct\",\n\t\"star\":\"5\"\n}"
 			},
 			"parameters": [],
 			"headers": [
@@ -733,8 +908,8 @@
 			"_type": "request"
 		},
 		{
-			"_id": "req_6115210c003243b5956822084b5ebf36",
-			"parentId": "fld_23e8529f61eb46fab3cfa0245a76cc53",
+			"_id": "req_348345d8043f441981364843a89730ea",
+			"parentId": "fld_549621fd6b7e441995e3ead3d3532b08",
 			"modified": 1740769164849,
 			"created": 1740768724226,
 			"url": "http://localhost:8088/rating/filter",

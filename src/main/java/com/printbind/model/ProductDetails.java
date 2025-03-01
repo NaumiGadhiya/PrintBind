@@ -46,10 +46,12 @@ public class ProductDetails {
     @Column(name = "features_and_benefits")
     private String featuresAndBenefits;
 
-    @Column(name = "product_image")
+    @Lob
+    @Column(name = "product_image", columnDefinition = "LONGBLOB")
     private byte[] productImage;
 
-    @Column(name = "size_chart")
+    @Lob //if not changed to longblob will not store big images
+    @Column(name = "size_chart", columnDefinition = "LONGBLOB")
     private byte[] sizeChart;
 
     @Column(name = "contact_no")
@@ -60,6 +62,12 @@ public class ProductDetails {
 
     @Column(name = "longitude")
     private Double longitude;
+
+    @Column(name = "discount")
+    private BigDecimal discount;
+
+    @Column(name = "ActualPrice")
+    private BigDecimal actualprice; // actuall selling price for order amout
 
     @CreatedDate
     @Column(name = "created_date", updatable = false, columnDefinition = "TIMESTAMP DEFAULT CURRENT_TIMESTAMP")
