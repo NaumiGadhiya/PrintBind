@@ -1,3 +1,4 @@
+
 {
 	"_type": "export",
 	"__export_format": 4,
@@ -794,5 +795,7 @@
 			"cookies": [],
 			"_type": "cookie_jar"
 		}
-	]
+	],
+	"info": {},
+	"item": []
 }

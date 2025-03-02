@@ -8,8 +8,6 @@ import org.springframework.data.annotation.CreatedDate;
 import org.springframework.data.annotation.LastModifiedDate;
 
 import java.math.BigDecimal;
-import java.sql.Date;
-import java.sql.Timestamp;
 import java.time.LocalDateTime;
 
 @Entity
@@ -36,6 +34,9 @@ public class ProductDetails {
 
     @Column(name = "product_price", nullable = false)
     private BigDecimal productPrice;
+
+    @Column(name = "discount")
+    private Double discount;
 
     @Column(name = "available_stock", columnDefinition = "INT DEFAULT 0")
     private Integer availableStock;
