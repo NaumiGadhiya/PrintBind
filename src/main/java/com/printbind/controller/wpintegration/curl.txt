@@ -1,0 +1,25 @@
+1. Send Wp msg API
+
+curl --location 'http://localhost:8088/whatsapp/send' \
+--header 'Content-Type: application/json' \
+--header 'Authorization: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJkYXJzaEBnbWFpbC5jb20iLCJpYXQiOjE3NDA5ODEzMzMsImV4cCI6MTc0MTM0MTMzM30.y7j8DdEwrilZrKtLaJzODLqa_YBIiv7X771ToLhiHl0' \
+--data '{
+           "to": "+919428616698",
+           "message": "Hello from Spring Boot and Twilio!"
+         }'
+
+
+
+2. Fetch User list
+
+curl --location 'http://localhost:8088/users' \
+--header 'Content-Type: application/json' \
+--header 'Authorization: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJkYXJzaEBnbWFpbC5jb20iLCJpYXQiOjE3NDA5ODEzMzMsImV4cCI6MTc0MTM0MTMzM30.y7j8DdEwrilZrKtLaJzODLqa_YBIiv7X771ToLhiHl0'
+
+
+
+3. Fetch user chat
+
+curl --location 'http://localhost:8088/users' \
+--header 'Content-Type: application/json' \
+--header 'Authorization: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJkYXJzaEBnbWFpbC5jb20iLCJpYXQiOjE3NDA5ODEzMzMsImV4cCI6MTc0MTM0MTMzM30.y7j8DdEwrilZrKtLaJzODLqa_YBIiv7X771ToLhiHl0'
