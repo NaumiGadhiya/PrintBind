@@ -1,15 +1,12 @@
 package com.printbind.controller;
 
 import com.printbind.exception.InvalidRequestException;
-import com.printbind.model.error.CustomError;
 import com.printbind.model.response.GlobalResponse;
 import com.printbind.payload.UserPayload;
 import com.printbind.projection.PublicUserProjection;
 import com.printbind.service.UserInfoService;
 import com.printbind.util.GlobalConstant;
-import org.apache.catalina.User;
 import org.springframework.data.projection.ProjectionFactory;
-import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.validation.BindingResult;
 import org.springframework.web.bind.annotation.*;
@@ -17,7 +14,6 @@ import org.springframework.web.bind.annotation.*;
 import javax.validation.Valid;
 import java.util.Collections;
 import java.util.List;
-import java.util.stream.Collectors;
 
 @RestController
 @RequestMapping("/user")

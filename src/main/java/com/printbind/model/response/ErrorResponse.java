@@ -1,4 +1,4 @@
-package com.printbind.model;
+package com.printbind.model.response;
 
 import lombok.AllArgsConstructor;
 import lombok.Data;

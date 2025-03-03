@@ -2,23 +2,16 @@ package com.printbind.service.impl;
 
 import com.printbind.model.CategoryDetails;
 import com.printbind.model.ProductDetails;
-import com.printbind.model.product.CategoryProductResponse;
-import com.printbind.model.product.ProductResponse;
-import com.printbind.payload.CreateProductPayload;
+import com.printbind.model.response.CategoryProductResponse;
+import com.printbind.model.response.ProductResponse;
 import com.printbind.repository.CategoryDetailsRepository;
 import com.printbind.repository.ProductDetailsRepository;
 import com.printbind.service.ProductDetailsService;
-
-import jakarta.persistence.Column;
-
 import org.springframework.beans.BeanUtils;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.http.HttpStatus;
-import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Service;
 
 import java.math.BigDecimal;
-import java.math.RoundingMode;
 import java.time.LocalDateTime;
 import java.util.List;
 import java.util.Optional;

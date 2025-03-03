@@ -1,4 +1,4 @@
-package com.printbind.model.product;
+package com.printbind.model.response;
 
 import lombok.Data;
 

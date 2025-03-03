@@ -1,7 +1,7 @@
 package com.printbind.handler;
 
 import com.printbind.exception.InvalidRequestException;
-import com.printbind.model.ErrorResponse;
+import com.printbind.model.response.ErrorResponse;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;

@@ -1,11 +1,8 @@
 package com.printbind.controller;
 
-import com.printbind.model.CategoryDetails;
 import com.printbind.model.ProductDetails;
-import com.printbind.model.product.CategoryProductResponse;
-import com.printbind.payload.CreateProductPayload;
+import com.printbind.model.response.CategoryProductResponse;
 import com.printbind.repository.ProductDetailsRepository;
-import com.printbind.service.CategoryDetailsService;
 import com.printbind.service.ProductDetailsService;
 import com.printbind.util.GlobalConstant;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -16,10 +13,6 @@ import org.springframework.web.multipart.MultipartFile;
 
 import java.io.IOException;
 import java.math.BigDecimal;
-import java.time.LocalDateTime;
-import java.util.Optional;
-
-import javax.validation.Valid;
 
 @RestController
 @RequestMapping("/categories/{categoryId}/products")

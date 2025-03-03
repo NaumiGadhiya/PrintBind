@@ -1,7 +1,7 @@
 package com.printbind.controller;
 
-import com.printbind.model.ErrorResponse;
 import com.printbind.model.UserInfo;
+import com.printbind.model.response.ErrorResponse;
 import com.printbind.service.UserInfoService;
 import org.apache.tika.Tika;
 import org.springframework.core.io.InputStreamResource;

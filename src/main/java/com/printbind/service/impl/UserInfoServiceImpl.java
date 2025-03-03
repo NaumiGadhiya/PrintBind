@@ -2,9 +2,9 @@ package com.printbind.service.impl;
 
 import com.printbind.exception.InvalidRequestException;
 import com.printbind.model.Address;
-import com.printbind.model.ErrorResponse;
 import com.printbind.model.ImageFile;
 import com.printbind.model.UserInfo;
+import com.printbind.model.response.ErrorResponse;
 import com.printbind.payload.UserPayload;
 import com.printbind.repository.ImageRepository;
 import com.printbind.repository.UserInfoRepository;

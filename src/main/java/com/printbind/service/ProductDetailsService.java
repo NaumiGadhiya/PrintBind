@@ -1,8 +1,7 @@
 package com.printbind.service;
 
 import com.printbind.model.ProductDetails;
-import com.printbind.model.product.CategoryProductResponse;
-import com.printbind.payload.CreateProductPayload;
+import com.printbind.model.response.CategoryProductResponse;
 
 public interface ProductDetailsService {
     CategoryProductResponse create(Long categoryId,ProductDetails productDetailsHolder);

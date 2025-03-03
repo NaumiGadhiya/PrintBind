@@ -8,8 +8,6 @@ import org.springframework.data.annotation.CreatedDate;
 import org.springframework.data.annotation.LastModifiedDate;
 
 import java.math.BigDecimal;
-import java.sql.Date;
-import java.sql.Timestamp;
 import java.time.LocalDateTime;
 
 @Entity
@@ -67,8 +65,7 @@ public class ProductDetails {
     private BigDecimal discount;
 
     @Column(name = "ActualPrice")
-    private BigDecimal actualprice; // actuall selling price for order amout
-
+    private BigDecimal actualprice; // actual selling price for order amount
     @CreatedDate
     @Column(name = "created_date", updatable = false, columnDefinition = "TIMESTAMP DEFAULT CURRENT_TIMESTAMP")
     private LocalDateTime createdDate;

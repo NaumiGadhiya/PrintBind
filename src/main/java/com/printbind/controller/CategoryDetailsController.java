@@ -1,8 +1,7 @@
 package com.printbind.controller;
 
 import com.printbind.model.CategoryDetails;
-import com.printbind.model.category.CategoryResponse;
-import com.printbind.model.product.CategoryProductResponse;
+import com.printbind.model.response.CategoryResponse;
 import com.printbind.payload.CreateCategoryPayload;
 import com.printbind.projection.CategoryProjection;
 import com.printbind.service.CategoryDetailsService;
@@ -41,45 +40,44 @@ public class CategoryDetailsController extends BaseController {
         return ok(categories, GlobalConstant.RETRIEVE_SUCCESS_MSG);  // Assuming `ok` method is defined elsewhere
     }
 
-@GetMapping("{categoryId}")
-public ResponseEntity<?> getCategory(@PathVariable("categoryId") Long categoryId) {
-    CategoryDetails category = categoryDetailsService.getCategoryById(categoryId);
+    @GetMapping("{categoryId}")
+    public ResponseEntity<?> getCategory(@PathVariable("categoryId") Long categoryId) {
+        CategoryDetails category = categoryDetailsService.getCategoryById(categoryId);
 
-    // Handle null image
-    String base64Image = (category.getImage() != null) 
-        ? Base64.getEncoder().encodeToString(category.getImage()) 
-        : null;  // Or you can set a default placeholder image
+        // Handle null image
+        String base64Image = (category.getImage() != null)
+                ? Base64.getEncoder().encodeToString(category.getImage())
+                : null;  // Or you can set a default placeholder image
 
-    CategoryResponse response = new CategoryResponse(
-            category.getId(),
-            category.getCategoryName(),
-            base64Image,
-            category.getItemCount()
-    );
+        CategoryResponse response = new CategoryResponse(
+                category.getId(),
+                category.getCategoryName(),
+                base64Image,
+                category.getItemCount()
+        );
 
-    return ResponseEntity.ok(response);
-}
-
-    @PostMapping(value = "", consumes = {"multipart/form-data"})
-public ResponseEntity<?> createCategoryWithImage(
-        @RequestParam("categoryName") String categoryName,
-        @RequestParam("image") MultipartFile image) {
-
-    CreateCategoryPayload payload = new CreateCategoryPayload();
-    payload.setCategoryName(categoryName);
-    
-    try {
-        payload.setImage(image.getBytes()); 
-    } catch (IOException e) {
-        return ResponseEntity.badRequest().body("Error processing image file");
+        return ResponseEntity.ok(response);
     }
 
-    CategoryProjection categoryProjection = projectionFactory.createProjection(CategoryProjection.class,
-            categoryDetailsService.createCategory(payload));
+    @PostMapping(value = "", consumes = {"multipart/form-data"})
+    public ResponseEntity<?> createCategoryWithImage(
+            @RequestParam("categoryName") String categoryName,
+            @RequestParam("image") MultipartFile image) {
 
-    return ok(categoryProjection, GlobalConstant.CREATE_SUCCESS_MSG);
-}
+        CreateCategoryPayload payload = new CreateCategoryPayload();
+        payload.setCategoryName(categoryName);
 
+        try {
+            payload.setImage(image.getBytes());
+        } catch (IOException e) {
+            return ResponseEntity.badRequest().body("Error processing image file");
+        }
+
+        CategoryProjection categoryProjection = projectionFactory.createProjection(CategoryProjection.class,
+                categoryDetailsService.createCategory(payload));
+
+        return ok(categoryProjection, GlobalConstant.CREATE_SUCCESS_MSG);
+    }
 
     /**
      * Update Category by ID (handles both category name and image)

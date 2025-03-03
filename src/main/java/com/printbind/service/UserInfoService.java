@@ -1,9 +1,7 @@
 package com.printbind.service;
 
-import com.printbind.model.AuthToken;
-import com.printbind.model.ErrorResponse;
+import com.printbind.model.response.ErrorResponse;
 import com.printbind.model.UserInfo;
-import com.printbind.payload.LoginPayload;
 import com.printbind.payload.UserPayload;
 import org.springframework.web.multipart.MultipartFile;
 
