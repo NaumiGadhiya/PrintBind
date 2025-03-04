@@ -162,4 +162,22 @@ BigDecimal discount = product.getDiscount()
         return orderRepository.findById(orderId)
                 .orElseThrow(() -> new RuntimeException("Order not found with ID: " + orderId));
     }
+
+    @Override
+    @Transactional
+    public List<Order> getAllOrders() {
+        return orderRepository.findAll();
+    }
+    @Override
+    @Transactional
+    public List<Long> getAllOrderIdsForUser(Long userId) {
+        return orderRepository.findOrderIdsByUserId(userId);
+    }
+    
+    @Override
+    @Transactional
+    public List<Order> getOrdersByIds(List<Long> orderIds) {
+        return orderRepository.findAllById(orderIds);
+    }
+    
 }

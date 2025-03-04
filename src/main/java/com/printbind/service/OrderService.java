@@ -1,5 +1,7 @@
 package com.printbind.service;
 
+import java.util.List;
+
 import com.printbind.model.Order;
 
 public interface OrderService {
@@ -8,4 +10,10 @@ public interface OrderService {
     void deleteOrder(Long orderId);
 
     Order getOrderById(Long orderId);
+
+    List<Long> getAllOrderIdsForUser(Long userId);
+
+   List<Order> getOrdersByIds(List<Long> orderIds);
+      
+    List<Order> getAllOrders();
 }
