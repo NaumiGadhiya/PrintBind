@@ -58,7 +58,7 @@ public ResponseEntity<?> getAllOrderForUser(@RequestBody Map<String, Long> reque
     // will need to change it to @RequestBody instead of Map<String, Long>  to custom
     Long userId = requestData.get("userId");
 
-if(userId.isEmpty()){
+if(userId == null){
             return ResponseEntity.badRequest().body("No userId fround in body");
 
 }
