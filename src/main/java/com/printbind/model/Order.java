@@ -23,7 +23,7 @@ public class Order {
 
     private Long userId;
 
-    private String status;
+    private String status = "processing";
 
     private double orderAmount;
 

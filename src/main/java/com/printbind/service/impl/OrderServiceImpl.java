@@ -79,13 +79,13 @@ public class OrderServiceImpl implements OrderService {
             }
 
             // Calculate price after discount
-BigDecimal discount = product.getDiscount()
+            BigDecimal discount = product.getDiscount()
                             .divide(BigDecimal.valueOf(100))  // Convert percentage to fraction
                             .multiply(product.getProductPrice());  
 
                             BigDecimal finalPrice = product.getProductPrice().subtract(discount)  // Correct subtraction using BigDecimal
                             .multiply(BigDecimal.valueOf(cartItem.getQuantity()));  
-   totalAmount += finalPrice.doubleValue();
+             totalAmount += finalPrice.doubleValue();
         }
 
         // Deduct stock & collect updated products
@@ -173,7 +173,7 @@ BigDecimal discount = product.getDiscount()
     public List<Long> getAllOrderIdsForUser(Long userId) {
         return orderRepository.findOrderIdsByUserId(userId);
     }
-    
+
     @Override
     @Transactional
     public List<Order> getOrdersByIds(List<Long> orderIds) {

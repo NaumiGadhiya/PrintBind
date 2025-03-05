@@ -1,7 +1,5 @@
 package com.printbind.util;
 
-import org.springframework.stereotype.Component;
-
 public final class GlobalConstant {
 
     public static final String CREATE_SUCCESS_MSG = "Created successfully";

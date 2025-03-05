@@ -41,6 +41,9 @@ public class UserInfo implements UserDetails {
     @Column(nullable = false, unique = true)
     private String email;
 
+    @Column(name = "is_admin")
+    private Integer isAdmin;
+
     private Integer phone;
 
     @Column(nullable = false)
