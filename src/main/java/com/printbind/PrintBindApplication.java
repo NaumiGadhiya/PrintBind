@@ -6,6 +6,7 @@ import org.springframework.data.jpa.repository.config.EnableJpaAuditing;
 
 @EnableJpaAuditing
 @SpringBootApplication
+@EnableScheduling // Enables scheduled tasks ( for notification setting status midnight daily)
 public class PrintBindApplication {
 
     public static void main(String[] args) {
