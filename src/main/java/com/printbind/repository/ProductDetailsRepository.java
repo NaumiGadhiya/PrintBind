@@ -1,18 +1,25 @@
 package com.printbind.repository;
 
-import com.printbind.model.ProductDetails;
-import com.printbind.model.CategoryDetails;
+import java.util.List;
+import java.util.Optional;
+
+import org.springframework.data.jpa.repository.EntityGraph;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Query;
+import org.springframework.stereotype.Repository;
 
-import java.util.Optional;
-import java.util.List;
+import com.printbind.model.CategoryDetails;
+import com.printbind.model.ProductDetails;
 
+@Repository
 public interface ProductDetailsRepository extends JpaRepository<ProductDetails, Long> {
 
-    // Corrected query to find by category details
     List<ProductDetails> findByCategory(CategoryDetails category);
 
     @Query("SELECT p FROM ProductDetails p WHERE p.id = :productId AND p.category.id = :categoryId")
     Optional<ProductDetails> findByIdAndCategoryId(Long productId, Long categoryId);
+
+    // Add this method to fetch product with images eagerly
+    @EntityGraph(attributePaths = {"images"})
+    Optional<ProductDetails> findById(Long id);
 }

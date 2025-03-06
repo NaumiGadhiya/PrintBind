@@ -1,8 +1,10 @@
 package com.printbind.controller;
 
 import com.printbind.model.ProductDetails;
+import com.printbind.model.ProductImage;
 import com.printbind.model.response.CategoryProductResponse;
 import com.printbind.repository.ProductDetailsRepository;
+import com.printbind.repository.ProductImageRepository;
 import com.printbind.service.ProductDetailsService;
 import com.printbind.util.GlobalConstant;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -13,18 +15,27 @@ import org.springframework.web.multipart.MultipartFile;
 
 import java.io.IOException;
 import java.math.BigDecimal;
+import java.time.LocalDateTime;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Optional;
 
 @RestController
 @RequestMapping("/categories/{categoryId}/products")
-public class ProductDetailsController extends BaseController{
+public class ProductDetailsController extends BaseController {
 
     private final ProductDetailsService productDetailsService;
     private final ProductDetailsRepository productDetailsRepository;
+    private final ProductImageRepository productImageRepository;
 
     @Autowired
-    public ProductDetailsController(ProductDetailsService productDetailsService,ProductDetailsRepository productDetailsRepository ) {
+    public ProductDetailsController(
+            ProductDetailsService productDetailsService,
+            ProductDetailsRepository productDetailsRepository,
+            ProductImageRepository productImageRepository) {
         this.productDetailsService = productDetailsService;
         this.productDetailsRepository = productDetailsRepository;
+        this.productImageRepository = productImageRepository;
     }
 
     /**
@@ -46,53 +57,70 @@ public class ProductDetailsController extends BaseController{
     }
 
     /**
-     * Create a new product in a category
+     * Create a new product in a category with multiple images
      */
-    // @PostMapping
-    // public ResponseEntity<?> createProduct(@PathVariable Long categoryId,
-    //                                        @Valid @RequestBody CreateProductPayload createProductPayload) {
-    //     CategoryProductResponse product = productDetailsService.create(categoryId, createProductPayload);
-    //     return ok(product, GlobalConstant.CREATE_SUCCESS_MSG);
-    // }
-
     @PostMapping
     public ResponseEntity<?> createProduct(
-        @PathVariable Long categoryId,
+            @PathVariable Long categoryId,
             @RequestParam("productName") String productName,
             @RequestParam(value = "brandName", required = false) String brandName,
             @RequestParam("productMinPrice") BigDecimal productMinPrice,
             @RequestParam("productMaxPrice") BigDecimal productMaxPrice,
             @RequestParam(value = "productOtherDetails", required = false) String productOtherDetails,
             @RequestParam(value = "featuresAndBenefits", required = false) String featuresAndBenefits,
-            @RequestParam(value = "productImage", required = true) MultipartFile productImage,
+            @RequestParam(value = "productImages", required = false) List<MultipartFile> productImages,
             @RequestParam(value = "sizeChart", required = false) MultipartFile sizeChart) {
 
-    byte[] productImageBytes = null;
-    byte[] sizeChartBytes = null;
-
-    try {
-        if (productImage != null && !productImage.isEmpty()) {
-            productImageBytes = productImage.getBytes();
+        byte[] sizeChartBytes = null;
+        try {
+            if (sizeChart != null && !sizeChart.isEmpty()) {
+                sizeChartBytes = sizeChart.getBytes();
+            }
+        } catch (IOException e) {
+            return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR)
+                    .body("Error processing size chart file: " + e.getMessage());
         }
-        if (sizeChart != null && !sizeChart.isEmpty()) {
-            sizeChartBytes = sizeChart.getBytes();
+
+        ProductDetails productDetailsHolder = new ProductDetails();
+        productDetailsHolder.setProductName(productName);
+        productDetailsHolder.setProductMinPrice(productMinPrice);
+        productDetailsHolder.setProductMaxPrice(productMaxPrice);
+        productDetailsHolder.setBrandName(brandName);
+        productDetailsHolder.setProductOtherDetails(productOtherDetails);
+        productDetailsHolder.setFeaturesAndBenefits(featuresAndBenefits);
+        productDetailsHolder.setSizeChart(sizeChartBytes);
+
+        // Process the product images
+        List<ProductImage> imagesList = new ArrayList<>();
+        if (productImages != null && !productImages.isEmpty()) {
+            try {
+                boolean isFirst = true;
+                for (MultipartFile imageFile : productImages) {
+                    if (!imageFile.isEmpty()) {
+                        ProductImage productImage = new ProductImage();
+                        productImage.setImageData(imageFile.getBytes());
+                        productImage.setImageName(imageFile.getOriginalFilename());
+                        productImage.setImageType(imageFile.getContentType());
+                        productImage.setPrimary(isFirst); // First image is primary by default
+                        productImage.setCreatedDate(LocalDateTime.now());
+                        productImage.setUpdatedDate(LocalDateTime.now());
+                        
+                        imagesList.add(productImage);
+                        isFirst = false;
+                        
+                        // For backward compatibility
+                        if (isFirst) {
+                            productDetailsHolder.setProductImage(imageFile.getBytes());
+                        }
+                    }
+                }
+            } catch (IOException e) {
+                return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR)
+                        .body("Error processing image files: " + e.getMessage());
+            }
         }
-    } catch (IOException e) {
-        return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR)
-                .body("Error processing image files: " + e.getMessage());
-    }
 
-    ProductDetails productDetailsHolder = new ProductDetails();
-    productDetailsHolder.setProductName(productName);
-    productDetailsHolder.setProductMinPrice(productMinPrice);
-    productDetailsHolder.setProductMaxPrice(productMaxPrice);
-    productDetailsHolder.setBrandName(brandName);
-    productDetailsHolder.setProductOtherDetails(productOtherDetails);
-    productDetailsHolder.setFeaturesAndBenefits(featuresAndBenefits);
-    productDetailsHolder.setProductImage(productImageBytes);
-    productDetailsHolder.setSizeChart(sizeChartBytes);
-
-        CategoryProductResponse product = productDetailsService.create(categoryId,productDetailsHolder);
+        CategoryProductResponse product = productDetailsService.createWithImages(categoryId, productDetailsHolder, imagesList);
         return ok(product, GlobalConstant.CREATE_SUCCESS_MSG);
     }
 
@@ -100,49 +128,101 @@ public class ProductDetailsController extends BaseController{
      * Update a product in a category
      */
     @PutMapping("/{productId}")
-public ResponseEntity<?> updateProduct(
-        @PathVariable("categoryId") Long categoryId,
-        @PathVariable("productId") Long productId,
-        @RequestParam(value = "productName", required = false) String productName,
-        @RequestParam(value = "brandName", required = false) String brandName,
-        @RequestParam(value = "productMinPrice", required = false) BigDecimal productMinPrice,
-        @RequestParam(value = "productMaxPrice", required = false) BigDecimal productMaxPrice,
-        @RequestParam(value = "productOtherDetails", required = false) String productOtherDetails,
-        @RequestParam(value = "featuresAndBenefits", required = false) String featuresAndBenefits,
-        @RequestParam(value = "productImage", required = false) MultipartFile productImage,
-        @RequestParam(value = "sizeChart", required = false) MultipartFile sizeChart
-) {
+    public ResponseEntity<?> updateProduct(
+            @PathVariable("categoryId") Long categoryId,
+            @PathVariable("productId") Long productId,
+            @RequestParam(value = "productName", required = false) String productName,
+            @RequestParam(value = "brandName", required = false) String brandName,
+            @RequestParam(value = "productMinPrice", required = false) BigDecimal productMinPrice,
+            @RequestParam(value = "productMaxPrice", required = false) BigDecimal productMaxPrice,
+            @RequestParam(value = "productOtherDetails", required = false) String productOtherDetails,
+            @RequestParam(value = "featuresAndBenefits", required = false) String featuresAndBenefits,
+            @RequestParam(value = "productImages", required = false) List<MultipartFile> productImages,
+            @RequestParam(value = "sizeChart", required = false) MultipartFile sizeChart,
+            @RequestParam(value = "removeImageIds", required = false) List<Long> removeImageIds,
+            @RequestParam(value = "primaryImageId", required = false) Long primaryImageId
+    ) {
+        // Update fields only if they are provided in the request
+        ProductDetails existingProduct = productDetailsRepository.findById(productId)
+                .orElseThrow(() -> new RuntimeException("Product not found with ID " + productId));
+        
+        if (productName != null) existingProduct.setProductName(productName);
+        if (brandName != null) existingProduct.setBrandName(brandName);
+        if (productMinPrice != null) existingProduct.setProductMinPrice(productMinPrice);
+        if (productMaxPrice != null) existingProduct.setProductMaxPrice(productMaxPrice);
+        if (productOtherDetails != null) existingProduct.setProductOtherDetails(productOtherDetails);
+        if (featuresAndBenefits != null) existingProduct.setFeaturesAndBenefits(featuresAndBenefits);
 
-
-    // Update fields only if they are provided in the request
-    ProductDetails existingProduct = productDetailsRepository.findById(productId)
-    .orElseThrow(() -> new RuntimeException("Product not found with ID " + productId));
-    
-    if (productName != null) existingProduct.setProductName(productName);
-    if (brandName != null) existingProduct.setBrandName(brandName);
-    if (productMinPrice != null) existingProduct.setProductMinPrice(productMinPrice);
-    if (productMaxPrice != null) existingProduct.setProductMaxPrice(productMaxPrice);
-    if (productOtherDetails != null) existingProduct.setProductOtherDetails(productOtherDetails);
-    if (featuresAndBenefits != null) existingProduct.setFeaturesAndBenefits(featuresAndBenefits);
-
-    // Handle file updates only if new files are provided
-    try {
-        if (productImage != null && !productImage.isEmpty()) {
-            existingProduct.setProductImage(productImage.getBytes());
+        // Handle size chart update if provided
+        try {
+            if (sizeChart != null && !sizeChart.isEmpty()) {
+                existingProduct.setSizeChart(sizeChart.getBytes());
+            }
+        } catch (IOException e) {
+            return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR)
+                    .body("Error processing size chart file: " + e.getMessage());
         }
-        if (sizeChart != null && !sizeChart.isEmpty()) {
-            existingProduct.setSizeChart(sizeChart.getBytes());
+
+        // // Process image removals if requested
+        // if (removeImageIds != null && !removeImageIds.isEmpty()) {
+        //     for (Long imageId : removeImageIds) {
+        //         existingProduct.getImages().removeIf(img -> img.getId().equals(imageId));
+        //     }
+        // }
+        if (removeImageIds != null && !removeImageIds.isEmpty()) {
+            // Find all images that need to be removed
+            List<ProductImage> imagesToRemove = new ArrayList<>();
+            for (ProductImage image : existingProduct.getImages()) {
+                if (removeImageIds.contains(image.getId())) {
+                    imagesToRemove.add(image);
+                }
+            }
+            
+            // Check if we're removing the primary image
+            boolean removingPrimary = imagesToRemove.stream().anyMatch(ProductImage::isPrimary);
+            
+            // Remove each image using the helper method that maintains the relationship
+            for (ProductImage image : imagesToRemove) {
+                existingProduct.removeImage(image);
+            }
+            
+            // If we removed the primary image and have other images left, set a new primary
+            if (removingPrimary && !existingProduct.getImages().isEmpty()) {
+                ProductImage newPrimary = existingProduct.getImages().get(0);
+                newPrimary.setPrimary(true);
+                existingProduct.setProductImage(newPrimary.getImageData());
+            }
         }
-    } catch (IOException e) {
-        return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).body("Error processing image files.");
+
+        // Process new images if provided
+        List<ProductImage> newImages = new ArrayList<>();
+        if (productImages != null && !productImages.isEmpty()) {
+            try {
+                for (MultipartFile imageFile : productImages) {
+                    if (!imageFile.isEmpty()) {
+                        ProductImage productImage = new ProductImage();
+                        productImage.setImageData(imageFile.getBytes());
+                        productImage.setImageName(imageFile.getOriginalFilename());
+                        productImage.setImageType(imageFile.getContentType());
+                        productImage.setPrimary(false); // Will set primary later if needed
+                        productImage.setCreatedDate(LocalDateTime.now());
+                        productImage.setUpdatedDate(LocalDateTime.now());
+                        productImage.setProduct(existingProduct);
+                        
+                        newImages.add(productImage);
+                    }
+                }
+            } catch (IOException e) {
+                return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR)
+                        .body("Error processing image files: " + e.getMessage());
+            }
+        }
+
+        CategoryProductResponse product = productDetailsService.updateWithImages(
+                categoryId, productId, existingProduct, newImages, primaryImageId);
+
+        return ok(product, GlobalConstant.UPDATE_SUCCESS_MSG);
     }
-
-    CategoryProductResponse product = productDetailsService.update(categoryId,productId,existingProduct);
-
-    return ok(product, GlobalConstant.UPDATE_SUCCESS_MSG);
-}
-
-
 
     /**
      * Delete a product from a category
