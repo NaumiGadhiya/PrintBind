@@ -1,0 +1,186 @@
+{
+  "_type": "export",
+  "__export_format": 4,
+  "__export_date": "2025-03-05T17:57:05.473Z",
+  "__export_source": "insomnia.desktop.app:v10.3.1",
+  "resources": [
+
+  ]
+}
+
+eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJkYXJzaGRvYmFyaWRhc3lhc2Rhc2ZmZGZnc2FAZ21haWwuY29tIiwiaWF0IjoxNzQxMjM5Mjg5LCJleHAiOjE3NDE1OTkyODl9.OF4JHMd6M-smSbMLM8KdQQ9Z3-3nohXjtYXGpUU58BI
+
+/*
+
+ -----  ------ ------   SignUp API   ------ ------ ------
+curl --location 'http://localhost:8088/user/signup' \
+--header 'Content-Type: application/json' \
+--data-raw '{
+    "email": "darshdobaridasyasdasffdfgsa@gmail.com",
+    "password": "darsh123",
+    "firstName": "Darsh",
+    "lastName": "Dobariya",
+    "phone": "1236547895",
+    "addresses": [
+            {
+            "addressLine1": "123 Main St",
+            "addressLine2": "Apt 4B",
+            "postcode": "12345",
+            "city": "New York",
+            "state": "NY",
+            "country": "USA"
+        }
+    ]
+}'
+
+ -----  ------ ------   Generate Token API   ------ ------ ------
+curl --location 'http://localhost:8088/auth/generate-token' \
+--header 'Content-Type: application/json' \
+--data-raw '{
+    "email": "darshdobaridasyasdasffdfgsa@gmail.com",
+    "password": "darsh123"
+}'
+
+ -----  ------ ------   Update Profile API   ------ ------ ------
+curl --location --request PUT 'http://localhost:8088/user/5' \
+--header 'Authorization: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJkYXJzaGRvYmFyaWRhc3lhc2Rhc2ZmZGZnc2FAZ21haWwuY29tIiwiaWF0IjoxNzQxMjM5Mjg5LCJleHAiOjE3NDE1OTkyODl9.OF4JHMd6M-smSbMLM8KdQQ9Z3-3nohXjtYXGpUU58BI' \
+--header 'Content-Type: application/json' \
+--data-raw '{
+    "email": "pinky@gmail.com",
+    "password": "darsh123",
+    "firstName": "Nai",
+    "lastName": "Dobariya",
+    "phone": "1236547895",
+    "addresses": [
+        {
+            "id": "3",
+            "addressLine1": "123 Main St",
+            "addressLine2": "Apt 4B",
+            "postcode": "12345",
+            "city": "New York",
+            "state": "NY",
+            "country": "USA"
+        }
+    ]
+}'
+
+ -----  ------ ------   Only Address Add API   ------ ------ ------
+curl --location 'http://localhost:8088/address' \
+--header 'Authorization: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJkYXJzaGRvYmFyaWRhc3lhc2Rhc2ZmZGZnc2FAZ21haWwuY29tIiwiaWF0IjoxNzQxMjM5Mjg5LCJleHAiOjE3NDE1OTkyODl9.OF4JHMd6M-smSbMLM8KdQQ9Z3-3nohXjtYXGpUU58BI' \
+--header 'Content-Type: application/json' \
+--data '{
+    "userId": 5,
+    "addressLine1": "gscgsdcvghdvsdqdqwd",
+    "addressLine2": "Apt 4B",
+    "postcode": "12345",
+    "city": "New York",
+    "state": "NY",
+    "country": "USA"
+}'
+
+ -----  ------ ------   Only Address Change API   ------ ------ ------
+curl --location --request PUT 'http://localhost:8088/address/11' \
+--header 'Authorization: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJkYXJzaGRvYmFyaWRhc3lhc2Rhc2ZmZGZnc2FAZ21haWwuY29tIiwiaWF0IjoxNzQxMjM5Mjg5LCJleHAiOjE3NDE1OTkyODl9.OF4JHMd6M-smSbMLM8KdQQ9Z3-3nohXjtYXGpUU58BI' \
+--header 'Content-Type: application/json' \
+--data '{
+    "userId": 5,
+    "addressLine1": "wefewfew",
+    "addressLine2": "Apt 4B",
+    "postcode": "12345",
+    "city": "New York",
+    "state": "NY",
+    "country": "USA"
+}'
+
+ -----  ------ ------   Only Address Delete API   ------ ------ ------
+curl --location --request DELETE 'http://localhost:8088/address/11' \
+--header 'Authorization: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJkYXJzaGRvYmFyaWRhc3lhc2Rhc2ZmZGZnc2FAZ21haWwuY29tIiwiaWF0IjoxNzQxMjM5Mjg5LCJleHAiOjE3NDE1OTkyODl9.OF4JHMd6M-smSbMLM8KdQQ9Z3-3nohXjtYXGpUU58BI' \
+--data ''
+
+ -----  ------ ------   User's All Address API   ------ ------ ------
+curl --location 'http://localhost:8088/address/user/5' \
+--header 'Authorization: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJkYXJzaGRvYmFyaWRhc3lhc2Rhc2ZmZGZnc2FAZ21haWwuY29tIiwiaWF0IjoxNzQxMjM5Mjg5LCJleHAiOjE3NDE1OTkyODl9.OF4JHMd6M-smSbMLM8KdQQ9Z3-3nohXjtYXGpUU58BI' \
+--data ''
+
+ -----  ------ ------   Create Category API   ------ ------ ------
+curl --location 'http://localhost:8088/categories' \
+--header 'Authorization: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJkYXJzaGRvYmFyaWRhc3lhc2Rhc2ZmZGZnc2FAZ21haWwuY29tIiwiaWF0IjoxNzQxMjM5Mjg5LCJleHAiOjE3NDE1OTkyODl9.OF4JHMd6M-smSbMLM8KdQQ9Z3-3nohXjtYXGpUU58BI' \
+--form 'categoryName="Bg play"' \
+--form 'image=@"/home/hhyt/Pictures/remmina_192.168.0.40_192.168.0.40_20250115-052506.png"'
+
+ -----  ------ ------   Get Category API   ------ ------ ------
+curl --location 'http://localhost:8088/categories/1' \
+--header 'Authorization: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJkYXJzaGRvYmFyaWRhc3lhc2Rhc2ZmZGZnc2FAZ21haWwuY29tIiwiaWF0IjoxNzQxMjM5Mjg5LCJleHAiOjE3NDE1OTkyODl9.OF4JHMd6M-smSbMLM8KdQQ9Z3-3nohXjtYXGpUU58BI'
+
+ -----  ------ ------   Update Category API   ------ ------ ------
+curl --location --request PUT 'http://localhost:8088/categories/1' \
+--header 'Authorization: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJkYXJzaGRvYmFyaWRhc3lhc2Rhc2ZmZGZnc2FAZ21haWwuY29tIiwiaWF0IjoxNzQxMjM5Mjg5LCJleHAiOjE3NDE1OTkyODl9.OF4JHMd6M-smSbMLM8KdQQ9Z3-3nohXjtYXGpUU58BI' \
+--form 'categoryName="Bg play"' \
+--form 'image=@"/home/hhyt/Pictures/remmina_192.168.0.40_192.168.0.40_20250115-052506.png"'
+
+ -----  ------ ------   Delete Category API   ------ ------ ------
+curl --location --request DELETE 'http://localhost:8088/categories/1' \
+--header 'Authorization: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJkYXJzaGRvYmFyaWRhc3lhc2Rhc2ZmZGZnc2FAZ21haWwuY29tIiwiaWF0IjoxNzQxMjM5Mjg5LCJleHAiOjE3NDE1OTkyODl9.OF4JHMd6M-smSbMLM8KdQQ9Z3-3nohXjtYXGpUU58BI'
+
+ -----  ------ ------   Get All Category List API   ------ ------ ------
+curl --location 'http://localhost:8088/categories' \
+--header 'Authorization: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJkYXJzaGRvYmFyaWRhc3lhc2Rhc2ZmZGZnc2FAZ21haWwuY29tIiwiaWF0IjoxNzQxMjM5Mjg5LCJleHAiOjE3NDE1OTkyODl9.OF4JHMd6M-smSbMLM8KdQQ9Z3-3nohXjtYXGpUU58BI'
+
+ -----  ------ ------   Add Product API   ------ ------ ------
+curl --location 'http://localhost:8088/categories/2/products' \
+--header 'Authorization: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJkYXJzaGRvYmFyaWRhc3lhc2Rhc2ZmZGZnc2FAZ21haWwuY29tIiwiaWF0IjoxNzQxMjM5Mjg5LCJleHAiOjE3NDE1OTkyODl9.OF4JHMd6M-smSbMLM8KdQQ9Z3-3nohXjtYXGpUU58BI' \
+--form 'productName="Sample Product"' \
+--form 'brandName="Sample Brand"' \
+--form 'productMinPrice="10.99"' \
+--form 'productMaxPrice="19.99"' \
+--form 'productOtherDetails="This is a sample product."' \
+--form 'featuresAndBenefits="Feature 1, Feature 2"' \
+--form 'productImage=@"/home/hhyt/Pictures/Screenshots/Screenshot from 2025-02-27 15-10-10.png"' \
+--form 'sizeChart=@"/home/hhyt/Pictures/remmina_192.168.0.40_192.168.0.40_20250115-052506.png"'
+
+ -----  ------ ------   Update Product API   ------ ------ ------
+curl --location --request PUT 'http://localhost:8088/categories/2/products/1' \
+--header 'Authorization: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJkYXJzaGRvYmFyaWRhc3lhc2Rhc2ZmZGZnc2FAZ21haWwuY29tIiwiaWF0IjoxNzQxMjM5Mjg5LCJleHAiOjE3NDE1OTkyODl9.OF4JHMd6M-smSbMLM8KdQQ9Z3-3nohXjtYXGpUU58BI' \
+--form 'productName="Sample Product"' \
+--form 'brandName="Sample Brand"' \
+--form 'productMinPrice="10.99"' \
+--form 'productMaxPrice="19.99"' \
+--form 'availableStock="100"' \
+--form 'productOtherDetails="This is a sample product."' \
+--form 'featuresAndBenefits="Feature 1, Feature 2"' \
+--form 'productImage=@"/home/hhyt/Pictures/Screenshots/Screenshot from 2025-02-27 15-10-10.png"' \
+--form 'sizeChart=@"/home/hhyt/Pictures/remmina_192.168.0.40_192.168.0.40_20250115-052506.png"'
+
+ -----  ------ ------   Delete Product API   ------ ------ ------
+curl --location --request DELETE 'http://localhost:8088/categories/2/products/1' \
+--header 'Authorization: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJkYXJzaGRvYmFyaWRhc3lhc2Rhc2ZmZGZnc2FAZ21haWwuY29tIiwiaWF0IjoxNzQxMjM5Mjg5LCJleHAiOjE3NDE1OTkyODl9.OF4JHMd6M-smSbMLM8KdQQ9Z3-3nohXjtYXGpUU58BI'
+
+ -----  ------ ------   Get All Product List based on category API   ------ ------ ------
+curl --location 'http://localhost:8088/categories/2/products' \
+--header 'Authorization: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJkYXJzaGRvYmFyaWRhc3lhc2Rhc2ZmZGZnc2FAZ21haWwuY29tIiwiaWF0IjoxNzQxMjM5Mjg5LCJleHAiOjE3NDE1OTkyODl9.OF4JHMd6M-smSbMLM8KdQQ9Z3-3nohXjtYXGpUU58BI'
+
+ -----  ------ ------   Order API   ------ ------ ------
+
+
+ -----  ------ ------   Add/Update Product Review API   ------ ------ ------
+curl --location 'http://localhost:8088/reviews' \
+--header 'Authorization: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJkYXJzaGRvYmFyaWRhc3lhc2Rhc2ZmZGZnc2FAZ21haWwuY29tIiwiaWF0IjoxNzQxMjM5Mjg5LCJleHAiOjE3NDE1OTkyODl9.OF4JHMd6M-smSbMLM8KdQQ9Z3-3nohXjtYXGpUU58BI' \
+--header 'Content-Type: application/json' \
+--data '{
+    "userId": 1,
+    "productId": 2,
+    "review": "Greate application????",
+    "rating": 4
+}'
+
+ -----  ------ ------   Get Product Review API   ------ ------ ------
+ curl --location 'http://localhost:8088/reviews/product/2' \
+--header 'Authorization: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJkYXJzaGRvYmFyaWRhc3lhc2Rhc2ZmZGZnc2FAZ21haWwuY29tIiwiaWF0IjoxNzQxMjM5Mjg5LCJleHAiOjE3NDE1OTkyODl9.OF4JHMd6M-smSbMLM8KdQQ9Z3-3nohXjtYXGpUU58BI' \
+--data ''
+
+ -----  ------ ------   Get User Review API   ------ ------ ------
+curl --location 'http://localhost:8088/reviews/user/2' \
+--header 'Authorization: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJkYXJzaGRvYmFyaWRhc3lhc2Rhc2ZmZGZnc2FAZ21haWwuY29tIiwiaWF0IjoxNzQxMjM5Mjg5LCJleHAiOjE3NDE1OTkyODl9.OF4JHMd6M-smSbMLM8KdQQ9Z3-3nohXjtYXGpUU58BI' \
+--data ''
+
+*/

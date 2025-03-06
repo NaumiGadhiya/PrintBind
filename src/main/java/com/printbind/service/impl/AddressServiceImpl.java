@@ -60,4 +60,10 @@ public class AddressServiceImpl implements AddressService {
         Address address = this.getOne(id);
         addressRepository.delete(address);
     }
+
+    @Override
+    public List<Address> getUsersAddress(String userId) {
+        UserInfo user = userInfoService.getOne(Long.parseLong(userId));
+        return addressRepository.findAllByUser(user);
+    }
 }

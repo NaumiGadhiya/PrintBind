@@ -18,7 +18,7 @@ public class UserPayload {
     private String lastName;
     private String email;
     private String password;
-    private Integer phone;
+    private String phone;
     private Boolean active;
     private List<AddressPayload> addresses;
 }

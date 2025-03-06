@@ -2,10 +2,7 @@ package com.printbind.model;
 
 import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import jakarta.persistence.*;
-import lombok.AllArgsConstructor;
-import lombok.Builder;
-import lombok.Data;
-import lombok.NoArgsConstructor;
+import lombok.*;
 import org.springframework.data.annotation.CreatedDate;
 import org.springframework.data.annotation.LastModifiedDate;
 import org.springframework.data.jpa.domain.support.AuditingEntityListener;
@@ -19,6 +16,7 @@ import java.util.Date;
 import java.util.List;
 
 @Data
+@ToString(exclude = "addresses")
 @Builder
 @AllArgsConstructor
 @NoArgsConstructor
@@ -41,7 +39,8 @@ public class UserInfo implements UserDetails {
     @Column(nullable = false, unique = true)
     private String email;
 
-    private Integer phone;
+    @Column(name = "phone")
+    private String phone;  // Changed from Integer to String
 
     @Column(nullable = false)
     private String password;
@@ -58,9 +57,6 @@ public class UserInfo implements UserDetails {
     @Column(name = "last_modified_date")
     @LastModifiedDate
     private Date lastModifiedDate;
-
-    //todo : remaining to handle in BLOB
-//    private byte[] profileImage;
 
     @Override
     public Collection<? extends GrantedAuthority> getAuthorities() {

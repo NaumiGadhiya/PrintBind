@@ -25,7 +25,6 @@ import java.util.List;
 @RequestMapping("/categories")
 public class CategoryDetailsController extends BaseController {
 
-    private static final Logger log = LoggerFactory.getLogger(CategoryDetailsController.class);
     private final ProjectionFactory projectionFactory;
     private final CategoryDetailsService categoryDetailsService;
 

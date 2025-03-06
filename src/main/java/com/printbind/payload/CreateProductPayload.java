@@ -31,8 +31,6 @@ public class CreateProductPayload {
     @NotNull(message = "Product Price can not be null.")
     private BigDecimal productPrice;
 
-    private Integer availableStock;
-
     private String productOtherDetails;
 
     private String featuresAndBenefits;

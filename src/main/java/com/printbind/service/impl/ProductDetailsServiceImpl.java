@@ -33,36 +33,18 @@ public class ProductDetailsServiceImpl implements ProductDetailsService {
      * Create a new product and return the CategoryProductResponse
      */
     @Override
-    public CategoryProductResponse create(Long categoryId,ProductDetails productDetailsHolder) {
+    public CategoryProductResponse create(Long categoryId, ProductDetails productDetailsHolder) {
         Optional<CategoryDetails> category = categoryRepository.findById(categoryId);
         if (!category.isPresent()) {
             throw new RuntimeException("Category with ID " + categoryId + " does not exist.");
         }
 
-
         ProductDetails productDetails = new ProductDetails();
         // productDetails = productDetailsHolder;
-        BeanUtils.copyProperties(productDetailsHolder, productDetails); //removes data from productDetailsHolder after this
-        productDetails.setCategory(category.get());
-
-        //discount logic
-        BigDecimal price = productDetails.getProductPrice();
-        BigDecimal discount = productDetails.getDiscount();
-        BigDecimal hundred = new BigDecimal(100);
-
-        // System.out.println("______");
-
-        // System.out.println(price);
-
-        // System.out.println(discount);
-
-        // System.out.println(hundred);
-        BigDecimal actualPrice = price.subtract(price.multiply(discount)).divide(hundred);
-
-        productDetails.setActualprice(actualPrice);
-       
+        BeanUtils.copyProperties(productDetailsHolder, productDetails);
 
         // Set createdDate for the new product
+        productDetails.setCategory(category.get());
         productDetails.setCreatedDate(LocalDateTime.now());
         productDetails.setUpdatedDate(LocalDateTime.now()); 
 
@@ -85,9 +67,6 @@ public class ProductDetailsServiceImpl implements ProductDetailsService {
         if (!category.isPresent()) {
             throw new RuntimeException("Category with ID " + categoryId + " does not exist.");
         }
-    
-
-       
 
         // Copy the updated details (excluding id, createdDate, updatedDate fields)
         // BeanUtils.copyProperties(existingProduct, existingProduct, "id", "createdDate", "updatedDate");
@@ -169,15 +148,12 @@ public class ProductDetailsServiceImpl implements ProductDetailsService {
         productResponse.setId(product.getId());
         productResponse.setProductName(product.getProductName());
         productResponse.setBrandName(product.getBrandName());
-        productResponse.setProductPrice(product.getProductPrice());
-        productResponse.setAvailableStock(product.getAvailableStock());
+        productResponse.setProductMinPrice(product.getProductMinPrice());
+        productResponse.setProductMaxPrice(product.getProductMaxPrice());
         productResponse.setProductOtherDetails(product.getProductOtherDetails());
         productResponse.setFeaturesAndBenefits(product.getFeaturesAndBenefits());
         productResponse.setProductImage(product.getProductImage());
         productResponse.setSizeChart(product.getSizeChart());
-        productResponse.setContactNo(product.getContactNo());
-        productResponse.setEmail(product.getEmail());
-        productResponse.setLongitude(product.getLongitude());
         productResponse.setCreatedDate(product.getCreatedDate());
         productResponse.setUpdatedDate(product.getUpdatedDate());
         return productResponse;

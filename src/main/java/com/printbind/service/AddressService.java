@@ -16,4 +16,6 @@ public interface AddressService {
     Address change(String addressId, AddressPayload addressPayload);
 
     void delete(String id);
+
+    List<Address> getUsersAddress(String userId);
 }

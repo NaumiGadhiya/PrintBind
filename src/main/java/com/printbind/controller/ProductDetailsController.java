@@ -60,14 +60,10 @@ public class ProductDetailsController extends BaseController{
         @PathVariable Long categoryId,
             @RequestParam("productName") String productName,
             @RequestParam(value = "brandName", required = false) String brandName,
-            @RequestParam("productPrice") BigDecimal productPrice,
-            @RequestParam(value = "availableStock", required = false, defaultValue = "0") Integer availableStock,
+            @RequestParam("productMinPrice") BigDecimal productMinPrice,
+            @RequestParam("productMaxPrice") BigDecimal productMaxPrice,
             @RequestParam(value = "productOtherDetails", required = false) String productOtherDetails,
             @RequestParam(value = "featuresAndBenefits", required = false) String featuresAndBenefits,
-            @RequestParam(value = "contactNo", required = true) String contactNo,
-            @RequestParam(value = "email", required = false) String email,
-            @RequestParam(value = "longitude", required = false) Double longitude,
-            @RequestParam(value = "discount", required = false) BigDecimal discount,
             @RequestParam(value = "productImage", required = true) MultipartFile productImage,
             @RequestParam(value = "sizeChart", required = false) MultipartFile sizeChart) {
 
@@ -88,19 +84,13 @@ public class ProductDetailsController extends BaseController{
 
     ProductDetails productDetailsHolder = new ProductDetails();
     productDetailsHolder.setProductName(productName);
-    productDetailsHolder.setProductPrice(productPrice);
+    productDetailsHolder.setProductMinPrice(productMinPrice);
+    productDetailsHolder.setProductMaxPrice(productMaxPrice);
     productDetailsHolder.setBrandName(brandName);
-    productDetailsHolder.setProductPrice(productPrice);
-    productDetailsHolder.setAvailableStock(availableStock);
     productDetailsHolder.setProductOtherDetails(productOtherDetails);
     productDetailsHolder.setFeaturesAndBenefits(featuresAndBenefits);
-    productDetailsHolder.setContactNo(contactNo);
-    productDetailsHolder.setEmail(email);
-    productDetailsHolder.setLongitude(longitude);
     productDetailsHolder.setProductImage(productImageBytes);
     productDetailsHolder.setSizeChart(sizeChartBytes);
-    productDetailsHolder.setDiscount(discount);
-
 
         CategoryProductResponse product = productDetailsService.create(categoryId,productDetailsHolder);
         return ok(product, GlobalConstant.CREATE_SUCCESS_MSG);
@@ -115,14 +105,10 @@ public ResponseEntity<?> updateProduct(
         @PathVariable("productId") Long productId,
         @RequestParam(value = "productName", required = false) String productName,
         @RequestParam(value = "brandName", required = false) String brandName,
-        @RequestParam(value = "productPrice", required = false) BigDecimal productPrice,
-        @RequestParam(value = "availableStock", required = false) Integer availableStock,
+        @RequestParam(value = "productMinPrice", required = false) BigDecimal productMinPrice,
+        @RequestParam(value = "productMaxPrice", required = false) BigDecimal productMaxPrice,
         @RequestParam(value = "productOtherDetails", required = false) String productOtherDetails,
         @RequestParam(value = "featuresAndBenefits", required = false) String featuresAndBenefits,
-        @RequestParam(value = "contactNo", required = false) String contactNo,
-        @RequestParam(value = "email", required = false) String email,
-        @RequestParam(value = "longitude", required = false) Double longitude,
-        @RequestParam(value = "discount", required = false) BigDecimal discount,
         @RequestParam(value = "productImage", required = false) MultipartFile productImage,
         @RequestParam(value = "sizeChart", required = false) MultipartFile sizeChart
 ) {
@@ -134,15 +120,10 @@ public ResponseEntity<?> updateProduct(
     
     if (productName != null) existingProduct.setProductName(productName);
     if (brandName != null) existingProduct.setBrandName(brandName);
-    if (productPrice != null) existingProduct.setProductPrice(productPrice);
-    if (availableStock != null) existingProduct.setAvailableStock(availableStock);
+    if (productMinPrice != null) existingProduct.setProductMinPrice(productMinPrice);
+    if (productMaxPrice != null) existingProduct.setProductMaxPrice(productMaxPrice);
     if (productOtherDetails != null) existingProduct.setProductOtherDetails(productOtherDetails);
     if (featuresAndBenefits != null) existingProduct.setFeaturesAndBenefits(featuresAndBenefits);
-    if (contactNo != null) existingProduct.setContactNo(contactNo);
-    if (email != null) existingProduct.setEmail(email);
-    if (longitude != null) existingProduct.setLongitude(longitude);
-    if (discount != null) existingProduct.setDiscount(discount);
-
 
     // Handle file updates only if new files are provided
     try {

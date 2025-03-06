@@ -12,8 +12,6 @@ public interface ProductProjection {
 
     BigDecimal getProductPrice();
 
-    Integer getAvailableStock();
-
     String getProductOtherDetails();
 
     String getFeaturesAndBenefits();

@@ -2,7 +2,6 @@ package com.printbind.service.impl;
 
 import com.printbind.model.ProductRating;
 import com.printbind.model.UserInfo;
-import com.printbind.repository.OrderRepository;
 import com.printbind.repository.ProductRatingRepository;
 import com.printbind.repository.UserInfoRepository;
 import com.printbind.service.ProductRatingService;
@@ -17,26 +16,16 @@ import java.util.Map;
 public class ProductRatingServiceImpl implements ProductRatingService {
 
     private final ProductRatingRepository productRatingRepository;
-    private final OrderRepository orderRepository;
     private final UserInfoRepository userInfoRepository;
 
     public ProductRatingServiceImpl(ProductRatingRepository productRatingRepository,
-                                    OrderRepository orderRepository,
                                     UserInfoRepository userInfoRepository) {
         this.productRatingRepository = productRatingRepository;
-        this.orderRepository = orderRepository;
         this.userInfoRepository = userInfoRepository;
     }
 
     @Override
     public ProductRating addReview(ProductRating productRating) {
-        // ✅ Ensure the user has purchased the product before reviewing
-        boolean hasPurchased = orderRepository.existsByUserIdAndProductId(
-                productRating.getUserId(), productRating.getProductId());
-
-        if (!hasPurchased) {
-            throw new RuntimeException("You can only review a product you have purchased.");
-        }
 
         // ✅ Check if user has already reviewed the product
         ProductRating existingReview = productRatingRepository.findByUserIdAndProductId(

@@ -7,7 +7,7 @@ import org.springframework.scheduling.annotation.EnableScheduling;
 
 @EnableJpaAuditing
 @SpringBootApplication
-@EnableScheduling // Enables scheduled tasks ( for notification setting status midnight daily)
+@EnableScheduling
 public class PrintBindApplication {
 
     public static void main(String[] args) {

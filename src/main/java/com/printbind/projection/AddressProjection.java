@@ -15,5 +15,5 @@ public interface AddressProjection {
 
     String getCountry();
 
-    UserProjection getUser();
+//    UserProjection getUser();
 }

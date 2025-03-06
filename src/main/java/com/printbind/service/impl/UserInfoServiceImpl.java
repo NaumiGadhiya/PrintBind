@@ -6,6 +6,7 @@ import com.printbind.model.ImageFile;
 import com.printbind.model.UserInfo;
 import com.printbind.model.response.ErrorResponse;
 import com.printbind.payload.UserPayload;
+import com.printbind.repository.AddressRepository;
 import com.printbind.repository.ImageRepository;
 import com.printbind.repository.UserInfoRepository;
 import com.printbind.service.UserInfoService;
@@ -76,13 +77,16 @@ public class UserInfoServiceImpl implements UserInfoService {
         UserInfo user = new UserInfo();
         BeanUtils.copyProperties(userPayload, user, "password", "addresses");
         user.setPassword(passwordEncoder.encode(userPayload.getPassword()));
+
         if (!CollectionUtils.isEmpty(userPayload.getAddresses())) {
-            Address address = new Address();
-            userPayload.getAddresses().stream()
-                    .forEach(userAddress -> BeanUtils.copyProperties(userAddress, address));
-            BeanUtils.copyProperties(userPayload.getAddresses(), address);
-            address.setUser(user);
-            user.setAddresses(Collections.singletonList(address));
+            List<Address> addressList = userPayload.getAddresses().stream().map(userAddress -> {
+                Address address = new Address();
+                BeanUtils.copyProperties(userAddress, address);
+                address.setUser(user);
+                return address;
+            }).collect(Collectors.toList());
+
+            user.setAddresses(addressList);
         }
         return userRepository.save(user);
     }
@@ -94,13 +98,14 @@ public class UserInfoServiceImpl implements UserInfoService {
 
     @Override
     public UserInfo getOne(Long id) {
-        return userRepository.findByIdAndActiveIsTrue(id).orElseThrow(() -> new NoSuchElementException(GlobalConstant.USER_NOT_FOUND_MSG + id));
+        return userRepository.findById(id).orElseThrow(() -> new NoSuchElementException(GlobalConstant.USER_NOT_FOUND_MSG + id));
     }
 
     @Override
     public UserInfo change(Long id, UserPayload userPayload) {
         UserInfo existingUser = this.getOne(id);
 
+        // Email update check
         if (userPayload.getEmail() != null && !userPayload.getEmail().equals(existingUser.getEmail())) {
             Optional<UserInfo> emailCheckUser = userRepository.findByEmail(userPayload.getEmail());
             if (emailCheckUser.isPresent()) {
@@ -109,23 +114,31 @@ public class UserInfoServiceImpl implements UserInfoService {
             existingUser.setEmail(userPayload.getEmail());
         }
 
+        // Update basic fields
         BeanUtils.copyProperties(userPayload, existingUser, "id", "password", "addresses");
 
+        // Update password if provided
         if (userPayload.getPassword() != null && !userPayload.getPassword().isBlank()) {
             existingUser.setPassword(passwordEncoder.encode(userPayload.getPassword()));
         }
 
+        // ✅ Fix orphan removal issue by updating addresses properly
         if (!CollectionUtils.isEmpty(userPayload.getAddresses())) {
-            List<Address> updatedAddresses = userPayload.getAddresses().stream().map(userAddress -> {
+            // Clear existing addresses safely
+            existingUser.getAddresses().clear();
+
+            // Add new addresses and set user reference
+            userPayload.getAddresses().forEach(userAddress -> {
                 Address address = new Address();
                 BeanUtils.copyProperties(userAddress, address);
                 address.setUser(existingUser);
-                return address;
-            }).collect(Collectors.toList());
-            existingUser.setAddresses(updatedAddresses);
+                existingUser.getAddresses().add(address);
+            });
         }
+
         return userRepository.save(existingUser);
     }
+
 
     @Override
     public void delete(Long id) {

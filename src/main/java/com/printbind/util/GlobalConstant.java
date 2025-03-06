@@ -12,4 +12,5 @@ public final class GlobalConstant {
     public static final String DELETE_SUCCESS_MSG = "Deleted successfully";
     public static final String NO_RECORD_FOUND_MSG = "No records found";
     public static final String USER_NOT_FOUND_MSG = "User not found";
+    public static final String MSG_SENT_SUCCESS = "Message Sent successfully";
 }

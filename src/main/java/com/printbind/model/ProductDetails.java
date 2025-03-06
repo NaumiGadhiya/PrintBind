@@ -32,11 +32,11 @@ public class ProductDetails {
     @Column(name = "brand_name")
     private String brandName;
 
-    @Column(name = "product_price", nullable = false)
-    private BigDecimal productPrice;
+    @Column(name = "product_min_price", nullable = false)
+    private BigDecimal productMinPrice;
 
-    @Column(name = "available_stock", columnDefinition = "INT DEFAULT 0")
-    private Integer availableStock;
+    @Column(name = "product_max_price", nullable = false)
+    private BigDecimal productMaxPrice;
 
     @Column(name = "product_other_details")
     private String productOtherDetails;
@@ -52,20 +52,6 @@ public class ProductDetails {
     @Column(name = "size_chart", columnDefinition = "LONGBLOB")
     private byte[] sizeChart;
 
-    @Column(name = "contact_no")
-    private String contactNo;
-
-    @Column(name = "email")
-    private String email;
-
-    @Column(name = "longitude")
-    private Double longitude;
-
-    @Column(name = "discount")
-    private BigDecimal discount;
-
-    @Column(name = "ActualPrice")
-    private BigDecimal actualprice; // actual selling price for order amount
     @CreatedDate
     @Column(name = "created_date", updatable = false, columnDefinition = "TIMESTAMP DEFAULT CURRENT_TIMESTAMP")
     private LocalDateTime createdDate;

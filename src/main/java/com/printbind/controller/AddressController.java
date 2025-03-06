@@ -65,4 +65,13 @@ public class AddressController extends BaseController {
         addressService.delete(id);
         return ok(null, GlobalConstant.DELETE_SUCCESS_MSG);
     }
+
+    @GetMapping("/user/{userId}")
+    public ResponseEntity<GlobalResponse> getUsersAddress(@PathVariable String userId) {
+        List<AddressProjection> addressProjections = addressService.getUsersAddress(userId)
+                .stream()
+                .map(address -> projectionFactory.createProjection(AddressProjection.class, address))
+                .toList();
+        return ok(addressProjections, GlobalConstant.RETRIEVE_SUCCESS_MSG);
+    }
 }
