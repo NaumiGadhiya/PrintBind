@@ -6,6 +6,7 @@ import com.printbind.payload.AddressPayload;
 import com.printbind.repository.AddressRepository;
 import com.printbind.service.AddressService;
 import com.printbind.service.UserInfoService;
+import jakarta.persistence.EntityNotFoundException;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.BeanUtils;
 import org.springframework.stereotype.Service;
@@ -29,6 +30,10 @@ public class AddressServiceImpl implements AddressService {
     @Override
     public Address create(AddressPayload addressPayload) {
         UserInfo user = userInfoService.getOne(Long.parseLong(addressPayload.getUserId()));
+
+        if (user == null) {
+            throw new EntityNotFoundException("User with ID " + addressPayload.getUserId() + " not found");
+        }
 
         Address address = new Address();
         BeanUtils.copyProperties(addressPayload, address, "userId");

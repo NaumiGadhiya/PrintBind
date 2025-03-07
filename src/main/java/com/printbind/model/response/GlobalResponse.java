@@ -25,15 +25,15 @@ public class GlobalResponse {
         this.data = data;
         this.error = error;
         this.message = message;
-        this.status = determineStatus(data, error);
+        this.status = determineStatus(data, error, message);
     }
 
-    private String determineStatus(Object data, Collection<CustomError> error) {
+    private String determineStatus(Object data, Collection<CustomError> error, String message) {
         if (error != null && !error.isEmpty()) {
             return "Error";
         } else if (data != null) {
             return "Success";
-        } else if (GlobalConstant.DELETE_SUCCESS_MSG.equals(data)) {
+        } else if (GlobalConstant.DELETE_SUCCESS_MSG.equals(message)) {
             return "Success";
         } else {
             return "Unknown";

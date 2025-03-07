@@ -1,4 +1,3 @@
-// NotificationController.java
 package com.printbind.controller;
 
 import com.printbind.model.Notification;
@@ -58,7 +57,4 @@ public class NotificationController extends BaseController {
         notificationService.delete(id);
         return ok(null, GlobalConstant.DELETE_SUCCESS_MSG);
     }
-
-
-   
 }

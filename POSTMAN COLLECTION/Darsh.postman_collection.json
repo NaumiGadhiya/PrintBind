@@ -8,7 +8,7 @@
   ]
 }
 
-eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJkYXJzaGRvYmFyaWRhc3lhc2Rhc2ZmZGZnc2FAZ21haWwuY29tIiwiaWF0IjoxNzQxMjM5Mjg5LCJleHAiOjE3NDE1OTkyODl9.OF4JHMd6M-smSbMLM8KdQQ9Z3-3nohXjtYXGpUU58BI
+eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJwaW5reUBnbWFpbC5jb20iLCJpYXQiOjE3NDEzMjIyNjQsImV4cCI6MTc0MTY4MjI2NH0.kWAaLXKQDFAq_8yLr1kw_7dXgbS8_dIHJ31bhrBdkOo
 
 /*
 
@@ -43,7 +43,7 @@ curl --location 'http://localhost:8088/auth/generate-token' \
 
  -----  ------ ------   Update Profile API   ------ ------ ------
 curl --location --request PUT 'http://localhost:8088/user/5' \
---header 'Authorization: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJkYXJzaGRvYmFyaWRhc3lhc2Rhc2ZmZGZnc2FAZ21haWwuY29tIiwiaWF0IjoxNzQxMjM5Mjg5LCJleHAiOjE3NDE1OTkyODl9.OF4JHMd6M-smSbMLM8KdQQ9Z3-3nohXjtYXGpUU58BI' \
+--header 'Authorization: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJwaW5reUBnbWFpbC5jb20iLCJpYXQiOjE3NDEzMjIyNjQsImV4cCI6MTc0MTY4MjI2NH0.kWAaLXKQDFAq_8yLr1kw_7dXgbS8_dIHJ31bhrBdkOo' \
 --header 'Content-Type: application/json' \
 --data-raw '{
     "email": "pinky@gmail.com",
@@ -66,7 +66,7 @@ curl --location --request PUT 'http://localhost:8088/user/5' \
 
  -----  ------ ------   Only Address Add API   ------ ------ ------
 curl --location 'http://localhost:8088/address' \
---header 'Authorization: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJkYXJzaGRvYmFyaWRhc3lhc2Rhc2ZmZGZnc2FAZ21haWwuY29tIiwiaWF0IjoxNzQxMjM5Mjg5LCJleHAiOjE3NDE1OTkyODl9.OF4JHMd6M-smSbMLM8KdQQ9Z3-3nohXjtYXGpUU58BI' \
+--header 'Authorization: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJwaW5reUBnbWFpbC5jb20iLCJpYXQiOjE3NDEzMjIyNjQsImV4cCI6MTc0MTY4MjI2NH0.kWAaLXKQDFAq_8yLr1kw_7dXgbS8_dIHJ31bhrBdkOo' \
 --header 'Content-Type: application/json' \
 --data '{
     "userId": 5,
@@ -80,7 +80,7 @@ curl --location 'http://localhost:8088/address' \
 
  -----  ------ ------   Only Address Change API   ------ ------ ------
 curl --location --request PUT 'http://localhost:8088/address/11' \
---header 'Authorization: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJkYXJzaGRvYmFyaWRhc3lhc2Rhc2ZmZGZnc2FAZ21haWwuY29tIiwiaWF0IjoxNzQxMjM5Mjg5LCJleHAiOjE3NDE1OTkyODl9.OF4JHMd6M-smSbMLM8KdQQ9Z3-3nohXjtYXGpUU58BI' \
+--header 'Authorization: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJwaW5reUBnbWFpbC5jb20iLCJpYXQiOjE3NDEzMjIyNjQsImV4cCI6MTc0MTY4MjI2NH0.kWAaLXKQDFAq_8yLr1kw_7dXgbS8_dIHJ31bhrBdkOo' \
 --header 'Content-Type: application/json' \
 --data '{
     "userId": 5,
@@ -94,41 +94,41 @@ curl --location --request PUT 'http://localhost:8088/address/11' \
 
  -----  ------ ------   Only Address Delete API   ------ ------ ------
 curl --location --request DELETE 'http://localhost:8088/address/11' \
---header 'Authorization: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJkYXJzaGRvYmFyaWRhc3lhc2Rhc2ZmZGZnc2FAZ21haWwuY29tIiwiaWF0IjoxNzQxMjM5Mjg5LCJleHAiOjE3NDE1OTkyODl9.OF4JHMd6M-smSbMLM8KdQQ9Z3-3nohXjtYXGpUU58BI' \
+--header 'Authorization: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJwaW5reUBnbWFpbC5jb20iLCJpYXQiOjE3NDEzMjIyNjQsImV4cCI6MTc0MTY4MjI2NH0.kWAaLXKQDFAq_8yLr1kw_7dXgbS8_dIHJ31bhrBdkOo' \
 --data ''
 
  -----  ------ ------   User's All Address API   ------ ------ ------
 curl --location 'http://localhost:8088/address/user/5' \
---header 'Authorization: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJkYXJzaGRvYmFyaWRhc3lhc2Rhc2ZmZGZnc2FAZ21haWwuY29tIiwiaWF0IjoxNzQxMjM5Mjg5LCJleHAiOjE3NDE1OTkyODl9.OF4JHMd6M-smSbMLM8KdQQ9Z3-3nohXjtYXGpUU58BI' \
+--header 'Authorization: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJwaW5reUBnbWFpbC5jb20iLCJpYXQiOjE3NDEzMjIyNjQsImV4cCI6MTc0MTY4MjI2NH0.kWAaLXKQDFAq_8yLr1kw_7dXgbS8_dIHJ31bhrBdkOo' \
 --data ''
 
  -----  ------ ------   Create Category API   ------ ------ ------
 curl --location 'http://localhost:8088/categories' \
---header 'Authorization: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJkYXJzaGRvYmFyaWRhc3lhc2Rhc2ZmZGZnc2FAZ21haWwuY29tIiwiaWF0IjoxNzQxMjM5Mjg5LCJleHAiOjE3NDE1OTkyODl9.OF4JHMd6M-smSbMLM8KdQQ9Z3-3nohXjtYXGpUU58BI' \
+--header 'Authorization: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJwaW5reUBnbWFpbC5jb20iLCJpYXQiOjE3NDEzMjIyNjQsImV4cCI6MTc0MTY4MjI2NH0.kWAaLXKQDFAq_8yLr1kw_7dXgbS8_dIHJ31bhrBdkOo' \
 --form 'categoryName="Bg play"' \
 --form 'image=@"/home/hhyt/Pictures/remmina_192.168.0.40_192.168.0.40_20250115-052506.png"'
 
  -----  ------ ------   Get Category API   ------ ------ ------
 curl --location 'http://localhost:8088/categories/1' \
---header 'Authorization: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJkYXJzaGRvYmFyaWRhc3lhc2Rhc2ZmZGZnc2FAZ21haWwuY29tIiwiaWF0IjoxNzQxMjM5Mjg5LCJleHAiOjE3NDE1OTkyODl9.OF4JHMd6M-smSbMLM8KdQQ9Z3-3nohXjtYXGpUU58BI'
+--header 'Authorization: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJwaW5reUBnbWFpbC5jb20iLCJpYXQiOjE3NDEzMjIyNjQsImV4cCI6MTc0MTY4MjI2NH0.kWAaLXKQDFAq_8yLr1kw_7dXgbS8_dIHJ31bhrBdkOo'
 
  -----  ------ ------   Update Category API   ------ ------ ------
 curl --location --request PUT 'http://localhost:8088/categories/1' \
---header 'Authorization: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJkYXJzaGRvYmFyaWRhc3lhc2Rhc2ZmZGZnc2FAZ21haWwuY29tIiwiaWF0IjoxNzQxMjM5Mjg5LCJleHAiOjE3NDE1OTkyODl9.OF4JHMd6M-smSbMLM8KdQQ9Z3-3nohXjtYXGpUU58BI' \
+--header 'Authorization: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJwaW5reUBnbWFpbC5jb20iLCJpYXQiOjE3NDEzMjIyNjQsImV4cCI6MTc0MTY4MjI2NH0.kWAaLXKQDFAq_8yLr1kw_7dXgbS8_dIHJ31bhrBdkOo' \
 --form 'categoryName="Bg play"' \
 --form 'image=@"/home/hhyt/Pictures/remmina_192.168.0.40_192.168.0.40_20250115-052506.png"'
 
  -----  ------ ------   Delete Category API   ------ ------ ------
 curl --location --request DELETE 'http://localhost:8088/categories/1' \
---header 'Authorization: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJkYXJzaGRvYmFyaWRhc3lhc2Rhc2ZmZGZnc2FAZ21haWwuY29tIiwiaWF0IjoxNzQxMjM5Mjg5LCJleHAiOjE3NDE1OTkyODl9.OF4JHMd6M-smSbMLM8KdQQ9Z3-3nohXjtYXGpUU58BI'
+--header 'Authorization: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJwaW5reUBnbWFpbC5jb20iLCJpYXQiOjE3NDEzMjIyNjQsImV4cCI6MTc0MTY4MjI2NH0.kWAaLXKQDFAq_8yLr1kw_7dXgbS8_dIHJ31bhrBdkOo'
 
  -----  ------ ------   Get All Category List API   ------ ------ ------
 curl --location 'http://localhost:8088/categories' \
---header 'Authorization: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJkYXJzaGRvYmFyaWRhc3lhc2Rhc2ZmZGZnc2FAZ21haWwuY29tIiwiaWF0IjoxNzQxMjM5Mjg5LCJleHAiOjE3NDE1OTkyODl9.OF4JHMd6M-smSbMLM8KdQQ9Z3-3nohXjtYXGpUU58BI'
+--header 'Authorization: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJwaW5reUBnbWFpbC5jb20iLCJpYXQiOjE3NDEzMjIyNjQsImV4cCI6MTc0MTY4MjI2NH0.kWAaLXKQDFAq_8yLr1kw_7dXgbS8_dIHJ31bhrBdkOo'
 
  -----  ------ ------   Add Product API   ------ ------ ------
 curl --location 'http://localhost:8088/categories/2/products' \
---header 'Authorization: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJkYXJzaGRvYmFyaWRhc3lhc2Rhc2ZmZGZnc2FAZ21haWwuY29tIiwiaWF0IjoxNzQxMjM5Mjg5LCJleHAiOjE3NDE1OTkyODl9.OF4JHMd6M-smSbMLM8KdQQ9Z3-3nohXjtYXGpUU58BI' \
+--header 'Authorization: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJwaW5reUBnbWFpbC5jb20iLCJpYXQiOjE3NDEzMjIyNjQsImV4cCI6MTc0MTY4MjI2NH0.kWAaLXKQDFAq_8yLr1kw_7dXgbS8_dIHJ31bhrBdkOo' \
 --form 'productName="Sample Product"' \
 --form 'brandName="Sample Brand"' \
 --form 'productMinPrice="10.99"' \
@@ -140,7 +140,7 @@ curl --location 'http://localhost:8088/categories/2/products' \
 
  -----  ------ ------   Update Product API   ------ ------ ------
 curl --location --request PUT 'http://localhost:8088/categories/2/products/1' \
---header 'Authorization: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJkYXJzaGRvYmFyaWRhc3lhc2Rhc2ZmZGZnc2FAZ21haWwuY29tIiwiaWF0IjoxNzQxMjM5Mjg5LCJleHAiOjE3NDE1OTkyODl9.OF4JHMd6M-smSbMLM8KdQQ9Z3-3nohXjtYXGpUU58BI' \
+--header 'Authorization: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJwaW5reUBnbWFpbC5jb20iLCJpYXQiOjE3NDEzMjIyNjQsImV4cCI6MTc0MTY4MjI2NH0.kWAaLXKQDFAq_8yLr1kw_7dXgbS8_dIHJ31bhrBdkOo' \
 --form 'productName="Sample Product"' \
 --form 'brandName="Sample Brand"' \
 --form 'productMinPrice="10.99"' \
@@ -153,18 +153,18 @@ curl --location --request PUT 'http://localhost:8088/categories/2/products/1' \
 
  -----  ------ ------   Delete Product API   ------ ------ ------
 curl --location --request DELETE 'http://localhost:8088/categories/2/products/1' \
---header 'Authorization: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJkYXJzaGRvYmFyaWRhc3lhc2Rhc2ZmZGZnc2FAZ21haWwuY29tIiwiaWF0IjoxNzQxMjM5Mjg5LCJleHAiOjE3NDE1OTkyODl9.OF4JHMd6M-smSbMLM8KdQQ9Z3-3nohXjtYXGpUU58BI'
+--header 'Authorization: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJwaW5reUBnbWFpbC5jb20iLCJpYXQiOjE3NDEzMjIyNjQsImV4cCI6MTc0MTY4MjI2NH0.kWAaLXKQDFAq_8yLr1kw_7dXgbS8_dIHJ31bhrBdkOo'
 
  -----  ------ ------   Get All Product List based on category API   ------ ------ ------
 curl --location 'http://localhost:8088/categories/2/products' \
---header 'Authorization: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJkYXJzaGRvYmFyaWRhc3lhc2Rhc2ZmZGZnc2FAZ21haWwuY29tIiwiaWF0IjoxNzQxMjM5Mjg5LCJleHAiOjE3NDE1OTkyODl9.OF4JHMd6M-smSbMLM8KdQQ9Z3-3nohXjtYXGpUU58BI'
+--header 'Authorization: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJwaW5reUBnbWFpbC5jb20iLCJpYXQiOjE3NDEzMjIyNjQsImV4cCI6MTc0MTY4MjI2NH0.kWAaLXKQDFAq_8yLr1kw_7dXgbS8_dIHJ31bhrBdkOo'
 
  -----  ------ ------   Order API   ------ ------ ------
-
+          This module will be complete by UI side
 
  -----  ------ ------   Add/Update Product Review API   ------ ------ ------
 curl --location 'http://localhost:8088/reviews' \
---header 'Authorization: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJkYXJzaGRvYmFyaWRhc3lhc2Rhc2ZmZGZnc2FAZ21haWwuY29tIiwiaWF0IjoxNzQxMjM5Mjg5LCJleHAiOjE3NDE1OTkyODl9.OF4JHMd6M-smSbMLM8KdQQ9Z3-3nohXjtYXGpUU58BI' \
+--header 'Authorization: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJwaW5reUBnbWFpbC5jb20iLCJpYXQiOjE3NDEzMjIyNjQsImV4cCI6MTc0MTY4MjI2NH0.kWAaLXKQDFAq_8yLr1kw_7dXgbS8_dIHJ31bhrBdkOo' \
 --header 'Content-Type: application/json' \
 --data '{
     "userId": 1,
@@ -175,12 +175,28 @@ curl --location 'http://localhost:8088/reviews' \
 
  -----  ------ ------   Get Product Review API   ------ ------ ------
  curl --location 'http://localhost:8088/reviews/product/2' \
---header 'Authorization: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJkYXJzaGRvYmFyaWRhc3lhc2Rhc2ZmZGZnc2FAZ21haWwuY29tIiwiaWF0IjoxNzQxMjM5Mjg5LCJleHAiOjE3NDE1OTkyODl9.OF4JHMd6M-smSbMLM8KdQQ9Z3-3nohXjtYXGpUU58BI' \
+--header 'Authorization: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJwaW5reUBnbWFpbC5jb20iLCJpYXQiOjE3NDEzMjIyNjQsImV4cCI6MTc0MTY4MjI2NH0.kWAaLXKQDFAq_8yLr1kw_7dXgbS8_dIHJ31bhrBdkOo' \
 --data ''
 
  -----  ------ ------   Get User Review API   ------ ------ ------
 curl --location 'http://localhost:8088/reviews/user/2' \
---header 'Authorization: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJkYXJzaGRvYmFyaWRhc3lhc2Rhc2ZmZGZnc2FAZ21haWwuY29tIiwiaWF0IjoxNzQxMjM5Mjg5LCJleHAiOjE3NDE1OTkyODl9.OF4JHMd6M-smSbMLM8KdQQ9Z3-3nohXjtYXGpUU58BI' \
+--header 'Authorization: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJwaW5reUBnbWFpbC5jb20iLCJpYXQiOjE3NDEzMjIyNjQsImV4cCI6MTc0MTY4MjI2NH0.kWAaLXKQDFAq_8yLr1kw_7dXgbS8_dIHJ31bhrBdkOo' \
 --data ''
+
+ -----  ------ ------   Get Notification API   ------ ------ ------
+curl --location 'http://localhost:8088/notifications' \
+--header 'Authorization: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJwaW5reUBnbWFpbC5jb20iLCJpYXQiOjE3NDEzMjIyNjQsImV4cCI6MTc0MTY4MjI2NH0.kWAaLXKQDFAq_8yLr1kw_7dXgbS8_dIHJ31bhrBdkOo' \
+--data ''
+
+ -----  ------ ------   Add Notification API   ------ ------ ------
+curl --location 'http://localhost:8088/notifications' \
+--header 'Authorization: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJwaW5reUBnbWFpbC5jb20iLCJpYXQiOjE3NDEzMjIyNjQsImV4cCI6MTc0MTY4MjI2NH0.kWAaLXKQDFAq_8yLr1kw_7dXgbS8_dIHJ31bhrBdkOo' \
+--form 'image=@"/home/hhyt/Downloads/IMG_4683_1707899930209.jpg"' \
+--form 'title="Checking one"' \
+--form 'subtitle="nothing ... ... ..."'
+
+ -----  ------ ------   Delete Notification API   ------ ------ ------
+ curl --location --request DELETE 'http://localhost:8088/notifications/1' \
+--header 'Authorization: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJwaW5reUBnbWFpbC5jb20iLCJpYXQiOjE3NDEzMjIyNjQsImV4cCI6MTc0MTY4MjI2NH0.kWAaLXKQDFAq_8yLr1kw_7dXgbS8_dIHJ31bhrBdkOo'
 
 */
