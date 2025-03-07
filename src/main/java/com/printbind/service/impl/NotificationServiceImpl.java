@@ -60,9 +60,8 @@ public class NotificationServiceImpl implements NotificationService {
     // @Scheduled(cron = "0 * * * * ?")//every minute
     @Scheduled(cron = "0 0 0 * * ?") // Runs daily at midnight
     @Transactional
-    //whnever this runs it shows error but code works unsusre why error is coming
     public void updateNotificationStatus() {
-        System.out.println("schedule called");
+        System.out.println("Notification schedule called");
         List<Notification> notifications = notificationRepository.findAll();
         LocalDateTime now = LocalDateTime.now();
 
@@ -77,6 +76,9 @@ public class NotificationServiceImpl implements NotificationService {
                 }
             }
         }
+
+         notifications = notificationRepository.findAll();
+
         notificationRepository.saveAll(notifications); // Save updated statuses
     }
 }
