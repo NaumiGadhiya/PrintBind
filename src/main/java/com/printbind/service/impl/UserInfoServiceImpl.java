@@ -74,6 +74,10 @@ public class UserInfoServiceImpl implements UserInfoService {
             throw new InvalidRequestException("User with " + userPayload.getEmail() + " already exists");
         }
 
+        if (userPayload.getPassword().trim().isEmpty() || userPayload.getPassword().trim().length() <= 8){
+            throw new InvalidRequestException("Password must contain 8 character");
+        }
+
         UserInfo user = new UserInfo();
         BeanUtils.copyProperties(userPayload, user, "password", "addresses");
         user.setPassword(passwordEncoder.encode(userPayload.getPassword()));
