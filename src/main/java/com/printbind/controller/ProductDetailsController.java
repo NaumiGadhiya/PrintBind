@@ -67,7 +67,7 @@ public class ProductDetailsController extends BaseController {
             @RequestParam("productMaxPrice") BigDecimal productMaxPrice,
             @RequestParam(value = "productOtherDetails", required = false) String productOtherDetails,
             @RequestParam(value = "featuresAndBenefits", required = false) String featuresAndBenefits,
-            @RequestParam(value = "productImage", required = false) List<MultipartFile> productImage,
+            @RequestParam(value = "productImages", required = false) List<MultipartFile> productImages,
             @RequestParam(value = "sizeChart", required = false) MultipartFile sizeChart) {
 
         byte[] sizeChartBytes = null;
@@ -91,20 +91,20 @@ public class ProductDetailsController extends BaseController {
 
         // Process the product images
         List<ProductImage> imagesList = new ArrayList<>();
-        if (productImage != null && !productImage.isEmpty()) {
+        if (productImages != null && !productImages.isEmpty()) {
             try {
                 boolean isFirst = true;
-                for (MultipartFile imageFile : productImage) {
+                for (MultipartFile imageFile : productImages) {
                     if (!imageFile.isEmpty()) {
-                        ProductImage productImages = new ProductImage();
-                        productImages.setImageData(imageFile.getBytes());
-                        productImages.setImageName(imageFile.getOriginalFilename());
-                        productImages.setImageType(imageFile.getContentType());
-                        productImages.setPrimary(isFirst); // First image is primary by default
-                        productImages.setCreatedDate(LocalDateTime.now());
-                        productImages.setUpdatedDate(LocalDateTime.now());
+                        ProductImage productImage = new ProductImage();
+                        productImage.setImageData(imageFile.getBytes());
+                        productImage.setImageName(imageFile.getOriginalFilename());
+                        productImage.setImageType(imageFile.getContentType());
+                        productImage.setPrimary(isFirst); // First image is primary by default
+                        productImage.setCreatedDate(LocalDateTime.now());
+                        productImage.setUpdatedDate(LocalDateTime.now());
                         
-                        imagesList.add(productImages);
+                        imagesList.add(productImage);
                         isFirst = false;
                         
                         // For backward compatibility
@@ -136,7 +136,7 @@ public class ProductDetailsController extends BaseController {
             @RequestParam(value = "productMaxPrice", required = false) BigDecimal productMaxPrice,
             @RequestParam(value = "productOtherDetails", required = false) String productOtherDetails,
             @RequestParam(value = "featuresAndBenefits", required = false) String featuresAndBenefits,
-            @RequestParam(value = "productImage", required = false) List<MultipartFile> productImage,
+            @RequestParam(value = "productImages", required = false) List<MultipartFile> productImages,
             @RequestParam(value = "sizeChart", required = false) MultipartFile sizeChart,
             @RequestParam(value = "removeImageIds", required = false) List<Long> removeImageIds,
             @RequestParam(value = "primaryImageId", required = false) Long primaryImageId
@@ -195,20 +195,20 @@ public class ProductDetailsController extends BaseController {
 
         // Process new images if provided
         List<ProductImage> newImages = new ArrayList<>();
-        if (productImage != null && !productImage.isEmpty()) {
+        if (productImages != null && !productImages.isEmpty()) {
             try {
-                for (MultipartFile imageFile : productImage) {
+                for (MultipartFile imageFile : productImages) {
                     if (!imageFile.isEmpty()) {
-                        ProductImage productImages = new ProductImage();
-                        productImages.setImageData(imageFile.getBytes());
-                        productImages.setImageName(imageFile.getOriginalFilename());
-                        productImages.setImageType(imageFile.getContentType());
-                        productImages.setPrimary(false); // Will set primary later if needed
-                        productImages.setCreatedDate(LocalDateTime.now());
-                        productImages.setUpdatedDate(LocalDateTime.now());
-                        productImages.setProduct(existingProduct);
+                        ProductImage productImage = new ProductImage();
+                        productImage.setImageData(imageFile.getBytes());
+                        productImage.setImageName(imageFile.getOriginalFilename());
+                        productImage.setImageType(imageFile.getContentType());
+                        productImage.setPrimary(false); // Will set primary later if needed
+                        productImage.setCreatedDate(LocalDateTime.now());
+                        productImage.setUpdatedDate(LocalDateTime.now());
+                        productImage.setProduct(existingProduct);
                         
-                        newImages.add(productImages);
+                        newImages.add(productImage);
                     }
                 }
             } catch (IOException e) {
