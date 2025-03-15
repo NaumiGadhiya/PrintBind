@@ -21,4 +21,5 @@ public class UserPayload {
     private String phone;
     private Boolean active;
     private List<AddressPayload> addresses;
+    private byte[] profileImage;
 }

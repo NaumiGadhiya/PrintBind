@@ -7,11 +7,14 @@ import com.printbind.projection.PublicUserProjection;
 import com.printbind.service.UserInfoService;
 import com.printbind.util.GlobalConstant;
 import org.springframework.data.projection.ProjectionFactory;
+import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
 import org.springframework.validation.BindingResult;
 import org.springframework.web.bind.annotation.*;
+import org.springframework.web.multipart.MultipartFile;
 
 import javax.validation.Valid;
+import java.io.IOException;
 import java.util.Collections;
 import java.util.List;
 
@@ -28,14 +31,26 @@ public class UserInfoController extends BaseController {
         this.projectionFactory = projectionFactory;
     }
 
-    @PostMapping("/signup")
-    public ResponseEntity<GlobalResponse> signup(@Valid @RequestBody UserPayload userPayload,
-                                                 BindingResult bindingResult) {
+    @PostMapping(value = "/signup", consumes = MediaType.MULTIPART_FORM_DATA_VALUE)
+    public ResponseEntity<GlobalResponse> signup(
+            @RequestPart("userPayload") @Valid UserPayload userPayload,
+            @RequestPart(value = "profileImage", required = false) MultipartFile profileImage,
+            BindingResult bindingResult) {
+
         if (bindingResult.hasErrors()) {
             throw new InvalidRequestException("Validation issues", bindingResult);
         }
-        PublicUserProjection userProjection = projectionFactory.createProjection(PublicUserProjection.class,
-                userService.signup(userPayload));
+
+        if (profileImage != null && !profileImage.isEmpty()) {
+            try {
+                userPayload.setProfileImage(profileImage.getBytes());
+            } catch (IOException e) {
+                throw new InvalidRequestException("Error processing profile image");
+            }
+        }
+
+        PublicUserProjection userProjection = projectionFactory.createProjection(
+                PublicUserProjection.class, userService.signup(userPayload));
 
         return ok(userProjection, GlobalConstant.CREATE_SUCCESS_MSG);
     }
@@ -58,10 +73,23 @@ public class UserInfoController extends BaseController {
         return ok(userProjection, GlobalConstant.RETRIEVE_SUCCESS_MSG);
     }
 
-    @PutMapping("{id}")
-    ResponseEntity<GlobalResponse> change(@PathVariable Long id, @RequestBody UserPayload user) {
-        PublicUserProjection updatedUser = projectionFactory.createProjection(PublicUserProjection.class,
-                userService.change(id, user));
+    @PutMapping(value = "{id}", consumes = MediaType.MULTIPART_FORM_DATA_VALUE)
+    public ResponseEntity<GlobalResponse> change(
+            @PathVariable Long id,
+            @RequestPart("userPayload") @Valid UserPayload userPayload,
+            @RequestPart(value = "profileImage", required = false) MultipartFile profileImage) {
+
+        if (profileImage != null && !profileImage.isEmpty()) {
+            try {
+                userPayload.setProfileImage(profileImage.getBytes());
+            } catch (IOException e) {
+                throw new InvalidRequestException("Error processing profile image");
+            }
+        }
+
+        PublicUserProjection updatedUser = projectionFactory.createProjection(
+                PublicUserProjection.class, userService.change(id, userPayload));
+
         return ok(updatedUser, GlobalConstant.UPDATE_SUCCESS_MSG);
     }
 

@@ -74,13 +74,18 @@ public class UserInfoServiceImpl implements UserInfoService {
             throw new InvalidRequestException("User with " + userPayload.getEmail() + " already exists");
         }
 
-        if (userPayload.getPassword().trim().isEmpty() || userPayload.getPassword().trim().length() <= 8){
+        if (userPayload.getPassword().trim().isEmpty() || userPayload.getPassword().trim().length() < 8){
             throw new InvalidRequestException("Password must contain 8 character");
         }
 
         UserInfo user = new UserInfo();
         BeanUtils.copyProperties(userPayload, user, "password", "addresses");
         user.setPassword(passwordEncoder.encode(userPayload.getPassword()));
+
+        // ✅ Correctly set the profile image
+        if (userPayload.getProfileImage() != null && userPayload.getProfileImage().length > 0) {
+            user.setProfileImage(userPayload.getProfileImage());
+        }
 
         if (!CollectionUtils.isEmpty(userPayload.getAddresses())) {
             List<Address> addressList = userPayload.getAddresses().stream().map(userAddress -> {
@@ -119,11 +124,16 @@ public class UserInfoServiceImpl implements UserInfoService {
         }
 
         // Update basic fields
-        BeanUtils.copyProperties(userPayload, existingUser, "id", "password", "addresses");
+        BeanUtils.copyProperties(userPayload, existingUser, "id", "password", "addresses", "profileImage");
 
         // Update password if provided
         if (userPayload.getPassword() != null && !userPayload.getPassword().isBlank()) {
             existingUser.setPassword(passwordEncoder.encode(userPayload.getPassword()));
+        }
+
+        // ✅ Update profile image if provided
+        if (userPayload.getProfileImage() != null && userPayload.getProfileImage().length > 0) {
+            existingUser.setProfileImage(userPayload.getProfileImage());
         }
 
         // ✅ Fix orphan removal issue by updating addresses properly

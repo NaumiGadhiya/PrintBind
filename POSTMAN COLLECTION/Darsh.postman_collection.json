@@ -14,24 +14,24 @@ eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJwaW5reUBnbWFpbC5jb20iLCJpYXQiOjE3NDEzMjIyNjQsImV
 
  -----  ------ ------   SignUp API   ------ ------ ------
 curl --location 'http://localhost:8088/user/signup' \
---header 'Content-Type: application/json' \
---data-raw '{
-    "email": "darshdobaridasyasdasffdfgsa@gmail.com",
-    "password": "darsh123",
-    "firstName": "Darsh",
-    "lastName": "Dobariya",
-    "phone": "1236547895",
-    "addresses": [
-            {
-            "addressLine1": "123 Main St",
-            "addressLine2": "Apt 4B",
-            "postcode": "12345",
-            "city": "New York",
-            "state": "NY",
-            "country": "USA"
+--form 'userPayload="{
+    \"email\": \"as@gmail.com\",
+    \"password\": \"darshd123\",
+    \"firstName\": \"Darsh\",
+    \"lastName\": \"Dobariya\",
+    \"phone\": \"1236547895\",
+    \"addresses\": [
+        {
+            \"addressLine1\": \"123 Main St\",
+            \"addressLine2\": \"Apt 4B\",
+            \"postcode\": \"12345\",
+            \"city\": \"New York\",
+            \"state\": \"NY\",
+            \"country\": \"USA\"
         }
     ]
-}'
+}";type=application/json' \
+--form 'profileImage=@"/C:/Users/darsh/Downloads/place-1.jpeg"'
 
  -----  ------ ------   Generate Token API   ------ ------ ------
 curl --location 'http://localhost:8088/auth/generate-token' \
@@ -42,27 +42,27 @@ curl --location 'http://localhost:8088/auth/generate-token' \
 }'
 
  -----  ------ ------   Update Profile API   ------ ------ ------
-curl --location --request PUT 'http://localhost:8088/user/5' \
+curl --location --request PUT 'http://localhost:8088/user/1' \
 --header 'Authorization: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJwaW5reUBnbWFpbC5jb20iLCJpYXQiOjE3NDEzMjIyNjQsImV4cCI6MTc0MTY4MjI2NH0.kWAaLXKQDFAq_8yLr1kw_7dXgbS8_dIHJ31bhrBdkOo' \
---header 'Content-Type: application/json' \
---data-raw '{
-    "email": "pinky@gmail.com",
-    "password": "darsh123",
-    "firstName": "Nai",
-    "lastName": "Dobariya",
-    "phone": "1236547895",
-    "addresses": [
+--form 'userPayload="{
+    \"email\": \"pinky@gmail.com\",
+    \"password\": \"darsh123\",
+    \"firstName\": \"Nai\",
+    \"lastName\": \"Dobariya\",
+    \"phone\": \"1236547895\",
+    \"addresses\": [
         {
-            "id": "3",
-            "addressLine1": "123 Main St",
-            "addressLine2": "Apt 4B",
-            "postcode": "12345",
-            "city": "New York",
-            "state": "NY",
-            "country": "USA"
+            \"id\": \"3\",
+            \"addressLine1\": \"123 Main St\",
+            \"addressLine2\": \"Apt 4B\",
+            \"postcode\": \"12345\",
+            \"city\": \"New York\",
+            \"state\": \"NY\",
+            \"country\": \"USA\"
         }
     ]
-}'
+}";type=application/json' \
+--form 'profileImage=@"/C:/Users/darsh/Downloads/WhatsApp Image 2025-02-23 at 10.57.08 AM.jpeg"'
 
  -----  ------ ------   Only Address Add API   ------ ------ ------
 curl --location 'http://localhost:8088/address' \

@@ -16,13 +16,13 @@ import java.util.Date;
 import java.util.List;
 
 @Data
-@ToString(exclude = "addresses")
+@ToString(exclude = {"addresses", "profileImage"})
 @Builder
 @AllArgsConstructor
 @NoArgsConstructor
 @Entity(name = "user_info")
 @EntityListeners(AuditingEntityListener.class)
-@JsonIgnoreProperties({"addresses"})
+@JsonIgnoreProperties({"addresses", "profileImage"})
 public class UserInfo implements UserDetails {
 
     @Id
@@ -49,6 +49,11 @@ public class UserInfo implements UserDetails {
 
     @OneToMany(mappedBy = "user", cascade = CascadeType.ALL, orphanRemoval = true)
     private List<Address> addresses = new ArrayList<>();
+
+    @Lob
+    @Basic(fetch = FetchType.EAGER)
+    @Column(name = "profile_image", columnDefinition = "LONGBLOB")
+    private byte[] profileImage;
 
     @Column(name = "created_date", updatable = false)
     @CreatedDate
