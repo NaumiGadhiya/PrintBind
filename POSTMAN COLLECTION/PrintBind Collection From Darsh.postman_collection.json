@@ -1,0 +1,818 @@
+{
+	"info": {
+		"_postman_id": "2d6f300e-0773-491e-915e-b0ccdfff806e",
+		"name": "PrintBind Collection From Darsh",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "43153442"
+	},
+	"item": [
+		{
+			"name": "SignUp",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "formdata",
+					"formdata": [
+						{
+							"key": "userPayload",
+							"value": "{\n    \"email\": \"as@gmail.com\",\n    \"password\": \"darshd123\",\n    \"firstName\": \"Darsh\",\n    \"lastName\": \"Dobariya\",\n    \"phone\": \"1236547895\",\n    \"addresses\": [\n        {\n            \"addressLine1\": \"123 Main St\",\n            \"addressLine2\": \"Apt 4B\",\n            \"postcode\": \"12345\",\n            \"city\": \"New York\",\n            \"state\": \"NY\",\n            \"country\": \"USA\"\n        }\n    ]\n}",
+							"contentType": "application/json",
+							"type": "text"
+						},
+						{
+							"key": "profileImage",
+							"type": "file",
+							"src": "/home/hhyt/Pictures/Screenshots/Screenshot from 2025-03-17 09-50-05.png"
+						}
+					]
+				},
+				"url": {
+					"raw": "http://localhost:8088/user/signup",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8088",
+					"path": [
+						"user",
+						"signup"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Login(Generate Token)",
+			"request": {
+				"auth": {
+					"type": "noauth"
+				},
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"email\": \"as@gmail.com\",\n    \"password\": \"darshd123\"\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://localhost:8088/auth/generate-token",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8088",
+					"path": [
+						"auth",
+						"generate-token"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Edit User Profile",
+			"request": {
+				"auth": {
+					"type": "noauth"
+				},
+				"method": "PUT",
+				"header": [
+					{
+						"key": "Authorization",
+						"value": "Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJwaW5reUBnbWFpbC5jb20iLCJpYXQiOjE3NDIxODU3MjUsImV4cCI6MTc0MjU0NTcyNX0.9y4xhgCkDaQv9i2xsNzfeBUYRaOkgWExk9724YH25dI"
+					}
+				],
+				"body": {
+					"mode": "formdata",
+					"formdata": [
+						{
+							"key": "userPayload",
+							"value": "{\n    \"email\": \"pinky@gmail.com\",\n    \"password\": \"darsh123\",\n    \"firstName\": \"Nai\",\n    \"lastName\": \"Dobariya\",\n    \"phone\": \"1236547895\",\n    \"addresses\": [\n        {\n            \"id\": \"3\",\n            \"addressLine1\": \"123 Main St\",\n            \"addressLine2\": \"Apt 4B\",\n            \"postcode\": \"12345\",\n            \"city\": \"New York\",\n            \"state\": \"NY\",\n            \"country\": \"USA\"\n        }\n    ]\n}",
+							"contentType": "application/json",
+							"type": "text"
+						},
+						{
+							"key": "profileImage",
+							"type": "file",
+							"src": "/home/hhyt/Pictures/Screenshots/Screenshot from 2025-03-17 09-50-05.png"
+						}
+					]
+				},
+				"url": {
+					"raw": "http://localhost:8088/user/1",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8088",
+					"path": [
+						"user",
+						"1"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Add New Address",
+			"request": {
+				"auth": {
+					"type": "noauth"
+				},
+				"method": "POST",
+				"header": [
+					{
+						"key": "Authorization",
+						"value": "Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJwaW5reUBnbWFpbC5jb20iLCJpYXQiOjE3NDIxODU3MjUsImV4cCI6MTc0MjU0NTcyNX0.9y4xhgCkDaQv9i2xsNzfeBUYRaOkgWExk9724YH25dI"
+					},
+					{
+						"key": "Content-Type",
+						"value": "application/json"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"userId\": 1,\n    \"addressLine1\": \"gscgsdcvghdvsdqdqwd\",\n    \"addressLine2\": \"Apt 4B\",\n    \"postcode\": \"12345\",\n    \"city\": \"New York\",\n    \"state\": \"NY\",\n    \"country\": \"USA\"\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://localhost:8088/address",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8088",
+					"path": [
+						"address"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Edit Address",
+			"request": {
+				"auth": {
+					"type": "noauth"
+				},
+				"method": "PUT",
+				"header": [
+					{
+						"key": "Authorization",
+						"value": "Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJwaW5reUBnbWFpbC5jb20iLCJpYXQiOjE3NDIxODU3MjUsImV4cCI6MTc0MjU0NTcyNX0.9y4xhgCkDaQv9i2xsNzfeBUYRaOkgWExk9724YH25dI"
+					},
+					{
+						"key": "Content-Type",
+						"value": "application/json"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"userId\": 5,\n    \"addressLine1\": \"wefewfew\",\n    \"addressLine2\": \"Apt 4B\",\n    \"postcode\": \"12345\",\n    \"city\": \"New York\",\n    \"state\": \"NY\",\n    \"country\": \"USA\"\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://localhost:8088/address/5",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8088",
+					"path": [
+						"address",
+						"5"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Delete Address",
+			"request": {
+				"auth": {
+					"type": "noauth"
+				},
+				"method": "DELETE",
+				"header": [
+					{
+						"key": "Authorization",
+						"value": "Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJwaW5reUBnbWFpbC5jb20iLCJpYXQiOjE3NDIxODU3MjUsImV4cCI6MTc0MjU0NTcyNX0.9y4xhgCkDaQv9i2xsNzfeBUYRaOkgWExk9724YH25dI"
+					}
+				],
+				"url": {
+					"raw": "http://localhost:8088/address/5",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8088",
+					"path": [
+						"address",
+						"5"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Fetch User's all address",
+			"request": {
+				"auth": {
+					"type": "noauth"
+				},
+				"method": "GET",
+				"header": [
+					{
+						"key": "Authorization",
+						"value": "Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJwaW5reUBnbWFpbC5jb20iLCJpYXQiOjE3NDIxODU3MjUsImV4cCI6MTc0MjU0NTcyNX0.9y4xhgCkDaQv9i2xsNzfeBUYRaOkgWExk9724YH25dI"
+					}
+				],
+				"url": {
+					"raw": "http://localhost:8088/address/user/1",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8088",
+					"path": [
+						"address",
+						"user",
+						"1"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Create Category",
+			"request": {
+				"auth": {
+					"type": "noauth"
+				},
+				"method": "POST",
+				"header": [
+					{
+						"key": "Authorization",
+						"value": "Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJwaW5reUBnbWFpbC5jb20iLCJpYXQiOjE3NDIxODU3MjUsImV4cCI6MTc0MjU0NTcyNX0.9y4xhgCkDaQv9i2xsNzfeBUYRaOkgWExk9724YH25dI"
+					}
+				],
+				"body": {
+					"mode": "formdata",
+					"formdata": [
+						{
+							"key": "categoryName",
+							"value": "Bg play",
+							"type": "text"
+						},
+						{
+							"key": "image",
+							"type": "file",
+							"src": "/home/hhyt/Pictures/Screenshots/Screenshot from 2025-03-17 09-50-05.png"
+						}
+					]
+				},
+				"url": {
+					"raw": "http://localhost:8088/categories",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8088",
+					"path": [
+						"categories"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Fetch Particular category details",
+			"request": {
+				"auth": {
+					"type": "noauth"
+				},
+				"method": "GET",
+				"header": [
+					{
+						"key": "Authorization",
+						"value": "Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJwaW5reUBnbWFpbC5jb20iLCJpYXQiOjE3NDIxODU3MjUsImV4cCI6MTc0MjU0NTcyNX0.9y4xhgCkDaQv9i2xsNzfeBUYRaOkgWExk9724YH25dI"
+					}
+				],
+				"url": {
+					"raw": "http://localhost:8088/categories/1",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8088",
+					"path": [
+						"categories",
+						"1"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Update Category",
+			"request": {
+				"auth": {
+					"type": "noauth"
+				},
+				"method": "PUT",
+				"header": [
+					{
+						"key": "Authorization",
+						"value": "Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJwaW5reUBnbWFpbC5jb20iLCJpYXQiOjE3NDIxODU3MjUsImV4cCI6MTc0MjU0NTcyNX0.9y4xhgCkDaQv9i2xsNzfeBUYRaOkgWExk9724YH25dI"
+					}
+				],
+				"body": {
+					"mode": "formdata",
+					"formdata": [
+						{
+							"key": "categoryName",
+							"value": "Nothing",
+							"type": "text"
+						},
+						{
+							"key": "image",
+							"type": "file",
+							"src": "/home/hhyt/Pictures/Screenshots/Screenshot from 2025-03-17 09-50-05.png"
+						}
+					]
+				},
+				"url": {
+					"raw": "http://localhost:8088/categories/1",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8088",
+					"path": [
+						"categories",
+						"1"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Delete Category",
+			"request": {
+				"auth": {
+					"type": "noauth"
+				},
+				"method": "DELETE",
+				"header": [
+					{
+						"key": "Authorization",
+						"value": "Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJwaW5reUBnbWFpbC5jb20iLCJpYXQiOjE3NDIxODU3MjUsImV4cCI6MTc0MjU0NTcyNX0.9y4xhgCkDaQv9i2xsNzfeBUYRaOkgWExk9724YH25dI"
+					}
+				],
+				"url": {
+					"raw": "http://localhost:8088/categories/1",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8088",
+					"path": [
+						"categories",
+						"1"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Fetch Category List",
+			"request": {
+				"auth": {
+					"type": "noauth"
+				},
+				"method": "GET",
+				"header": [
+					{
+						"key": "Authorization",
+						"value": "Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJwaW5reUBnbWFpbC5jb20iLCJpYXQiOjE3NDIxODU3MjUsImV4cCI6MTc0MjU0NTcyNX0.9y4xhgCkDaQv9i2xsNzfeBUYRaOkgWExk9724YH25dI"
+					}
+				],
+				"url": {
+					"raw": "http://localhost:8088/categories",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8088",
+					"path": [
+						"categories"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Create Product",
+			"request": {
+				"auth": {
+					"type": "noauth"
+				},
+				"method": "POST",
+				"header": [
+					{
+						"key": "Authorization",
+						"value": "Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJwaW5reUBnbWFpbC5jb20iLCJpYXQiOjE3NDIxODU3MjUsImV4cCI6MTc0MjU0NTcyNX0.9y4xhgCkDaQv9i2xsNzfeBUYRaOkgWExk9724YH25dI"
+					}
+				],
+				"body": {
+					"mode": "formdata",
+					"formdata": [
+						{
+							"key": "productName",
+							"value": "Sample Product",
+							"type": "text"
+						},
+						{
+							"key": "brandName",
+							"value": "Sample Brand",
+							"type": "text"
+						},
+						{
+							"key": "productMinPrice",
+							"value": "10.99",
+							"type": "text"
+						},
+						{
+							"key": "productMaxPrice",
+							"value": "19.99",
+							"type": "text"
+						},
+						{
+							"key": "productOtherDetails",
+							"value": "This is a sample product.",
+							"type": "text"
+						},
+						{
+							"key": "featuresAndBenefits",
+							"value": "Feature 1, Feature 2",
+							"type": "text"
+						},
+						{
+							"key": "productImage",
+							"type": "file",
+							"src": "/home/hhyt/Pictures/Screenshots/Screenshot from 2025-03-17 09-50-05.png"
+						},
+						{
+							"key": "sizeChart",
+							"type": "file",
+							"src": "/home/hhyt/Pictures/Screenshots/Screenshot from 2025-03-17 09-50-05.png"
+						}
+					]
+				},
+				"url": {
+					"raw": "http://localhost:8088/categories/2/products",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8088",
+					"path": [
+						"categories",
+						"2",
+						"products"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Edit Product",
+			"request": {
+				"auth": {
+					"type": "noauth"
+				},
+				"method": "PUT",
+				"header": [
+					{
+						"key": "Authorization",
+						"value": "Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJwaW5reUBnbWFpbC5jb20iLCJpYXQiOjE3NDIxODU3MjUsImV4cCI6MTc0MjU0NTcyNX0.9y4xhgCkDaQv9i2xsNzfeBUYRaOkgWExk9724YH25dI"
+					}
+				],
+				"body": {
+					"mode": "formdata",
+					"formdata": [
+						{
+							"key": "productName",
+							"value": "Sample Product",
+							"type": "text"
+						},
+						{
+							"key": "brandName",
+							"value": "Sample Brand",
+							"type": "text"
+						},
+						{
+							"key": "productMinPrice",
+							"value": "10.99",
+							"type": "text"
+						},
+						{
+							"key": "productMaxPrice",
+							"value": "19.99",
+							"type": "text"
+						},
+						{
+							"key": "availableStock",
+							"value": "100",
+							"type": "text"
+						},
+						{
+							"key": "productOtherDetails",
+							"value": "This is a sample product.",
+							"type": "text"
+						},
+						{
+							"key": "featuresAndBenefits",
+							"value": "Feature 1, Feature 2",
+							"type": "text"
+						},
+						{
+							"key": "productImage",
+							"type": "file",
+							"src": "/home/hhyt/Pictures/Screenshots/Screenshot from 2025-02-27 15-10-10.png"
+						},
+						{
+							"key": "sizeChart",
+							"type": "file",
+							"src": "/home/hhyt/Pictures/remmina_192.168.0.40_192.168.0.40_20250115-052506.png"
+						}
+					]
+				},
+				"url": {
+					"raw": "http://localhost:8088/categories/2/products/1",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8088",
+					"path": [
+						"categories",
+						"2",
+						"products",
+						"1"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Delete Product",
+			"request": {
+				"auth": {
+					"type": "noauth"
+				},
+				"method": "DELETE",
+				"header": [
+					{
+						"key": "Authorization",
+						"value": "Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJwaW5reUBnbWFpbC5jb20iLCJpYXQiOjE3NDIxODU3MjUsImV4cCI6MTc0MjU0NTcyNX0.9y4xhgCkDaQv9i2xsNzfeBUYRaOkgWExk9724YH25dI"
+					}
+				],
+				"url": {
+					"raw": "http://localhost:8088/categories/2/products/1",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8088",
+					"path": [
+						"categories",
+						"2",
+						"products",
+						"1"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Get Product List of Particular Category ",
+			"request": {
+				"auth": {
+					"type": "noauth"
+				},
+				"method": "GET",
+				"header": [
+					{
+						"key": "Authorization",
+						"value": "Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJwaW5reUBnbWFpbC5jb20iLCJpYXQiOjE3NDIxODU3MjUsImV4cCI6MTc0MjU0NTcyNX0.9y4xhgCkDaQv9i2xsNzfeBUYRaOkgWExk9724YH25dI"
+					}
+				],
+				"url": {
+					"raw": "http://localhost:8088/categories/2/products",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8088",
+					"path": [
+						"categories",
+						"2",
+						"products"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Add Product Review",
+			"request": {
+				"auth": {
+					"type": "noauth"
+				},
+				"method": "POST",
+				"header": [
+					{
+						"key": "Authorization",
+						"value": "Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJwaW5reUBnbWFpbC5jb20iLCJpYXQiOjE3NDIxODU3MjUsImV4cCI6MTc0MjU0NTcyNX0.9y4xhgCkDaQv9i2xsNzfeBUYRaOkgWExk9724YH25dI"
+					},
+					{
+						"key": "Content-Type",
+						"value": "application/json"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"userId\": 1,\n    \"productId\": 2,\n    \"review\": \"Greate application????\",\n    \"rating\": 4\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://localhost:8088/reviews",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8088",
+					"path": [
+						"reviews"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Get One Product Review List",
+			"request": {
+				"auth": {
+					"type": "noauth"
+				},
+				"method": "GET",
+				"header": [
+					{
+						"key": "Authorization",
+						"value": "Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJwaW5reUBnbWFpbC5jb20iLCJpYXQiOjE3NDIxODU3MjUsImV4cCI6MTc0MjU0NTcyNX0.9y4xhgCkDaQv9i2xsNzfeBUYRaOkgWExk9724YH25dI"
+					}
+				],
+				"url": {
+					"raw": "http://localhost:8088/reviews/product/2",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8088",
+					"path": [
+						"reviews",
+						"product",
+						"2"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Get User Review List",
+			"request": {
+				"auth": {
+					"type": "noauth"
+				},
+				"method": "GET",
+				"header": [
+					{
+						"key": "Authorization",
+						"value": "Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJwaW5reUBnbWFpbC5jb20iLCJpYXQiOjE3NDIxODU3MjUsImV4cCI6MTc0MjU0NTcyNX0.9y4xhgCkDaQv9i2xsNzfeBUYRaOkgWExk9724YH25dI"
+					}
+				],
+				"url": {
+					"raw": "http://localhost:8088/reviews/user/1",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8088",
+					"path": [
+						"reviews",
+						"user",
+						"1"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Add Notification",
+			"request": {
+				"auth": {
+					"type": "noauth"
+				},
+				"method": "POST",
+				"header": [
+					{
+						"key": "Authorization",
+						"value": "Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJwaW5reUBnbWFpbC5jb20iLCJpYXQiOjE3NDIxODU3MjUsImV4cCI6MTc0MjU0NTcyNX0.9y4xhgCkDaQv9i2xsNzfeBUYRaOkgWExk9724YH25dI"
+					}
+				],
+				"body": {
+					"mode": "formdata",
+					"formdata": [
+						{
+							"key": "image",
+							"type": "file",
+							"src": "/home/hhyt/Downloads/IMG_4683_1707899930209.jpg"
+						},
+						{
+							"key": "title",
+							"value": "Checking one",
+							"type": "text"
+						},
+						{
+							"key": "subtitle",
+							"value": "nothing ... ... ...",
+							"type": "text"
+						}
+					]
+				},
+				"url": {
+					"raw": "http://localhost:8088/notifications",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8088",
+					"path": [
+						"notifications"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Fetch Notifications",
+			"request": {
+				"auth": {
+					"type": "noauth"
+				},
+				"method": "GET",
+				"header": [
+					{
+						"key": "Authorization",
+						"value": "Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJwaW5reUBnbWFpbC5jb20iLCJpYXQiOjE3NDIxODU3MjUsImV4cCI6MTc0MjU0NTcyNX0.9y4xhgCkDaQv9i2xsNzfeBUYRaOkgWExk9724YH25dI"
+					}
+				],
+				"url": {
+					"raw": "http://localhost:8088/notifications",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8088",
+					"path": [
+						"notifications"
+					]
+				}
+			},
+			"response": []
+		}
+	]
+}
