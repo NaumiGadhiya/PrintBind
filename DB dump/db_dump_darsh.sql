@@ -131,9 +131,9 @@ CREATE TABLE `image_file` (
 
 
 INSERT INTO printbind.user_info (`active`, `created_date`, `email`, `first_name`, `last_modified_date`, `last_name`, `password`, `phone`, `profile_image`)
-VALUES 
-(1, NOW(), 'john.doe@example.com', 'John', NOW(), 'Doe', 'password123', '1234567890', NULL),
-(1, NOW(), 'jane.smith@example.com', 'Jane', NOW(), 'Smith', 'password456', '9876543210', NULL);
+VALUES
+(1, NOW(), 'john.doe@example.com', 'John', NOW(), 'Doe', 'password123', '1234567890', 'iVBORw0KGgoAAAANSUhEUgAAAAoAAAAKCAYAAACNMs+9AAAAFUlEQVR42mP8z8BQz0AEYBxVSF+FABJADveWkH6oAAAAAElFTkSuQmCC'),
+(1, NOW(), 'jane.smith@example.com', 'Jane', NOW(), 'Smith', 'password456', '9876543210', 'iVBORw0KGgoAAAANSUhEUgAAAAoAAAAKCAYAAACNMs+9AAAAFUlEQVR42mP8z8BQz0AEYBxVSF+FABJADveWkH6oAAAAAElFTkSuQmCC');
 
 
 INSERT INTO printbind.address (`address_line1`, `address_line2`, `city`, `country`, `postcode`, `state`, `user_id`)
@@ -144,8 +144,8 @@ VALUES
 
 INSERT INTO printbind.categories (`category_name`, `created_date`, `image`, `item_count`, `updated_date`)
 VALUES 
-('Electronics', NOW(), NULL, 10, NOW()),
-('Clothing', NOW(), NULL, 15, NOW());
+('Electronics', NOW(), 'iVBORw0KGgoAAAANSUhEUgAAAAoAAAAKCAYAAACNMs+9AAAAFUlEQVR42mP8z8BQz0AEYBxVSF+FABJADveWkH6oAAAAAElFTkSuQmCC', 10, NOW()),
+('Clothing', NOW(), 'iVBORw0KGgoAAAANSUhEUgAAAAoAAAAKCAYAAACNMs+9AAAAFUlEQVR42mP8z8BQz0AEYBxVSF+FABJADveWkH6oAAAAAElFTkSuQmCC', 15, NOW());
 
 
 INSERT INTO printbind.products (`brand_name`, `created_date`, `features_and_benefits`, `product_image`, `product_max_price`, `product_min_price`, `product_name`, `product_other_details`, `size_chart`, `updated_date`, `category_id`)
@@ -156,8 +156,8 @@ VALUES
 
 INSERT INTO printbind.product_images (`created_date`, `image_data`, `image_name`, `image_type`, `is_primary`, `updated_date`, `product_id`)
 VALUES 
-(NOW(), NULL, 'iphone_image.jpg', 'image/jpeg', 1, NOW(), 1),
-(NOW(), NULL, 'nike_shoes.jpg', 'image/jpeg', 1, NOW(), 2);
+(NOW(), 'iVBORw0KGgoAAAANSUhEUgAAAAoAAAAKCAYAAACNMs+9AAAAFUlEQVR42mP8z8BQz0AEYBxVSF+FABJADveWkH6oAAAAAElFTkSuQmCC', 'iphone_image.jpg', 'image/png', 1, NOW(), 1),
+(NOW(), 'iVBORw0KGgoAAAANSUhEUgAAAAoAAAAKCAYAAACNMs+9AAAAFUlEQVR42mP8z8BQz0AEYBxVSF+FABJADveWkH6oAAAAAElFTkSuQmCC', 'nike_shoes.jpg', 'image/png', 1, NOW(), 2);
 
 
 INSERT INTO printbind.product_rating (`created_date`, `product_id`, `rating`, `review`, `updated_date`, `user_id`)
@@ -180,6 +180,6 @@ VALUES
 
 INSERT INTO printbind.image_file (`image_data`, `name`, `type`)
 VALUES 
-(NULL, 'logo.jpg', 'image/jpeg'),
-(NULL, 'banner.png', 'image/png');
+('iVBORw0KGgoAAAANSUhEUgAAAAoAAAAKCAYAAACNMs+9AAAAFUlEQVR42mP8z8BQz0AEYBxVSF+FABJADveWkH6oAAAAAElFTkSuQmCC', 'logo.jpg', 'image/png'),
+('iVBORw0KGgoAAAANSUhEUgAAAAoAAAAKCAYAAACNMs+9AAAAFUlEQVR42mP8z8BQz0AEYBxVSF+FABJADveWkH6oAAAAAElFTkSuQmCC', 'logoone.jpg', 'image/png');
 
