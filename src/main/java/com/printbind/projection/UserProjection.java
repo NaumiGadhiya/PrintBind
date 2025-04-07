@@ -10,7 +10,7 @@ public interface UserProjection {
 
      String getEmail();
 
-     Integer getPhone();
+     String getPhone();
 
      Boolean getActive();
 }
