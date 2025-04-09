@@ -15,6 +15,7 @@ CREATE TABLE `user_info` (
   `password` varchar(255) NOT NULL,
   `phone` varchar(255) DEFAULT NULL,
   `profile_image` longblob,
+  `is_admin` boolean
   PRIMARY KEY (`id`),
   UNIQUE KEY `UKgnu0k8vv6ptioedbxbfsnan9g` (`email`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;

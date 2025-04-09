@@ -36,6 +36,9 @@ public class UserInfo implements UserDetails {
     @Column(name = "last_name")
     private String lastName;
 
+    @Column(name = "is_admin")
+    private boolean isAdmin;
+
     @Column(nullable = false, unique = true)
     private String email;
 
@@ -65,7 +68,8 @@ public class UserInfo implements UserDetails {
 
     @Override
     public Collection<? extends GrantedAuthority> getAuthorities() {
-        return List.of();
+        String role = isAdmin ? "ROLE_ADMIN" : "ROLE_USER";
+        return List.of((GrantedAuthority) () -> role);
     }
 
     @Override

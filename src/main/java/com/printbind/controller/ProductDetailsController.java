@@ -10,6 +10,7 @@ import com.printbind.util.GlobalConstant;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.multipart.MultipartFile;
 
@@ -59,6 +60,7 @@ public class ProductDetailsController extends BaseController {
      * Create a new product in a category with multiple images
      */
     @PostMapping
+    @PreAuthorize("hasRole('ADMIN')")
     public ResponseEntity<?> createProduct(
             @PathVariable Long categoryId,
             @RequestParam("productName") String productName,
@@ -127,6 +129,7 @@ public class ProductDetailsController extends BaseController {
      * Update a product in a category
      */
     @PutMapping("/{productId}")
+    @PreAuthorize("hasRole('ADMIN')")
     public ResponseEntity<?> updateProduct(
             @PathVariable("categoryId") Long categoryId,
             @PathVariable("productId") Long productId,

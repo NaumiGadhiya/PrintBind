@@ -13,6 +13,8 @@ import org.springframework.security.authentication.AuthenticationManager;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
 import org.springframework.stereotype.Service;
 
+import java.util.HashMap;
+import java.util.Map;
 import java.util.NoSuchElementException;
 
 @Service
@@ -42,10 +44,13 @@ public class AuthServiceImpl implements AuthService {
         UserInfo authenticatedUser = userRepository.findByEmail(loginPayload.getEmail())
                 .orElseThrow(() -> new NoSuchElementException(GlobalConstant.USER_NOT_FOUND_MSG));
 
-        String jwtToken = jwtService.generateToken(authenticatedUser);
+        Map<String, Object> extraClaims = new HashMap<>();
+        extraClaims.put("isAdmin", authenticatedUser.isAdmin());
+        extraClaims.put("role", authenticatedUser.isAdmin() ? "ROLE_ADMIN" : "ROLE_USER");
+
+        String jwtToken = jwtService.generateToken(extraClaims, authenticatedUser);
         return AuthToken.builder()
                 .token(jwtToken)
                 .build();
     }
-
 }
