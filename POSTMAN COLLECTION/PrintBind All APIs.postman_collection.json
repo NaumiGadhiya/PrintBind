@@ -1,9 +1,10 @@
 {
 	"info": {
-		"_postman_id": "2d6f300e-0773-491e-915e-b0ccdfff806e",
-		"name": "PrintBind Collection From Darsh",
+		"_postman_id": "8b4df05d-f4ea-4429-9ea3-7a00a1e15326",
+		"name": "PrintBind All APIs",
 		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
-		"_exporter_id": "43153442"
+		"_exporter_id": "27627409",
+		"_collection_link": "https://grey-comet-653110.postman.co/workspace/Team-Workspace~4cef47c6-33c7-4375-8fdf-69a7c1b5ef35/collection/27627409-8b4df05d-f4ea-4429-9ea3-7a00a1e15326?action=share&source=collection_link&creator=27627409"
 	},
 	"item": [
 		{
@@ -16,14 +17,14 @@
 					"formdata": [
 						{
 							"key": "userPayload",
-							"value": "{\n    \"email\": \"as@gmail.com\",\n    \"password\": \"darshd123\",\n    \"firstName\": \"Darsh\",\n    \"lastName\": \"Dobariya\",\n    \"phone\": \"1236547895\",\n    \"addresses\": [\n        {\n            \"addressLine1\": \"123 Main St\",\n            \"addressLine2\": \"Apt 4B\",\n            \"postcode\": \"12345\",\n            \"city\": \"New York\",\n            \"state\": \"NY\",\n            \"country\": \"USA\"\n        }\n    ]\n}",
+							"value": "{\n    \"email\": \"abc@gmail.com\",\n    \"password\": \"abc@123$\",\n    \"firstName\": \"abc\",\n    \"lastName\": \"xyz\",\n    \"phone\": \"1236547895\",\n    \"addresses\": [\n        {\n            \"addressLine1\": \"123 Main St\",\n            \"addressLine2\": \"Apt 4B\",\n            \"postcode\": \"12345\",\n            \"city\": \"New York\",\n            \"state\": \"NY\",\n            \"country\": \"USA\"\n        }\n    ]\n}",
 							"contentType": "application/json",
 							"type": "text"
 						},
 						{
 							"key": "profileImage",
 							"type": "file",
-							"src": "/home/hhyt/Pictures/Screenshots/Screenshot from 2025-03-17 09-50-05.png"
+							"src": "/C:/Users/INDIA/Downloads/Class X Mark Sheet.jpg"
 						}
 					]
 				},
@@ -97,7 +98,7 @@
 					"formdata": [
 						{
 							"key": "userPayload",
-							"value": "{\n    \"email\": \"pinky@gmail.com\",\n    \"password\": \"darsh123\",\n    \"firstName\": \"Nai\",\n    \"lastName\": \"Dobariya\",\n    \"phone\": \"1236547895\",\n    \"addresses\": [\n        {\n            \"id\": \"3\",\n            \"addressLine1\": \"123 Main St\",\n            \"addressLine2\": \"Apt 4B\",\n            \"postcode\": \"12345\",\n            \"city\": \"New York\",\n            \"state\": \"NY\",\n            \"country\": \"USA\"\n        }\n    ]\n}",
+							"value": "{\n    \"email\": \"abc12@gmail.com\",\n    \"password\": \"abc@123$\",\n    \"firstName\": \"xyz\",\n    \"lastName\": \"abc\",\n    \"phone\": \"1236547895\",\n    \"addresses\": [\n        {\n            \"id\": \"3\",\n            \"addressLine1\": \"123 Main St\",\n            \"addressLine2\": \"Apt 4B\",\n            \"postcode\": \"12345\",\n            \"city\": \"New York\",\n            \"state\": \"NY\",\n            \"country\": \"USA\"\n        }\n    ]\n}",
 							"contentType": "application/json",
 							"type": "text"
 						},
@@ -661,7 +662,7 @@
 				],
 				"body": {
 					"mode": "raw",
-					"raw": "{\n    \"userId\": 1,\n    \"productId\": 2,\n    \"review\": \"Greate application????\",\n    \"rating\": 4\n}",
+					"raw": "{\n    \"userId\": 1,\n    \"productId\": 2,\n    \"review\": \"Great application????\",\n    \"rating\": 4\n}",
 					"options": {
 						"raw": {
 							"language": "json"
@@ -768,7 +769,7 @@
 						},
 						{
 							"key": "subtitle",
-							"value": "nothing ... ... ...",
+							"value": "nothing now",
 							"type": "text"
 						}
 					]
