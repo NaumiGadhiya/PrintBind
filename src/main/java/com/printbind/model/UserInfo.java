@@ -48,7 +48,15 @@ public class UserInfo implements UserDetails {
     @Column(nullable = false)
     private String password;
 
-    private Boolean active = false;
+    @Column(name = "is_active")
+    private Boolean active = true;
+
+    @PrePersist
+    public void prePersist() {
+        if (active == null) {
+            active = true;
+        }
+    }
 
     @OneToMany(mappedBy = "user", cascade = CascadeType.ALL, orphanRemoval = true)
     private List<Address> addresses = new ArrayList<>();

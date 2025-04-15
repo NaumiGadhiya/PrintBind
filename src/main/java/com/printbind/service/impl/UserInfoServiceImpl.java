@@ -96,6 +96,7 @@ public class UserInfoServiceImpl implements UserInfoService {
 
             user.setAddresses(addressList);
         }
+        user.setActive(true);
         return userRepository.save(user);
     }
 
