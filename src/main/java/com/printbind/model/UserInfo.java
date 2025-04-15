@@ -48,7 +48,7 @@ public class UserInfo implements UserDetails {
     @Column(nullable = false)
     private String password;
 
-    @Column(name = "is_active")
+    @Column(name = "active")
     private Boolean active = true;
 
     @PrePersist
