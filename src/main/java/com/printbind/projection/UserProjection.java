@@ -13,4 +13,6 @@ public interface UserProjection {
      String getPhone();
 
      Boolean getActive();
+
+     Boolean getIsAdmin();
 }
