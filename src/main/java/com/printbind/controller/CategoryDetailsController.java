@@ -12,6 +12,7 @@ import org.slf4j.LoggerFactory;
 import org.springframework.data.projection.ProjectionFactory;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.multipart.MultipartFile;
 
@@ -59,6 +60,7 @@ public class CategoryDetailsController extends BaseController {
     }
 
     @PostMapping(value = "", consumes = {"multipart/form-data"})
+    @PreAuthorize("hasRole('ADMIN')")
     public ResponseEntity<?> createCategoryWithImage(
             @RequestParam("categoryName") String categoryName,
             @RequestParam("image") MultipartFile image) {
@@ -82,6 +84,7 @@ public class CategoryDetailsController extends BaseController {
      * Update Category by ID (handles both category name and image)
      */
     @PutMapping(value = "{categoryId}", consumes = {"multipart/form-data"})
+    @PreAuthorize("hasRole('ADMIN')")
     public ResponseEntity<?> updateCategory(
             @PathVariable("categoryId") Long categoryId,
             @RequestParam(value="categoryName", required = false) String categoryName,
@@ -117,6 +120,7 @@ public class CategoryDetailsController extends BaseController {
      * Delete Category by ID
      */
     @DeleteMapping("{categoryId}")
+    @PreAuthorize("hasRole('ADMIN')")
     public ResponseEntity<?> deleteCategory(@PathVariable Long categoryId) {
         categoryDetailsService.deleteCategory(categoryId);
         return ok(null, GlobalConstant.DELETE_SUCCESS_MSG);
