@@ -10,5 +10,5 @@ public interface AppRatingService {
 
     List<AppRating> getAll();
 
-    List<AppRating> getRatingsByStar(int star);
+    List<AppRating> getRatingsByStar(Double star);
 }

@@ -26,7 +26,7 @@ public class AppRating {
     private String message;
 
     @Column(name = "star")
-    private Integer star;
+    private Double star;
 
     @Column(name = "created_date")
     private LocalDateTime createdDate;

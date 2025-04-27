@@ -8,7 +8,7 @@ import java.util.Optional;
 
 public interface AppRatingRepository extends JpaRepository<AppRating, Long> {
 
-    List<AppRating> findByStar(int star);
+    List<AppRating> findByStar(Double star);
 
     Optional<AppRating> findByUserId(Long userId);
 }

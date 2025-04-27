@@ -33,7 +33,7 @@ public class ProductRating {
     private String review;
 
     @Column(name = "rating", nullable = false)
-    private Integer rating;
+    private Double rating;
 
     @CreatedDate
     @Column(name = "created_date", nullable = false, updatable = false)

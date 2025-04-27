@@ -31,7 +31,7 @@ public class AppRatingPayload {
 
     @NotEmpty(message = "Rating Star can not be empty.")
     @NotNull(message = "Rating Star can not be null.")
-    private Integer star;
+    private Double star;
 
     private LocalDateTime createdDate;
 }

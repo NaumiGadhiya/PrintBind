@@ -62,7 +62,7 @@ public class AppRatingServiceImpl implements AppRatingService {
     }
 
     @Override
-    public List<AppRating> getRatingsByStar(int star) {
+    public List<AppRating> getRatingsByStar(Double star) {
         if (star < 1 || star > 5) {
             throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Invalid star rating");
         }

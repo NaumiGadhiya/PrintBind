@@ -43,7 +43,7 @@ public class AppRatingController extends BaseController {
      * Get product reviews by star rating
      */
     @GetMapping("/filter")
-    public ResponseEntity<GlobalResponse> getByStar(@RequestParam int star) {
+    public ResponseEntity<GlobalResponse> getByStar(@RequestParam Double star) {
         List<AppRating> filteredRatings = appRatingService.getRatingsByStar(star);
         return ok(filteredRatings, GlobalConstant.CREATE_SUCCESS_MSG);
     }

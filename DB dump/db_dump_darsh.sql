@@ -100,7 +100,7 @@ CREATE TABLE `app_rating` (
   `id` bigint NOT NULL AUTO_INCREMENT,
   `created_date` datetime(6) DEFAULT NULL,
   `message` varchar(255) DEFAULT NULL,
-  `star` int DEFAULT NULL,
+  `star` Double DEFAULT NULL,
   `user_id` bigint DEFAULT NULL,
   PRIMARY KEY (`id`),
   KEY `FK_app_rating_user` (`user_id`),
