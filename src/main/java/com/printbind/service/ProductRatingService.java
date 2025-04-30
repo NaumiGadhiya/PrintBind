@@ -1,6 +1,8 @@
 package com.printbind.service;
 
 import com.printbind.model.ProductRating;
+import com.printbind.model.response.UserReviewResponse;
+
 import java.util.List;
 
 public interface ProductRatingService {
@@ -9,5 +11,5 @@ public interface ProductRatingService {
 
     List<ProductRating> getReviewsByProductId(Long productId);
 
-    List<ProductRating> getReviewsByUserId(Long userId);
+    List<UserReviewResponse> getReviewsByUserId(Long userId);
 }

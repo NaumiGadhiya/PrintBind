@@ -3,6 +3,7 @@ package com.printbind.service.impl;
 import com.printbind.model.CategoryDetails;
 import com.printbind.model.ProductDetails;
 import com.printbind.model.ProductImage;
+import com.printbind.model.ProductRating;
 import com.printbind.model.response.CategoryProductResponse;
 import com.printbind.model.response.ProductImageResponse;
 import com.printbind.model.response.ProductResponse;
@@ -16,7 +17,9 @@ import org.springframework.transaction.annotation.Transactional;
 
 import java.math.BigDecimal;
 import java.time.LocalDateTime;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 import java.util.Optional;
 import java.util.stream.Collectors;
 
@@ -323,7 +326,6 @@ public class ProductDetailsServiceImpl implements ProductDetailsService {
         // Return the updated CategoryProductResponse
         return getCategoryProductResponse(category.get());
     }
-
 }
 
 

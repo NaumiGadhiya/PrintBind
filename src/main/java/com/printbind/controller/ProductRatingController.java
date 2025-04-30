@@ -2,6 +2,7 @@ package com.printbind.controller;
 
 import com.printbind.model.ProductRating;
 import com.printbind.model.response.GlobalResponse;
+import com.printbind.model.response.UserReviewResponse;
 import com.printbind.service.ProductRatingService;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -32,7 +33,7 @@ public class ProductRatingController extends BaseController {
 
     @GetMapping("/user/{userId}")
     public ResponseEntity<GlobalResponse> getReviewsByUserId(@PathVariable Long userId) {
-        List<ProductRating> reviews = productRatingService.getReviewsByUserId(userId);
+        List<UserReviewResponse> reviews = productRatingService.getReviewsByUserId(userId);
         return ok(reviews, "User reviews fetched successfully.");
     }
 }

@@ -1,7 +1,10 @@
 package com.printbind.service.impl;
 
+import com.printbind.model.ProductDetails;
 import com.printbind.model.ProductRating;
 import com.printbind.model.UserInfo;
+import com.printbind.model.response.UserReviewResponse;
+import com.printbind.repository.ProductDetailsRepository;
 import com.printbind.repository.ProductRatingRepository;
 import com.printbind.repository.UserInfoRepository;
 import com.printbind.service.ProductRatingService;
@@ -17,11 +20,14 @@ public class ProductRatingServiceImpl implements ProductRatingService {
 
     private final ProductRatingRepository productRatingRepository;
     private final UserInfoRepository userInfoRepository;
+    private final ProductDetailsRepository productDetailsRepository;
 
     public ProductRatingServiceImpl(ProductRatingRepository productRatingRepository,
-                                    UserInfoRepository userInfoRepository) {
+                                    UserInfoRepository userInfoRepository,
+                                    ProductDetailsRepository productDetailsRepository) {
         this.productRatingRepository = productRatingRepository;
         this.userInfoRepository = userInfoRepository;
+        this.productDetailsRepository = productDetailsRepository;
     }
 
     @Override
@@ -66,17 +72,43 @@ public class ProductRatingServiceImpl implements ProductRatingService {
         return reviews;
     }
 
+//    @Override
+//    public List<ProductRating> getReviewsByUserId(Long userId) {
+//        List<ProductRating> reviews = productRatingRepository.findByUserId(userId);
+//
+//        // ✅ Fetch user details in bulk
+//        Map<Long, String> userNames = fetchUserNames(reviews);
+//
+//        // ✅ Assign fetched names to reviews
+//        reviews.forEach(review -> review.setUserName(userNames.get(review.getUserId())));
+//
+//        return reviews;
+//    }
+
     @Override
-    public List<ProductRating> getReviewsByUserId(Long userId) {
+    public List<UserReviewResponse> getReviewsByUserId(Long userId) {
         List<ProductRating> reviews = productRatingRepository.findByUserId(userId);
 
-        // ✅ Fetch user details in bulk
         Map<Long, String> userNames = fetchUserNames(reviews);
+        Map<Long, ProductDetails> productDetailsMap = fetchProducts(reviews);
 
-        // ✅ Assign fetched names to reviews
-        reviews.forEach(review -> review.setUserName(userNames.get(review.getUserId())));
-
-        return reviews;
+        return reviews.stream().map(review -> {
+            ProductDetails product = productDetailsMap.get(review.getProductId());
+            return new UserReviewResponse(
+                    review.getId(),
+                    review.getUserId(),
+                    review.getProductId(),
+                    review.getReview(),
+                    review.getRating(),
+                    review.getCreatedDate(),
+                    review.getUpdatedDate(),
+                    userNames.get(review.getUserId()),
+                    product != null ? product.getProductName() : null,
+                    product != null ? product.getProductMinPrice() : null,
+                    product != null ? product.getProductMaxPrice() : null,
+                    product != null ? product.getProductImage() : null
+            );
+        }).toList();
     }
 
     // ✅ Helper method to fetch user names in bulk
@@ -107,5 +139,31 @@ public class ProductRatingServiceImpl implements ProductRatingService {
         }
 
         return userNamesMap;
+    }
+
+    private Map<Long, ProductDetails> fetchProducts(List<ProductRating> reviews) {
+        if (reviews == null || reviews.isEmpty()) {
+            return Map.of();
+        }
+
+        List<Long> productIds = reviews.stream()
+                .map(ProductRating::getProductId)
+                .filter(id -> id != null)
+                .distinct()
+                .toList();
+
+        if (productIds.isEmpty()) {
+            return Map.of();
+        }
+
+        List<ProductDetails> products = productDetailsRepository.findAllById(productIds);
+        Map<Long, ProductDetails> productMap = new HashMap<>();
+        for (ProductDetails product : products) {
+            if (product.getId() != null) {
+                productMap.put(product.getId(), product);
+            }
+        }
+
+        return productMap;
     }
 }

@@ -45,8 +45,8 @@ public class AuthServiceImpl implements AuthService {
                 .orElseThrow(() -> new NoSuchElementException(GlobalConstant.USER_NOT_FOUND_MSG));
 
         Map<String, Object> extraClaims = new HashMap<>();
-        extraClaims.put("isAdmin", authenticatedUser.isAdmin());
-        extraClaims.put("role", authenticatedUser.isAdmin() ? "ROLE_ADMIN" : "ROLE_USER");
+        extraClaims.put("isAdmin", authenticatedUser.getIsAdmin());
+        extraClaims.put("role", authenticatedUser.getIsAdmin() ? "ROLE_ADMIN" : "ROLE_USER");
 
         String jwtToken = jwtService.generateToken(extraClaims, authenticatedUser);
         return AuthToken.builder()
