@@ -72,19 +72,6 @@ public class ProductRatingServiceImpl implements ProductRatingService {
         return reviews;
     }
 
-//    @Override
-//    public List<ProductRating> getReviewsByUserId(Long userId) {
-//        List<ProductRating> reviews = productRatingRepository.findByUserId(userId);
-//
-//        // ✅ Fetch user details in bulk
-//        Map<Long, String> userNames = fetchUserNames(reviews);
-//
-//        // ✅ Assign fetched names to reviews
-//        reviews.forEach(review -> review.setUserName(userNames.get(review.getUserId())));
-//
-//        return reviews;
-//    }
-
     @Override
     public List<UserReviewResponse> getReviewsByUserId(Long userId) {
         List<ProductRating> reviews = productRatingRepository.findByUserId(userId);
