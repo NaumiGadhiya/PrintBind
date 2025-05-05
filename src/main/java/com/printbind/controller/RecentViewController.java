@@ -44,7 +44,7 @@ public class RecentViewController extends BaseController {
                 recentViewService.saveRecentView(recentVewPayload);
 
                 //In last
-                return ok(null, "Updated or added successfully.");
+                return ok("", "Updated or added successfully.");
             } else {
                 throw new Exception("Something went wrong please try again later.");
             }
