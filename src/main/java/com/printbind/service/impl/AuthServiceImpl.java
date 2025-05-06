@@ -46,6 +46,7 @@ public class AuthServiceImpl implements AuthService {
 
         Map<String, Object> extraClaims = new HashMap<>();
         extraClaims.put("isAdmin", authenticatedUser.getIsAdmin());
+        extraClaims.put("userId", authenticatedUser.getId());
         extraClaims.put("role", authenticatedUser.getIsAdmin() ? "ROLE_ADMIN" : "ROLE_USER");
 
         String jwtToken = jwtService.generateToken(extraClaims, authenticatedUser);
