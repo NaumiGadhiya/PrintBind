@@ -11,5 +11,4 @@ import lombok.NoArgsConstructor;
 @NoArgsConstructor
 public class AuthToken {
     private String token;
-    private Long userId;
 }

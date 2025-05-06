@@ -190,7 +190,7 @@ public ResponseEntity<?> updateProduct(
     if (Boolean.TRUE.equals(removeSizeChart)) {
         existingProduct.setSizeChart(null);
     } 
-    Handle size chart update if provided (only if not removing)
+//    Handle size chart update if provided (only if not removing)
     else {
         try {
             if (sizeChart != null && !sizeChart.isEmpty()) {
