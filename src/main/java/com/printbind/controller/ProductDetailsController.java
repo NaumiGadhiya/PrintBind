@@ -170,8 +170,8 @@ public ResponseEntity<?> updateProduct(
         @RequestParam(value = "productImages", required = false) List<MultipartFile> productImages,
         @RequestParam(value = "sizeChart", required = false) MultipartFile sizeChart,
         @RequestParam(value = "removeImageIds", required = false) List<Long> removeImageIds,
-        @RequestParam(value = "primaryImageId", required = false) Long primaryImageId
-        // @RequestParam(value = "removeSizeChart", required = false) Boolean removeSizeChart
+        @RequestParam(value = "primaryImageId", required = false) Long primaryImageId,
+        @RequestParam(value = "removeSizeChart", required = false) Boolean removeSizeChart
         )
          {
     
@@ -187,11 +187,11 @@ public ResponseEntity<?> updateProduct(
     if (featuresAndBenefits != null) existingProduct.setFeaturesAndBenefits(featuresAndBenefits);
 
     // Handle size chart removal if requested
-    // if (Boolean.TRUE.equals(removeSizeChart)) {
-    //     existingProduct.setSizeChart(null);
-    // } 
-    // Handle size chart update if provided (only if not removing)
-    // else {
+    if (Boolean.TRUE.equals(removeSizeChart)) {
+        existingProduct.setSizeChart(null);
+    } 
+    Handle size chart update if provided (only if not removing)
+    else {
         try {
             if (sizeChart != null && !sizeChart.isEmpty()) {
                 existingProduct.setSizeChart(sizeChart.getBytes());
@@ -200,7 +200,7 @@ public ResponseEntity<?> updateProduct(
             return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR)
                     .body("Error processing size chart file: " + e.getMessage());
         }
-    // }
+    }
 
     if (removeImageIds != null && !removeImageIds.isEmpty()) {
         // Find all images that need to be removed
