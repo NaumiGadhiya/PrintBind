@@ -191,7 +191,7 @@ public ResponseEntity<?> updateProduct(
     //     existingProduct.setSizeChart(null);
     // } 
     // Handle size chart update if provided (only if not removing)
-    else {
+    // else {
         try {
             if (sizeChart != null && !sizeChart.isEmpty()) {
                 existingProduct.setSizeChart(sizeChart.getBytes());
@@ -200,7 +200,7 @@ public ResponseEntity<?> updateProduct(
             return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR)
                     .body("Error processing size chart file: " + e.getMessage());
         }
-    }
+    // }
 
     if (removeImageIds != null && !removeImageIds.isEmpty()) {
         // Find all images that need to be removed
