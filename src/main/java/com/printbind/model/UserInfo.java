@@ -37,7 +37,7 @@ public class UserInfo implements UserDetails {
     private String lastName;
 
     @Column(name = "is_admin")
-    private Boolean isAdmin;
+    private Boolean isAdmin = false;
 
     @Column(nullable = false, unique = true)
     private String email;
