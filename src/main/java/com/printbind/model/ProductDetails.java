@@ -44,6 +44,7 @@ public class ProductDetails {
     private String productOtherDetails;
 
     @Column(name = "features_and_benefits")
+    @Lob
     private String featuresAndBenefits;
 
     // Keep this for backward compatibility, but mark as deprecated
