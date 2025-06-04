@@ -1,14 +1,14 @@
 package com.printbind.service;
 
-import com.printbind.model.AppRating;
+import com.printbind.model.response.AppRatingResponse;
+import com.printbind.payload.AppRatingPayload;
 
 import java.util.List;
 
 public interface AppRatingService {
-    
-    AppRating create(AppRating appRating);
 
-    List<AppRating> getAll();
+    AppRatingResponse create(AppRatingPayload payload);
+    List<AppRatingResponse> getAll();
+    List<AppRatingResponse> getRatingsByStar(Double star);
 
-    List<AppRating> getRatingsByStar(Double star);
 }

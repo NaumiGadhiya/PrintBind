@@ -2,6 +2,7 @@
 package com.printbind.service.impl;
 
 import com.printbind.model.Notification;
+import com.printbind.model.response.NotificationResponse;
 import com.printbind.payload.NotificationPayload;
 import com.printbind.repository.NotificationRepository;
 import com.printbind.service.NotificationService;
@@ -25,7 +26,7 @@ public class NotificationServiceImpl implements NotificationService {
     }
 
     @Override
-    public Notification create(NotificationPayload payload) {
+    public NotificationResponse create(NotificationPayload payload) {
         Notification noti = new Notification();
         noti.setImage(payload.getImage());
         noti.setTitle(payload.getTitle());
@@ -33,12 +34,16 @@ public class NotificationServiceImpl implements NotificationService {
         noti.setStatus(Notification.Status.HOT);
         noti.setDate(LocalDateTime.now());
 
-        return notificationRepository.save(noti);
+        Notification saved = notificationRepository.save(noti);
+
+        return mapToResponse(saved);
     }
 
     @Override
-    public List<Notification> getAll() {
-        return notificationRepository.findAll();
+    public List<NotificationResponse> getAll() {
+        return notificationRepository.findAll().stream()
+                .map(this::mapToResponse)
+                .toList();
     }
 
     @Override
@@ -80,5 +85,15 @@ public class NotificationServiceImpl implements NotificationService {
          notifications = notificationRepository.findAll();
 
         notificationRepository.saveAll(notifications); // Save updated statuses
+    }
+
+    private NotificationResponse mapToResponse(Notification noti) {
+        NotificationResponse response = new NotificationResponse();
+        response.setId(noti.getId());
+        response.setTitle(noti.getTitle());
+        response.setSubtitle(noti.getSubtitle());
+        response.setDate(noti.getDate());
+        response.setStatus(noti.getStatus());
+        return response;
     }
 }

@@ -1,7 +1,9 @@
 package com.printbind.controller;
 
 import com.printbind.model.AppRating;
+import com.printbind.model.response.AppRatingResponse;
 import com.printbind.model.response.GlobalResponse;
+import com.printbind.payload.AppRatingPayload;
 import com.printbind.service.AppRatingService;
 import com.printbind.util.GlobalConstant;
 import org.springframework.http.ResponseEntity;
@@ -24,7 +26,7 @@ public class AppRatingController extends BaseController {
      */
     @GetMapping("")
     public ResponseEntity<GlobalResponse> getAll() {
-        List<AppRating> savedAppRating = appRatingService.getAll();
+        List<AppRatingResponse> savedAppRating = appRatingService.getAll();
 
         return ok(savedAppRating, GlobalConstant.RETRIEVE_SUCCESS_MSG);
     }
@@ -33,8 +35,8 @@ public class AppRatingController extends BaseController {
      * Create product review
      */
     @PostMapping("")
-    public ResponseEntity<GlobalResponse> create(@RequestBody AppRating appRating) {
-        AppRating savedAppRating = appRatingService.create(appRating);
+    public ResponseEntity<GlobalResponse> create(@RequestBody AppRatingPayload appRating) {
+        AppRatingResponse savedAppRating = appRatingService.create(appRating);
 
         return ok(savedAppRating, GlobalConstant.CREATE_SUCCESS_MSG);
     }
@@ -44,7 +46,7 @@ public class AppRatingController extends BaseController {
      */
     @GetMapping("/filter")
     public ResponseEntity<GlobalResponse> getByStar(@RequestParam Double star) {
-        List<AppRating> filteredRatings = appRatingService.getRatingsByStar(star);
+        List<AppRatingResponse> filteredRatings = appRatingService.getRatingsByStar(star);
         return ok(filteredRatings, GlobalConstant.CREATE_SUCCESS_MSG);
     }
 }

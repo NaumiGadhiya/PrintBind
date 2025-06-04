@@ -3,7 +3,9 @@ package com.printbind.service.impl;
 import com.printbind.model.ProductDetails;
 import com.printbind.model.ProductRating;
 import com.printbind.model.UserInfo;
+import com.printbind.model.response.ProductRatingResponse;
 import com.printbind.model.response.UserReviewResponse;
+import com.printbind.payload.ProductRatingPayload;
 import com.printbind.repository.ProductDetailsRepository;
 import com.printbind.repository.ProductRatingRepository;
 import com.printbind.repository.UserInfoRepository;
@@ -31,46 +33,69 @@ public class ProductRatingServiceImpl implements ProductRatingService {
     }
 
     @Override
-    public ProductRating addReview(ProductRating productRating) {
+    public ProductRatingResponse addReview(ProductRatingPayload payload) {
 
-        // ✅ Check if user has already reviewed the product
-        ProductRating existingReview = productRatingRepository.findByUserIdAndProductId(
-                productRating.getUserId(), productRating.getProductId());
+        ProductRating existingReview = productRatingRepository
+                .findByUserIdAndProductId(payload.getUserId(), payload.getProductId());
+
+        ProductRating review;
 
         if (existingReview != null) {
-            // ✅ Update existing review instead of adding a new one
-            existingReview.setReview(productRating.getReview());
-            existingReview.setRating(productRating.getRating());
+            existingReview.setReview(payload.getReview());
+            existingReview.setRating(payload.getRating());
             existingReview.setUpdatedDate(LocalDateTime.now());
-            productRating = existingReview;
+            review = existingReview;
         } else {
-            // ✅ New review
-            productRating.setCreatedDate(LocalDateTime.now());
-            productRating.setUpdatedDate(LocalDateTime.now());
+            review = new ProductRating();
+            review.setUserId(payload.getUserId());
+            review.setProductId(payload.getProductId());
+            review.setReview(payload.getReview());
+            review.setRating(payload.getRating());
+            review.setCreatedDate(LocalDateTime.now());
+            review.setUpdatedDate(LocalDateTime.now());
         }
 
-        ProductRating savedReview = productRatingRepository.save(productRating);
+        ProductRating savedReview = productRatingRepository.save(review);
 
-        // ✅ Fetch and set user name for response
+        // Set user name for response
         UserInfo userInfo = userInfoRepository.findById(savedReview.getUserId())
                 .orElseThrow(() -> new RuntimeException("User not found"));
-        savedReview.setUserName(userInfo.getFirstName() + " " + userInfo.getLastName());
 
-        return savedReview;
+        String fullName = userInfo.getFirstName() + " " + userInfo.getLastName();
+
+        return ProductRatingResponse.builder()
+                .id(savedReview.getId())
+                .userId(savedReview.getUserId())
+                .productId(savedReview.getProductId())
+                .review(savedReview.getReview())
+                .rating(savedReview.getRating())
+                .createdDate(savedReview.getCreatedDate())
+                .updatedDate(savedReview.getUpdatedDate())
+                .userName(fullName)
+                .build();
     }
 
     @Override
-    public List<ProductRating> getReviewsByProductId(Long productId) {
+    public List<ProductRatingResponse> getReviewsByProductId(Long productId) {
         List<ProductRating> reviews = productRatingRepository.findByProductId(productId);
 
-        // ✅ Fetch all user details in one query to optimize performance
         Map<Long, String> userNames = fetchUserNames(reviews);
 
-        // ✅ Assign fetched names to reviews
-        reviews.forEach(review -> review.setUserName(userNames.get(review.getUserId())));
-
-        return reviews;
+        return reviews.stream().map(review -> {
+            String userName = userNames.getOrDefault(review.getUserId(), "");
+            return ProductRatingResponse.builder()
+                    .id(review.getId())
+                    .userId(review.getUserId())
+                    .productId(review.getProductId())
+                    .review(review.getReview())
+                    .rating(review.getRating())
+                    .createdDate(review.getCreatedDate())
+                    .updatedDate(review.getUpdatedDate())
+                    .userName(userName)
+                    .build();
+        }).toList();
     }
+
 
     @Override
     public List<UserReviewResponse> getReviewsByUserId(Long userId) {

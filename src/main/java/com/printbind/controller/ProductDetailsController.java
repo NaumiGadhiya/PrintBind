@@ -3,11 +3,13 @@ package com.printbind.controller;
 import com.printbind.model.ProductDetails;
 import com.printbind.model.ProductImage;
 import com.printbind.model.response.CategoryProductResponse;
+import com.printbind.projection.ProductProjection;
 import com.printbind.repository.ProductDetailsRepository;
 import com.printbind.repository.ProductImageRepository;
 import com.printbind.service.ProductDetailsService;
 import com.printbind.util.GlobalConstant;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.data.projection.ProjectionFactory;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.access.prepost.PreAuthorize;
@@ -27,15 +29,18 @@ public class ProductDetailsController extends BaseController {
     private final ProductDetailsService productDetailsService;
     private final ProductDetailsRepository productDetailsRepository;
     private final ProductImageRepository productImageRepository;
+    private final ProjectionFactory projectionFactory;
 
     @Autowired
     public ProductDetailsController(
             ProductDetailsService productDetailsService,
             ProductDetailsRepository productDetailsRepository,
-            ProductImageRepository productImageRepository) {
+            ProductImageRepository productImageRepository,
+            ProjectionFactory projectionFactory) {
         this.productDetailsService = productDetailsService;
         this.productDetailsRepository = productDetailsRepository;
         this.productImageRepository = productImageRepository;
+        this.projectionFactory = projectionFactory;
     }
 
     /**
@@ -43,7 +48,7 @@ public class ProductDetailsController extends BaseController {
      */
     @GetMapping
     public ResponseEntity<?> getAllProducts(@PathVariable Long categoryId) {
-        CategoryProductResponse products = productDetailsService.getAllProducts(categoryId);
+        ProductProjection products = projectionFactory.createProjection(ProductProjection.class, productDetailsService.getAllProducts(categoryId));
         return ok(products, GlobalConstant.RETRIEVE_SUCCESS_MSG);
     }
 

@@ -1,8 +1,9 @@
 package com.printbind.controller;
 
-import com.printbind.model.ProductRating;
 import com.printbind.model.response.GlobalResponse;
+import com.printbind.model.response.ProductRatingResponse;
 import com.printbind.model.response.UserReviewResponse;
+import com.printbind.payload.ProductRatingPayload;
 import com.printbind.service.ProductRatingService;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -20,14 +21,14 @@ public class ProductRatingController extends BaseController {
     }
 
     @PostMapping
-    public ResponseEntity<GlobalResponse> addReview(@RequestBody ProductRating productRating) {
-        ProductRating savedReview = productRatingService.addReview(productRating);
+    public ResponseEntity<GlobalResponse> addReview(@RequestBody ProductRatingPayload productRating) {
+        ProductRatingResponse savedReview = productRatingService.addReview(productRating);
         return ok(savedReview, "Review added successfully.");
     }
 
     @GetMapping("/product/{productId}")
     public ResponseEntity<GlobalResponse> getReviewsByProductId(@PathVariable Long productId) {
-        List<ProductRating> reviews = productRatingService.getReviewsByProductId(productId);
+        List<ProductRatingResponse> reviews = productRatingService.getReviewsByProductId(productId);
         return ok(reviews, "Reviews fetched successfully.");
     }
 

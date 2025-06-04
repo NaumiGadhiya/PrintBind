@@ -2,6 +2,7 @@ package com.printbind.controller;
 
 import com.printbind.model.Notification;
 import com.printbind.model.response.GlobalResponse;
+import com.printbind.model.response.NotificationResponse;
 import com.printbind.payload.NotificationPayload;
 import com.printbind.service.NotificationService;
 import com.printbind.util.GlobalConstant;
@@ -33,8 +34,8 @@ public class NotificationController extends BaseController {
 //     
     @GetMapping("")
     public ResponseEntity<GlobalResponse> getAll() {
-        List<Notification> notifications = notificationService.getAll();
-        return ok(notifications, GlobalConstant.RETRIEVE_SUCCESS_MSG);
+        List<NotificationResponse> responses = notificationService.getAll();
+        return ok(responses, GlobalConstant.RETRIEVE_SUCCESS_MSG);
     }
 
     @PostMapping(value = "", consumes = {"multipart/form-data"})
@@ -48,7 +49,7 @@ public class NotificationController extends BaseController {
                 payload.setTitle(title);
                 payload.setSubtitle(subtitle);
 
-        Notification notification = notificationService.create(payload);
+        NotificationResponse notification = notificationService.create(payload);
         return ok(notification, GlobalConstant.CREATE_SUCCESS_MSG);
     }
 
