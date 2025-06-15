@@ -5,8 +5,6 @@ public interface AddressProjection {
 
     String getAddressLine1();
 
-    String getAddressLine2();
-
     String getPostcode();
 
     String getCity();

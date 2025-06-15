@@ -39,6 +39,9 @@ public class UserInfo implements UserDetails {
     @Column(name = "is_admin")
     private Boolean isAdmin = false;
 
+    @Column(name = "company_name")
+    private String companyName;
+
     @Column(nullable = false, unique = true)
     private String email;
 

@@ -11,7 +11,6 @@ import lombok.NoArgsConstructor;
 @NoArgsConstructor
 public class AddressPayload {
     private String addressLine1;
-    private String addressLine2;
     private String postcode;
     private String city;
     private String state;

@@ -19,9 +19,6 @@ public class Address {
     @Column(name = "address_line1")
     private String addressLine1;
 
-    @Column(name = "address_line2")
-    private String addressLine2;
-
     private String postcode; //zipcode
     private String city;
     private String state; //district
