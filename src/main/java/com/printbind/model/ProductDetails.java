@@ -43,7 +43,7 @@ public class ProductDetails {
     @Column(name = "product_other_details")
     private String productOtherDetails;
 
-    @Column(name = "features_and_benefits")
+    @Column(name = "features_and_benefits", columnDefinition = "longtext")
     @Lob
     private String featuresAndBenefits;
 

@@ -21,10 +21,12 @@ public class Notification {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    @Column(name = "title", nullable = false)
+    @Lob
+    @Column(name = "title", columnDefinition = "longtext", nullable = false)
     private String title;
 
-    @Column(name = "subtitle")
+    @Lob
+    @Column(name = "subtitle", columnDefinition = "longtext")
     private String subtitle;
 
     @Lob
