@@ -2,8 +2,10 @@ package com.printbind.service.impl;
 
 import com.printbind.exception.InvalidRequestException;
 import com.printbind.model.AuthToken;
+import com.printbind.model.UserDeviceToken;
 import com.printbind.model.UserInfo;
 import com.printbind.payload.LoginPayload;
+import com.printbind.repository.UserDeviceTokenRepository;
 import com.printbind.repository.UserInfoRepository;
 import com.printbind.service.AuthService;
 import com.printbind.service.JwtService;
@@ -24,13 +26,16 @@ public class AuthServiceImpl implements AuthService {
     private final AuthenticationManager authenticationManager;
     private final JwtService jwtService;
     private final UserInfoRepository userRepository;
+    private final UserDeviceTokenRepository userDeviceTokenRepository;
 
     public AuthServiceImpl(AuthenticationManager authenticationManager,
                            JwtService jwtService,
-                           UserInfoRepository userRepository) {
+                           UserInfoRepository userRepository,
+                           UserDeviceTokenRepository userDeviceTokenRepository) {
         this.authenticationManager = authenticationManager;
         this.jwtService = jwtService;
         this.userRepository = userRepository;
+        this.userDeviceTokenRepository = userDeviceTokenRepository;
     }
 
     @Override
@@ -53,5 +58,18 @@ public class AuthServiceImpl implements AuthService {
         return AuthToken.builder()
                 .token(jwtToken)
                 .build();
+    }
+
+    @Override
+    public void registerDeviceToken(Long userId, String deviceToken) {
+        if (userDeviceTokenRepository.existsByDeviceToken(deviceToken)) return;
+
+        UserInfo user = userRepository.findById(userId)
+                .orElseThrow(() -> new NoSuchElementException("User not found"));
+
+        UserDeviceToken entity = new UserDeviceToken();
+        entity.setUser(user);
+        entity.setDeviceToken(deviceToken);
+        userDeviceTokenRepository.save(entity);
     }
 }

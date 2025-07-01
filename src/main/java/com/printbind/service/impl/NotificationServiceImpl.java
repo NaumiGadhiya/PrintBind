@@ -1,12 +1,15 @@
 
 package com.printbind.service.impl;
 
+import com.google.firebase.messaging.FirebaseMessaging;
+import com.google.firebase.messaging.FirebaseMessagingException;
+import com.google.firebase.messaging.Message;
 import com.printbind.model.Notification;
 import com.printbind.model.response.NotificationResponse;
 import com.printbind.payload.NotificationPayload;
 import com.printbind.repository.NotificationRepository;
+import com.printbind.repository.UserDeviceTokenRepository;
 import com.printbind.service.NotificationService;
-
 import org.springframework.http.HttpStatus;
 import org.springframework.scheduling.annotation.Scheduled;
 import org.springframework.stereotype.Service;
@@ -20,13 +23,23 @@ import java.util.List;
 public class NotificationServiceImpl implements NotificationService {
 
     private final NotificationRepository notificationRepository;
+    private final UserDeviceTokenRepository userDeviceTokenRepository;
 
-    public NotificationServiceImpl(NotificationRepository notificationRepository) {
+    public NotificationServiceImpl(NotificationRepository notificationRepository,
+                                   UserDeviceTokenRepository userDeviceTokenRepository) {
         this.notificationRepository = notificationRepository;
+        this.userDeviceTokenRepository = userDeviceTokenRepository;
     }
 
     @Override
     public NotificationResponse create(NotificationPayload payload) {
+        boolean hasRecipients =
+                userDeviceTokenRepository.countTokensOfNonAdminUsers() > 0;
+
+        if (!hasRecipients) {
+            return null;
+        }
+
         Notification noti = new Notification();
         noti.setImage(payload.getImage());
         noti.setTitle(payload.getTitle());
@@ -36,8 +49,33 @@ public class NotificationServiceImpl implements NotificationService {
 
         Notification saved = notificationRepository.save(noti);
 
+        // send FCM after saving
+        List<String> allTokens = userDeviceTokenRepository.findTokensOfNonAdminUsers();
+
+        for (String token : allTokens) {
+            sendPushFCM(token, saved.getTitle(), saved.getSubtitle());
+        }
+
         return mapToResponse(saved);
     }
+
+    public void sendPushFCM(String deviceToken, String title, String body) {
+        try {
+            Message message = Message.builder()
+                    .setToken(deviceToken)
+                    .setNotification(com.google.firebase.messaging.Notification.builder()
+                            .setTitle(title)
+                            .setBody(body)
+                            .build())
+                    .build();
+
+            String response = FirebaseMessaging.getInstance().send(message);
+            System.out.println("Sent message: " + response);
+        } catch (FirebaseMessagingException e) {
+            e.printStackTrace();
+        }
+    }
+
 
     @Override
     public List<NotificationResponse> getAll() {
@@ -82,7 +120,7 @@ public class NotificationServiceImpl implements NotificationService {
             }
         }
 
-         notifications = notificationRepository.findAll();
+        notifications = notificationRepository.findAll();
 
         notificationRepository.saveAll(notifications); // Save updated statuses
     }

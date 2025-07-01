@@ -1,25 +1,22 @@
 package com.printbind.controller;
 
-import com.printbind.model.Notification;
+import com.google.firebase.messaging.FirebaseMessagingException;
 import com.printbind.model.response.GlobalResponse;
 import com.printbind.model.response.NotificationResponse;
 import com.printbind.payload.NotificationPayload;
 import com.printbind.service.NotificationService;
 import com.printbind.util.GlobalConstant;
-import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
-import org.springframework.scheduling.annotation.Scheduled;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.multipart.MultipartFile;
 
 import java.io.IOException;
-import java.time.LocalDateTime;
 import java.util.List;
 
 @RestController
 @RequestMapping("/notifications")
 public class NotificationController extends BaseController {
-    
+
 
     private final NotificationService notificationService;
 
@@ -27,6 +24,16 @@ public class NotificationController extends BaseController {
         this.notificationService = notificationService;
     }
 
+    //    @GetMapping
+//    public ResponseEntity<GlobalResponse> getAll(
+//            @RequestParam(required = false) Notification.Status status) {
+//
+//        List<NotificationResponse> list = (status == null)
+//                ? notificationService.getAll()
+//                : notificationService.getByStatus(status);
+//
+//        return ok(list, GlobalConstant.RETRIEVE_SUCCESS_MSG);
+//    }
 // 
 // Get api to get Notification
 // status are NEW,HOT,NONE ( enum )
@@ -42,14 +49,17 @@ public class NotificationController extends BaseController {
     public ResponseEntity<GlobalResponse> create(
             @RequestParam("title") String title,
             @RequestParam(value = "subtitle", required = false) String subtitle,
-            @RequestParam(value = "image", required = false) MultipartFile image) throws IOException {
-        
-                NotificationPayload payload = new NotificationPayload();
-                payload.setImage(image.getBytes());
-                payload.setTitle(title);
-                payload.setSubtitle(subtitle);
+            @RequestParam(value = "image", required = false) MultipartFile image) throws IOException, FirebaseMessagingException {
+
+        NotificationPayload payload = new NotificationPayload();
+        payload.setImage(image.getBytes());
+        payload.setTitle(title);
+        payload.setSubtitle(subtitle);
 
         NotificationResponse notification = notificationService.create(payload);
+        if (notification == null) {
+            return ok(null, "No eligible user Found");  // or 204 No Content
+        }
         return ok(notification, GlobalConstant.CREATE_SUCCESS_MSG);
     }
 

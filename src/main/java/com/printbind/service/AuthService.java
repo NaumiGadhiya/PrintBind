@@ -5,4 +5,5 @@ import com.printbind.payload.LoginPayload;
 
 public interface AuthService {
     AuthToken authenticate(LoginPayload loginPayload);
+    void registerDeviceToken(Long userId, String token);
 }

@@ -1,5 +1,6 @@
 package com.printbind.model;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import jakarta.persistence.*;
 import lombok.*;
@@ -76,6 +77,10 @@ public class UserInfo implements UserDetails {
     @Column(name = "last_modified_date")
     @LastModifiedDate
     private Date lastModifiedDate;
+
+    @OneToMany(mappedBy = "user", cascade = CascadeType.ALL, orphanRemoval = true)
+    @JsonIgnore
+    private List<UserDeviceToken> deviceTokens = new ArrayList<>();
 
     @Override
     public Collection<? extends GrantedAuthority> getAuthorities() {

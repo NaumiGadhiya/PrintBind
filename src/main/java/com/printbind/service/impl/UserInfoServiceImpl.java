@@ -82,10 +82,6 @@ public class UserInfoServiceImpl implements UserInfoService {
         BeanUtils.copyProperties(userPayload, user, "password", "addresses");
         user.setPassword(passwordEncoder.encode(userPayload.getPassword()));
 
-//        if (userPayload.getProfileImage() != null && userPayload.getProfileImage().length > 0) {
-//            user.setProfileImage(userPayload.getProfileImage());
-//        }
-
         if (!CollectionUtils.isEmpty(userPayload.getAddresses())) {
             List<Address> addressList = userPayload.getAddresses().stream().map(userAddress -> {
                 Address address = new Address();
