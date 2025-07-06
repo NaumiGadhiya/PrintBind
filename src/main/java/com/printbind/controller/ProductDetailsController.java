@@ -4,7 +4,6 @@ import com.printbind.model.ProductDetails;
 import com.printbind.model.ProductImage;
 import com.printbind.model.response.CategoryProductResponse;
 import com.printbind.projection.CategoryWithProductsProjection;
-import com.printbind.projection.ProductProjection;
 import com.printbind.repository.ProductDetailsRepository;
 import com.printbind.repository.ProductImageRepository;
 import com.printbind.service.ProductDetailsService;
@@ -159,113 +158,113 @@ public class ProductDetailsController extends BaseController {
                 imagesList);
         return ok(product, GlobalConstant.CREATE_SUCCESS_MSG);
     }
-/**
- * Update a product in a category
- */
-@PutMapping("/{productId}")
-@PreAuthorize("hasRole('ADMIN')")
-public ResponseEntity<?> updateProduct(
-        @PathVariable("categoryId") Long categoryId,
-        @PathVariable("productId") Long productId,
-        @RequestParam(value = "productName", required = false) String productName,
-        @RequestParam(value = "brandName", required = false) String brandName,
-        @RequestParam(value = "productMinPrice", required = false) BigDecimal productMinPrice,
-        @RequestParam(value = "productMaxPrice", required = false) BigDecimal productMaxPrice,
-        @RequestParam(value = "productOtherDetails", required = false) String productOtherDetails,
-        @RequestParam(value = "featuresAndBenefits", required = false) String featuresAndBenefits,
-        @RequestParam(value = "productImages", required = false) List<MultipartFile> productImages,
-        @RequestParam(value = "sizeChart", required = false) MultipartFile sizeChart,
-        @RequestParam(value = "removeImageIds", required = false) List<Long> removeImageIds,
-        @RequestParam(value = "primaryImageId", required = false) Long primaryImageId,
-        @RequestParam(value = "removeSizeChart", required = false) Boolean removeSizeChart
-        )
-         {
-    
-    // Update fields only if they are provided in the request
-    ProductDetails existingProduct = productDetailsRepository.findById(productId)
-            .orElseThrow(() -> new RuntimeException("Product not found with ID " + productId));
-    
-    if (productName != null) existingProduct.setProductName(productName);
-    if (brandName != null) existingProduct.setBrandName(brandName);
-    if (productMinPrice != null) existingProduct.setProductMinPrice(productMinPrice);
-    if (productMaxPrice != null) existingProduct.setProductMaxPrice(productMaxPrice);
-    if (productOtherDetails != null) existingProduct.setProductOtherDetails(productOtherDetails);
-    if (featuresAndBenefits != null) existingProduct.setFeaturesAndBenefits(featuresAndBenefits);
 
-    // Handle size chart removal if requested
-    if (Boolean.TRUE.equals(removeSizeChart)) {
-        existingProduct.setSizeChart(null);
-    } 
+    /**
+     * Update a product in a category
+     */
+    @PutMapping("/{productId}")
+    @PreAuthorize("hasRole('ADMIN')")
+    public ResponseEntity<?> updateProduct(
+            @PathVariable("categoryId") Long categoryId,
+            @PathVariable("productId") Long productId,
+            @RequestParam(value = "productName", required = false) String productName,
+            @RequestParam(value = "brandName", required = false) String brandName,
+            @RequestParam(value = "productMinPrice", required = false) BigDecimal productMinPrice,
+            @RequestParam(value = "productMaxPrice", required = false) BigDecimal productMaxPrice,
+            @RequestParam(value = "productOtherDetails", required = false) String productOtherDetails,
+            @RequestParam(value = "featuresAndBenefits", required = false) String featuresAndBenefits,
+            @RequestParam(value = "productImages", required = false) List<MultipartFile> productImages,
+            @RequestParam(value = "sizeChart", required = false) MultipartFile sizeChart,
+            @RequestParam(value = "removeImageIds", required = false) List<Long> removeImageIds,
+            @RequestParam(value = "primaryImageId", required = false) Long primaryImageId,
+            @RequestParam(value = "removeSizeChart", required = false) Boolean removeSizeChart
+    ) {
+
+        // Update fields only if they are provided in the request
+        ProductDetails existingProduct = productDetailsRepository.findById(productId)
+                .orElseThrow(() -> new RuntimeException("Product not found with ID " + productId));
+
+        if (productName != null) existingProduct.setProductName(productName);
+        if (brandName != null) existingProduct.setBrandName(brandName);
+        if (productMinPrice != null) existingProduct.setProductMinPrice(productMinPrice);
+        if (productMaxPrice != null) existingProduct.setProductMaxPrice(productMaxPrice);
+        if (productOtherDetails != null) existingProduct.setProductOtherDetails(productOtherDetails);
+        if (featuresAndBenefits != null) existingProduct.setFeaturesAndBenefits(featuresAndBenefits);
+
+        // Handle size chart removal if requested
+        if (Boolean.TRUE.equals(removeSizeChart)) {
+            existingProduct.setSizeChart(null);
+        }
 //    Handle size chart update if provided (only if not removing)
-    else {
-        try {
-            if (sizeChart != null && !sizeChart.isEmpty()) {
-                existingProduct.setSizeChart(sizeChart.getBytes());
-            }
-        } catch (IOException e) {
-            return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR)
-                    .body("Error processing size chart file: " + e.getMessage());
-        }
-    }
-
-    if (removeImageIds != null && !removeImageIds.isEmpty()) {
-        // Find all images that need to be removed
-        List<ProductImage> imagesToRemove = new ArrayList<>();
-        for (ProductImage image : existingProduct.getImages()) {
-            if (removeImageIds.contains(image.getId())) {
-                imagesToRemove.add(image);
+        else {
+            try {
+                if (sizeChart != null && !sizeChart.isEmpty()) {
+                    existingProduct.setSizeChart(sizeChart.getBytes());
+                }
+            } catch (IOException e) {
+                return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR)
+                        .body("Error processing size chart file: " + e.getMessage());
             }
         }
-        
-        // Check if we're removing the primary image
-        boolean removingPrimary = imagesToRemove.stream().anyMatch(ProductImage::isPrimary);
-        
-        // Remove each image using the helper method that maintains the relationship
-        for (ProductImage image : imagesToRemove) {
-            existingProduct.removeImage(image);
-        }
-        
-        // Handle image removal scenarios
-        if (existingProduct.getImages().isEmpty()) {
-            // If all images were removed, clear the product's main image
-            existingProduct.setProductImage(null);
-        } else if (removingPrimary) {
-            // If we removed the primary image and have other images left, set a new primary
-            ProductImage newPrimary = existingProduct.getImages().get(0);
-            newPrimary.setPrimary(true);
-            existingProduct.setProductImage(newPrimary.getImageData());
-        }
-    }
 
-    // Process new images if provided
-    List<ProductImage> newImages = new ArrayList<>();
-    if (productImages != null && !productImages.isEmpty()) {
-        try {
-            for (MultipartFile imageFile : productImages) {
-                if (!imageFile.isEmpty()) {
-                    ProductImage productImage = new ProductImage();
-                    productImage.setImageData(imageFile.getBytes());
-                    productImage.setImageName(imageFile.getOriginalFilename());
-                    productImage.setImageType(imageFile.getContentType());
-                    productImage.setPrimary(false); // Will set primary later if needed
-                    productImage.setCreatedDate(LocalDateTime.now());
-                    productImage.setUpdatedDate(LocalDateTime.now());
-                    productImage.setProduct(existingProduct);
-                    
-                    newImages.add(productImage);
+        if (removeImageIds != null && !removeImageIds.isEmpty()) {
+            // Find all images that need to be removed
+            List<ProductImage> imagesToRemove = new ArrayList<>();
+            for (ProductImage image : existingProduct.getImages()) {
+                if (removeImageIds.contains(image.getId())) {
+                    imagesToRemove.add(image);
                 }
             }
-        } catch (IOException e) {
-            return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR)
-                    .body("Error processing image files: " + e.getMessage());
+
+            // Check if we're removing the primary image
+            boolean removingPrimary = imagesToRemove.stream().anyMatch(ProductImage::isPrimary);
+
+            // Remove each image using the helper method that maintains the relationship
+            for (ProductImage image : imagesToRemove) {
+                existingProduct.removeImage(image);
+            }
+
+            // Handle image removal scenarios
+            if (existingProduct.getImages().isEmpty()) {
+                // If all images were removed, clear the product's main image
+                existingProduct.setProductImage(null);
+            } else if (removingPrimary) {
+                // If we removed the primary image and have other images left, set a new primary
+                ProductImage newPrimary = existingProduct.getImages().get(0);
+                newPrimary.setPrimary(true);
+                existingProduct.setProductImage(newPrimary.getImageData());
+            }
         }
+
+        // Process new images if provided
+        List<ProductImage> newImages = new ArrayList<>();
+        if (productImages != null && !productImages.isEmpty()) {
+            try {
+                for (MultipartFile imageFile : productImages) {
+                    if (!imageFile.isEmpty()) {
+                        ProductImage productImage = new ProductImage();
+                        productImage.setImageData(imageFile.getBytes());
+                        productImage.setImageName(imageFile.getOriginalFilename());
+                        productImage.setImageType(imageFile.getContentType());
+                        productImage.setPrimary(false); // Will set primary later if needed
+                        productImage.setCreatedDate(LocalDateTime.now());
+                        productImage.setUpdatedDate(LocalDateTime.now());
+                        productImage.setProduct(existingProduct);
+
+                        newImages.add(productImage);
+                    }
+                }
+            } catch (IOException e) {
+                return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR)
+                        .body("Error processing image files: " + e.getMessage());
+            }
+        }
+
+        CategoryProductResponse product = productDetailsService.updateWithImages(
+                categoryId, productId, existingProduct, newImages, primaryImageId);
+
+        return ok(product, GlobalConstant.UPDATE_SUCCESS_MSG);
     }
-
-    CategoryProductResponse product = productDetailsService.updateWithImages(
-            categoryId, productId, existingProduct, newImages, primaryImageId);
-
-    return ok(product, GlobalConstant.UPDATE_SUCCESS_MSG);
-}
 
     /**
      * Delete a product from a category
@@ -281,52 +280,52 @@ public ResponseEntity<?> updateProduct(
      */
     @GetMapping("/{productId}/filter")
     public ResponseEntity<?> filteredProduct(@PathVariable Long categoryId,
-            @PathVariable Long productId,
-            @RequestParam String query) {
+                                             @PathVariable Long productId,
+                                             @RequestParam String query) {
         CategoryProductResponse filteredProduct = productDetailsService.filteredProduct(categoryId, productId, query);
         return ok(filteredProduct, GlobalConstant.RETRIEVE_SUCCESS_MSG);
     }
 
     /**
- * Delete a product image by its ID
- */
-@DeleteMapping("/{productId}/images/{imageId}")
-@PreAuthorize("hasRole('ADMIN')")
-public ResponseEntity<?> deleteProductImage(
-        @PathVariable("categoryId") Long categoryId,
-        @PathVariable("productId") Long productId,
-        @PathVariable("imageId") Long imageId) {
-    
-    // Find the product
-    ProductDetails existingProduct = productDetailsRepository.findById(productId)
-            .orElseThrow(() -> new RuntimeException("Product not found with ID " + productId));
-    
-    // Find the image to delete
-    ProductImage imageToDelete = existingProduct.getImages().stream()
-            .filter(img -> img.getId().equals(imageId))
-            .findFirst()
-            .orElseThrow(() -> new RuntimeException("Image not found with ID " + imageId));
-    
-    boolean wasPrimary = imageToDelete.isPrimary();
-    
-    // Remove the image from the product
-    existingProduct.removeImage(imageToDelete);
-    
-    // Handle different scenarios after removal
-    if (existingProduct.getImages().isEmpty()) {
-        // If no images remain, clear the product's main image
-        existingProduct.setProductImage(null);
-    } else if (wasPrimary) {
-        // If we removed the primary image and have other images left, set a new primary
-        ProductImage newPrimary = existingProduct.getImages().get(0);
-        newPrimary.setPrimary(true);
-        existingProduct.setProductImage(newPrimary.getImageData());
+     * Delete a product image by its ID
+     */
+    @DeleteMapping("/{productId}/images/{imageId}")
+    @PreAuthorize("hasRole('ADMIN')")
+    public ResponseEntity<?> deleteProductImage(
+            @PathVariable("categoryId") Long categoryId,
+            @PathVariable("productId") Long productId,
+            @PathVariable("imageId") Long imageId) {
+
+        // Find the product
+        ProductDetails existingProduct = productDetailsRepository.findById(productId)
+                .orElseThrow(() -> new RuntimeException("Product not found with ID " + productId));
+
+        // Find the image to delete
+        ProductImage imageToDelete = existingProduct.getImages().stream()
+                .filter(img -> img.getId().equals(imageId))
+                .findFirst()
+                .orElseThrow(() -> new RuntimeException("Image not found with ID " + imageId));
+
+        boolean wasPrimary = imageToDelete.isPrimary();
+
+        // Remove the image from the product
+        existingProduct.removeImage(imageToDelete);
+
+        // Handle different scenarios after removal
+        if (existingProduct.getImages().isEmpty()) {
+            // If no images remain, clear the product's main image
+            existingProduct.setProductImage(null);
+        } else if (wasPrimary) {
+            // If we removed the primary image and have other images left, set a new primary
+            ProductImage newPrimary = existingProduct.getImages().get(0);
+            newPrimary.setPrimary(true);
+            existingProduct.setProductImage(newPrimary.getImageData());
+        }
+
+        // Save the updated product using the updateWithImages method
+        CategoryProductResponse updatedProduct = productDetailsService.updateWithImages(
+                categoryId, productId, existingProduct, new ArrayList<>(), null);
+
+        return ok(updatedProduct, GlobalConstant.DELETE_SUCCESS_MSG);
     }
-    
-    // Save the updated product using the updateWithImages method
-    CategoryProductResponse updatedProduct = productDetailsService.updateWithImages(
-            categoryId, productId, existingProduct, new ArrayList<>(), null);
-    
-    return ok(updatedProduct, GlobalConstant.DELETE_SUCCESS_MSG);
-}
 }
