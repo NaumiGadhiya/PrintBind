@@ -9,6 +9,7 @@ import com.printbind.service.RecentViewService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
+import java.util.Collections;
 import java.util.List;
 import java.util.stream.Collectors;
 
@@ -26,9 +27,10 @@ public class RecentViewServiceImpl implements RecentViewService {
     }
 
     @Override
-    public void saveRecentView(RecentVewPayload payload) {
+    public List<RecentView> saveRecentView(RecentVewPayload payload) {
         List<RecentView> recentViews = recentViewRepository
                 .findTop5ByUserIdOrderByUpdatedDateDesc(payload.getUserId());
+
 
         // Check if the same product & category already exists
         for (RecentView view : recentViews) {
@@ -37,8 +39,7 @@ public class RecentViewServiceImpl implements RecentViewService {
 
                 // Just update the timestamp (e.g., updatedDate if you have it in entity)
                 view.setUpdatedDate(java.time.LocalDateTime.now());
-                recentViewRepository.save(view);
-                return;
+                return Collections.singletonList(recentViewRepository.save(view));
             }
         }
 
@@ -50,7 +51,7 @@ public class RecentViewServiceImpl implements RecentViewService {
                 .updatedDate(java.time.LocalDateTime.now())
                 .build();
 
-        recentViewRepository.save(newView);
+        return Collections.singletonList(recentViewRepository.save(newView));
     }
 
     @Override

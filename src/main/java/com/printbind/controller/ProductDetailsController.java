@@ -3,6 +3,7 @@ package com.printbind.controller;
 import com.printbind.model.ProductDetails;
 import com.printbind.model.ProductImage;
 import com.printbind.model.response.CategoryProductResponse;
+import com.printbind.projection.CategoryWithProductsProjection;
 import com.printbind.projection.ProductProjection;
 import com.printbind.repository.ProductDetailsRepository;
 import com.printbind.repository.ProductImageRepository;
@@ -48,7 +49,7 @@ public class ProductDetailsController extends BaseController {
      */
     @GetMapping
     public ResponseEntity<?> getAllProducts(@PathVariable Long categoryId) {
-        ProductProjection products = projectionFactory.createProjection(ProductProjection.class, productDetailsService.getAllProducts(categoryId));
+        CategoryWithProductsProjection products = projectionFactory.createProjection(CategoryWithProductsProjection.class, productDetailsService.getAllProducts(categoryId));
         return ok(products, GlobalConstant.RETRIEVE_SUCCESS_MSG);
     }
 
