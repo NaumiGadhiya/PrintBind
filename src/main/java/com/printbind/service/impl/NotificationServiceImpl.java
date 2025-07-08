@@ -132,6 +132,7 @@ public class NotificationServiceImpl implements NotificationService {
         response.setSubtitle(noti.getSubtitle());
         response.setDate(noti.getDate());
         response.setStatus(noti.getStatus());
+        response.setImage(noti.getImage());
         return response;
     }
 }
